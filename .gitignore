@@ -1,0 +1,38 @@
+# ============================================================
+# .gitignore — Vibra Açaí Club
+# Archivos y carpetas que Git NO debe subir al repositorio.
+# ============================================================
+
+# --- Archivos que crea el sistema operativo ---
+# macOS
+.DS_Store
+._*
+# Windows
+Thumbs.db
+desktop.ini
+
+# --- Carpetas de editores ---
+# VS Code / VSCodium: se ignora la carpeta, salvo la lista de
+# extensiones recomendadas, que sí es útil compartir.
+.vscode/*
+!.vscode/extensions.json
+# JetBrains (WebStorm, PhpStorm…)
+.idea/
+
+# --- Dependencias de herramientas (validadores, Lighthouse…) ---
+# La web no usa librerías, pero si se instala alguna herramienta
+# de revisión con npm, sus paquetes no se suben.
+node_modules/
+
+# --- Registros (logs) ---
+*.log
+npm-debug.log*
+
+# --- Variables de entorno y secretos ---
+.env
+.env.*
+
+# --- Claude Code ---
+# La carpeta .claude/ SÍ se sube (agentes y skills del proyecto).
+# Solo se ignora la configuración local y personal de permisos.
+.claude/settings.local.json

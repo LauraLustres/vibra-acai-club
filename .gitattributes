@@ -1,2 +1,30 @@
-# Auto detect text files and perform LF normalization
+# ============================================================
+# .gitattributes — Vibra Açaí Club
+# Indica a Git cómo tratar cada tipo de archivo.
+# ============================================================
+
+# --- Regla general ---
+# Git detecta automáticamente qué archivos son de texto y
+# normaliza sus finales de línea (la regla que creó GitHub Desktop).
 * text=auto
+
+# --- Archivos de texto: final de línea LF siempre ---
+# Así los archivos son idénticos en Windows, macOS y Linux,
+# y no aparecen "cambios fantasma" por los saltos de línea.
+*.html text eol=lf
+*.css  text eol=lf
+*.js   text eol=lf
+*.md   text eol=lf
+*.svg  text eol=lf
+*.json text eol=lf
+
+# --- Archivos binarios: Git no los modifica ni intenta compararlos ---
+# Imágenes
+*.jpg   binary
+*.png   binary
+*.webp  binary
+# Vídeo
+*.mp4   binary
+# Fuentes
+*.woff  binary
+*.woff2 binary
