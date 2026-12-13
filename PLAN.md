@@ -11,7 +11,7 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 |---|---|---|---|---|
 | 1 | Análisis y planificación | — (sin código) | ✅ Completada | — |
 | 2 | Entorno, Git y documentación | `fase-2-entorno` | ✅ Completada | [LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1) |
-| 3 | Recursos y estructura HTML | `fase-3-html` | 🔄 En curso | — |
+| 3 | Recursos y estructura HTML | `fase-3-html` | 🔍 En revisión (PR abierto) | — |
 | 4 | CSS | `fase-4-css` | ⏳ Pendiente | — |
 | 5 | Responsive | `fase-5-responsive` | ⏳ Pendiente | — |
 | 6 | JavaScript e interacciones | `fase-6-javascript` | ⏳ Pendiente | — |
@@ -513,6 +513,19 @@ Al terminar la parte B:
 No fusiones.
 ```
 
+### Prompt 2 de Laura (literal): revisión de la parte A
+
+```text
+Apruebo la parte A. La hoja de contacto está muy bien. Antes de empezar la parte B:
+
+1. logo-vibra.svg: ajústalo a la paleta exacta (#DE593E y #5B6DB0) y haz único su id, con el mismo proceso y la misma comprobación píxel a píxel que en los demás SVG. Ahora que logo-vibra-carga.svg ya existe, no hay riesgo.
+2. Mapa: añade un número a cada pin (1 San Andrés, 2 La Marina), para que no se distingan solo por el color. En el HTML, la leyenda usará los mismos números.
+3. bowl-vegano-azul.webp y bowl-vegano-naranja.webp: elimínalas de assets/ porque no tienen uso en el diseño. Anótalo en RECURSOS.md y en PLAN.md.
+4. Regenera la hoja de contacto con estos cambios.
+
+Haz un commit por cada punto y luego empieza la parte B (HTML) según las instrucciones que ya te di. Al terminar, abre el PR, enséñame los <title> y el esquema de encabezados de cada página, y no fusiones.
+```
+
 ### Qué revisó o corrigió Laura (al empezar la fase)
 - **Corrección:** su editor en local es **Visual Studio Code**, no VSCodium. El `director` lo ha corregido en `PLAN.md` (con una nota en el prompt de la Fase 1), en `.gitignore`, en `.editorconfig` y en la skill `git-documentacion`. En `README.md` no aparecía.
 - Fusionó el PR de la Fase 2 ([LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1)).
@@ -544,15 +557,42 @@ No fusiones.
 - Hoja de contacto regenerada (v2).
 - Skill `recursos-rendimiento` puesta al día (ya no hay ids repetidos ni recursos "por crear").
 
-**Parte B — HTML:** *en curso.*
+**Parte B — HTML**
+- **Cómo se repartió el trabajo:** los agentes de `.claude/agents/` no están registrados como tipos de subagente en esta sesión de Claude Code (la sesión arranca fuera de la raíz del repo). Por eso el `director` y el `maquetador-html` fueron **la sesión principal siguiendo sus definiciones y skills**, y el `revisor-qa` se ejecutó como **subagente independiente** con su definición literal, en solo lectura.
+- `maquetador-html` (skills `html-accesible`, `recursos-rendimiento` e `identidad-visual`):
+  - `index.html`, `carta.html`, `club-vibra.html`, `donde-estamos.html` y `legal.html`, con el enlace "Saltar al contenido", la pantalla de carga (logo de carga en línea, `aria-hidden`), el header y el footer idénticos en las cinco. Sin plantillas: cada página es un HTML completo.
+  - Menú con `aria-current="page"` (ninguno en Inicio y Legal) y botón del menú móvil con `aria-expanded="false"`, `aria-controls="menu-movil"` y `hidden` hasta la Fase 6 (sin JS el menú se ve completo).
+  - Vídeo del hero con `autoplay muted loop playsinline`, `poster`, `preload="metadata"` y `aria-hidden`, y el botón de pausa con `hidden`.
+  - "Crea tu bowl": `<form>` con 3 `<fieldset>`/`<legend>` (radios de tamaño con `data-precio` y `data-incluidos`, 12 checkbox de toppings y 3 de extras) y un `<output aria-live="polite">` para el total.
+  - FAQ con `<details>`/`<summary>` (la primera abierta, como en Figma). Franja con la copia en `aria-hidden="true"`.
+  - Imágenes con `alt` (vacío en la decoración), `width`/`height` reales y `loading="lazy"` fuera del primer pantallazo.
+  - Mapa con la leyenda numerada (1 y 2) en los nombres de los locales.
+  - Titulares escritos en minúscula normal en el HTML: las mayúsculas de Anton se pondrán con CSS, para que los lectores de pantalla no deletreen.
+  - `css/` (6 archivos) y `js/` (10 módulos) creados vacíos con su comentario de cabecera y enlazados (`<script type="module" src="js/main.js">`).
+- **Validación:** el servicio web validator.w3.org respondió con un reto anti-bots (Cloudflare) a partir del segundo envío, así que se usó su mismo motor en local (`vnu.jar` 26.12.12, paquete `vnu-jar`, fuera del proyecto) y, además, `html-validate`. Resultado final: **0 errores y 0 avisos** en las 5 páginas con los dos. En `html-validate` hay 2 reglas desactivadas en línea y justificadas: `no-autoplay` (autoplay pedido por Laura) y `wcag/h32` (la calculadora no envía datos).
+- **Comprobaciones en navegador (Playwright):** sin imágenes rotas, sin ids duplicados, sin anclas ni referencias ARIA rotas, sin errores de consola servido por HTTP.
+- **`revisor-qa`:** informe adjunto en el PR. Encontró 3 problemas importantes y 5 menores. Corregidos por el `maquetador-html`:
+  - Sin JS, los formularios enviaban el email, el nombre y el mensaje a la URL (`?email=…`), en contra de lo que dice `legal.html`. Ahora los campos no llevan `name` y `forms.js` los leerá por `id`. Comprobado: la URL queda en `index.html?#`.
+  - `preload="auto"` → `metadata`.
+  - Secciones hero sin `aria-labelledby`. En Club, la newsletter tiene un nombre propio para no repetir "Únete al Club Vibra".
+  - El `<output>` decía "elige un tamaño" aunque ya se hubiera elegido. Ahora muestra "—" y su `for` incluye todos los controles.
+  - Los añadidos que no estaban registrados pasan a "Desviaciones de Figma" (24–31).
+  - Quedan para Laura: el autoplay sin JS y el orden del menú (ver "Pendiente").
 
 ### Decisiones
 - Alérgenos: aviso general de Figma, sin iconos por bowl; no se dibujan iconos `icon-alergeno-*`.
 - Tramo del vídeo: el inicio, porque abre con el letrero de Vibra y recorre el local, la barra y la preparación.
+- `logo-vibra.svg` ajustado a la paleta, pins del mapa numerados y `bowl-vegano-*` eliminados (decisiones de Laura en la revisión de la parte A).
+- `<title>` de las 5 páginas: los aprobados en la Fase 2, que se enseñan a Laura al cerrar esta fase.
+- Respuestas 2, 3 y 4 del FAQ: **redactadas por la IA, pendientes de validar por Laura** (en el HTML llevan el comentario `<!-- Texto IA: pendiente de validar por Laura -->`). La 1 es la de Figma.
+- Textos de `legal.html`, aclaraciones de precios y ayudas de "Crea tu bowl": redactados por la IA, pendientes de validar por Laura.
 
 ### Errores de la IA detectados
 - **Comparación de SVG no válida al principio:** el primer test cargaba las imágenes de forma que no se pintaban, así que daba "idénticas" sin comparar nada. El `director` lo detectó, rehízo la prueba comprobando que cada imagen se cargaba y añadió un control (con y sin celeste) que sí detecta diferencias.
 - **Icono de flor** con un agujero en el centro; corregido con un círculo central antes del commit.
+- **Formularios que filtraban datos a la URL sin JS** (`action="#"` con campos con `name`): lo detectó `revisor-qa`; corregido quitando los `name`.
+- **Comentarios de `html-validate` con `--`**: el motor del W3C avisaba de que no son XML válido. Corregido separando la explicación en otro comentario.
+- **Primera versión con un botón y un enlace que no estaban en Figma** ("Ver los locales" en Inicio y un enlace en la aclaración de precios): el propio `maquetador-html` los quitó antes del commit para no inventar contenido.
 
 ---
 
@@ -585,15 +625,25 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 21 | Footer sin el enlace "Ajustes de cookies" | La web no usa cookies: no hay nada que ajustar | 2 | ✅ Aprobada |
 | 22 | Colores de los SVG: el celeste pasa a verde en `arandanos.svg` y a azul en `forma-naranja.svg` | Concreta la desviación 16 | 2 | ✅ Aprobada |
 | 23 | Fotos sustitutas: `vasos-vibra` en la card Vibra Club y `lattes-vibra` en La Marina | No hay fotos propias | 2 | ✅ Aprobada |
+| 24 | Pins del mapa con número (1 San Andrés, 2 La Marina) y la misma numeración en los nombres de los locales | **Accesibilidad:** no distinguir solo por el color (WCAG 1.4.1) | 3 | ✅ Aprobada |
+| 25 | Ingredientes del Gocho Mood completados: "…crema de chocolate con avellanas y paçoca" | Figma corta el texto en "crema de chocolate con"; se completa con la carta de la web real (solo el dato) | 3 | ⏳ Pendiente de validar |
+| 26 | "En vibra" → "En Vibra" y "un espacio, un sabor," con comas | Ortografía (propuesto en la Fase 1) | 3 | ⏳ Pendiente de validar |
+| 27 | Aclaración de que los bowls de la casa y "Crea tu bowl" son productos distintos (Inicio y Carta), y precios de los bowls de la casa también en Carta | Decisión de Laura en la Fase 1; el texto lo redacta la IA | 3 | ✅ Aprobada (texto pendiente de validar) |
+| 28 | "Crea tu bowl": texto de ayuda en cada paso, "Topping extra +0,90 €" como fila informativa (no casilla) y bloque del total | El topping extra se cobra solo al pasar de los incluidos: una casilla lo cobraría dos veces. El total lo pinta la calculadora de la Fase 6 | 3 | ⏳ Pendiente de validar |
+| 29 | Locales con su nombre completo, horario y tipo de servicio en Inicio y en Dónde estamos | Decisión de Laura en la Fase 1 | 3 | ✅ Aprobada |
+| 30 | Encabezado oculto "Nuestros locales" en Dónde estamos | **Accesibilidad:** la sección del mapa no tiene título visible en Figma | 3 | ⏳ Pendiente de validar |
+| 31 | Página `legal.html` con introducción de proyecto académico e índice de anclas | Requisito de Laura (Fase 1); Figma no la tiene | 3 | ✅ Aprobada |
 
 ## Pendiente
 
 | Tema | Fase |
 |---|---|
-| Procesar recursos, en commits separados del HTML: vídeo de 15–20 s y < 3 MB, colores de los SVG, variante rosa del logo, iconos nuevos, mapa SVG y fuentes woff2 | Inicio de la Fase 3 |
-| Enseñar a Laura los `<title>` de cada página | 3 |
-| Validar las respuestas del FAQ redactadas por la IA | 3 |
-| Textos menores de Figma: "En vibra" → "En Vibra"; "UN ESPACIO UN SABOR" sin coma | 3 |
+| Validar las respuestas 2–4 del FAQ, los textos de `legal.html`, las aclaraciones de precios y las ayudas de "Crea tu bowl" (**pendientes de validar por Laura**) | 3 |
+| Validar las desviaciones 25, 26, 28 y 30 | 3 |
+| **Vídeo sin JS:** se reproduce solo y su botón de pausa está oculto hasta que llegue `video.js` (WCAG 2.2.2). Opciones: quitar `autoplay` y que lo arranque el JS solo sin movimiento reducido, o dejar el botón visible sin JS | Decide Laura (antes de la Fase 6) |
+| **Orden del menú:** en el HTML va logo → Dónde → Club → Carta; en Figma se ve Dónde \| logo \| Club \| Carta. Si se recoloca con CSS, el orden del tabulador no coincidirá con el visual | Decide Laura (antes de la Fase 4) |
+| Precarga de las fuentes (`<link rel="preload">`) junto con los `@font-face` | 4 |
+| Franja animada: forma de pausarla o anularla con movimiento reducido | 4 y 6 |
 | Muestra del naranja original frente a un naranja oscuro para titulares sobre rosa; elige Laura | 4 |
 | Propuesta de móvil y tablet por página (márgenes y reorganización de bloques), aprobada **antes** de programarla | 5 |
 | Marcar la lista "Requisitos de la PEC" del README a medida que se cumpla | Cada fase |
