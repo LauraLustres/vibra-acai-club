@@ -14,7 +14,7 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 | 3 | Recursos y estructura HTML | `fase-3-html` | ✅ Completada | [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) |
 | 4 | CSS | `fase-4-css` | ✅ Completada | [LauraLustres/vibra-acai-club#3](https://github.com/LauraLustres/vibra-acai-club/pull/3) |
 | 5 | Responsive | `fase-5-responsive` | ✅ Completada | [LauraLustres/vibra-acai-club#4](https://github.com/LauraLustres/vibra-acai-club/pull/4) |
-| 6 | JavaScript e interacciones | `fase-6-javascript` | 🔄 En curso | — |
+| 6 | JavaScript e interacciones | `fase-6-javascript` | 👀 En revisión (PR abierto) | — |
 | 7 | Revisión | `fase-7-revision` | ⏳ Pendiente | — |
 | 8 | Documentación y entrega | `fase-8-entrega` | ⏳ Pendiente | — |
 
@@ -1086,6 +1086,14 @@ Por el modo de ahorro que pidió Laura, la sesión principal aplicó directament
 
 ### Registro
 - Barra superior del header: de marrón a rosa (no se nota y el alto no cambia). Desviación 48.
+- `desarrollador-js`: loader.js con script en línea en el `<head>` (una vez por sesión, ≤ 2 s, nunca con movimiento reducido, retirada de seguridad a los 2,5 s).
+- `desarrollador-js`: menu.js (aria-expanded, icono abrir/cerrar, foco atrapado, Esc, cierre al pasar a escritorio).
+- `desarrollador-js`: video.js (play solo sin movimiento reducido, botón visible) y franja.js nuevo (botón de pausa, WCAG 2.2.2).
+- `desarrollador-js`: forms.js (validación accesible y éxito simulado en los 3 formularios) y bowl-builder.js (total en vivo con aria-live).
+- `desarrollador-js`, con margen: hero.js (entrada del hero) y reveal.js (titulares `h2` palabra a palabra e imágenes con IntersectionObserver). Sin hacer: accordion.js y parallax.js.
+- 🔍 Sesión principal: HTML válido en las 5 páginas y consola sin errores a 375 px, con y sin movimiento reducido.
+- Error de la IA: el primer commit de JS importa franja.js, que llega 3 commits después (solo los commits intermedios quedan incompletos).
+- 💡 Pendiente de Laura: textos de error y éxito de los formularios, estilo de los botones de pausa (desviación 49) y palabra a palabra en todos los `h2`.
 
 ## Desviaciones de Figma
 
@@ -1141,6 +1149,7 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 46 | Controles visibles en "Crea tu bowl": radio redondo de 24 px con punto naranja y fila en rosa claro al marcarlo para los tamaños; casilla cuadrada para toppings y extras (Figma: tamaños sin control, toppings con círculo, extras sin control) | **Accesibilidad:** el usuario tiene que ver qué puede marcar y qué ha marcado (WCAG 1.4.11 y 3.3.2); un círculo indica elección única, así que las elecciones múltiples llevan casilla | 4 | ✅ Aprobada |
 | 47 | Mapa de Dónde estamos con el SVG real (`mapa-locales.svg`, 680 × 500) a 700 px de ancho y su proporción (≈ 515 px de alto), arriba de la columna; en Figma el hueco era un marcador de 700 × 760 | Mismo criterio que las desviaciones 39 y 45: se usa el recurso real sin deformarlo | 4 | ✅ Aprobada |
 | 48 | Barra superior del header en rosa (Figma: marrón de 4 px) | Decisión de Laura en la Fase 6: que no se note | 6 | ✅ Aprobada |
+| 49 | Botones de pausa redondos (vídeo y franja) en azul texto con icono crema, de 48 px | **Accesibilidad:** WCAG 2.2.2; Figma no los tiene | 6 | 💡 Propuesta |
 
 ### Recuento por motivo
 
@@ -1148,11 +1157,11 @@ Para la comparación final. Cada desviación cuenta en su motivo principal. Se a
 
 | Motivo | Nº | Desviaciones |
 |---|---|---|
-| **Accesibilidad** (contraste, WCAG, alternativas) | 16 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37, 38, 40, 41, 42, 43, 46 |
+| **Accesibilidad** (contraste, WCAG, alternativas) | 17 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37, 38, 40, 41, 42, 43, 46, 49 |
 | **Datos y contenido** (datos reales, correcciones de Figma, textos nuevos) | 13 | 6, 7, 8, 9, 10, 11, 18, 19, 25, 26, 27, 29, 31 |
 | **Decisiones de diseño** (de Laura o de coherencia visual) | 12 | 5, 13, 14, 15, 16, 20, 22, 36, 39, 45, 47, 48 |
 | **Técnicas** (lo exige la implementación o faltan recursos) | 6 | 12, 17, 21, 23, 28, 44 |
-| **Total** | **47** | Todas aprobadas. No cuenta la 3, descartada: es una excepción consciente (abajo) |
+| **Total** | **48** | Aprobadas, salvo la 49 (💡). No cuenta la 3, descartada: es una excepción consciente (abajo) |
 
 
 ### Excepciones conscientes de accesibilidad
