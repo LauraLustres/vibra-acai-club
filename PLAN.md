@@ -13,8 +13,8 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 | 2 | Entorno, Git y documentación | `fase-2-entorno` | ✅ Completada | [LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1) |
 | 3 | Recursos y estructura HTML | `fase-3-html` | ✅ Completada | [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) |
 | 4 | CSS | `fase-4-css` | ✅ Completada | [LauraLustres/vibra-acai-club#3](https://github.com/LauraLustres/vibra-acai-club/pull/3) |
-| 5 | Responsive | `fase-5-responsive` | 👀 En revisión (PR abierto) | — |
-| 6 | JavaScript e interacciones | `fase-6-javascript` | ⏳ Pendiente | — |
+| 5 | Responsive | `fase-5-responsive` | ✅ Completada | [LauraLustres/vibra-acai-club#4](https://github.com/LauraLustres/vibra-acai-club/pull/4) |
+| 6 | JavaScript e interacciones | `fase-6-javascript` | 🔄 En curso | — |
 | 7 | Revisión | `fase-7-revision` | ⏳ Pendiente | — |
 | 8 | Documentación y entrega | `fase-8-entrega` | ⏳ Pendiente | — |
 
@@ -1077,6 +1077,16 @@ Por el modo de ahorro que pidió Laura, la sesión principal aplicó directament
 - 🔍 Comprobado a 320, 375, 768, 1024 y 1280 px en las 5 páginas: sin scroll horizontal, sin titulares cortados y campos de al menos 44 px de alto. Menú simulado abierto y cerrado a 375 px.
 - Capturas a 375 px en `docs/revisiones/fase-5/`.
 
+## Fase 6 — JavaScript e interacciones
+
+**Modo ahorro.** Agente: `desarrollador-js`.
+
+### Prompt de Laura (literal, resumido en lo largo)
+> vale, todo bien. corrige: en la parte de arriba hay una franja en marrón en el header de todas las páginas quitalo o ponlo del rosa del header para que no se note. cuando corrijas eso: He fusionado el PR de la Fase 5. FASE 6 — JAVASCRIPT E INTERACCIONES. Rama fase-6-javascript. MODO AHORRO. Usa desarrollador-js. […] IMPRESCINDIBLE: 1. Menú móvil […] 2. Pantalla de carga […] 3. Vídeo […] 4. Botón de pausa de la franja. 5. Validación de los 3 formularios […] 6. Calculadora de "Crea tu bowl" […] SI QUEDA MARGEN: 7. Entrada del hero tras la carga y titulares palabra a palabra. 8. Imágenes que se descubren al aparecer, con IntersectionObserver. […] Abre el PR "Fase 6: JavaScript" y no lo fusiones.
+
+### Registro
+- Barra superior del header: de marrón a rosa (no se nota y el alto no cambia). Desviación 48.
+
 ## Desviaciones de Figma
 
 Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
@@ -1130,6 +1140,7 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 45 | Ilustración del CTA con el SVG real `bowls-apilados.svg`, de composición más compacta que el dibujo de Figma; se dimensiona por alto (420 px) | Mismo criterio que la desviación 39: se usa el recurso real | 4 | ✅ Aprobada |
 | 46 | Controles visibles en "Crea tu bowl": radio redondo de 24 px con punto naranja y fila en rosa claro al marcarlo para los tamaños; casilla cuadrada para toppings y extras (Figma: tamaños sin control, toppings con círculo, extras sin control) | **Accesibilidad:** el usuario tiene que ver qué puede marcar y qué ha marcado (WCAG 1.4.11 y 3.3.2); un círculo indica elección única, así que las elecciones múltiples llevan casilla | 4 | ✅ Aprobada |
 | 47 | Mapa de Dónde estamos con el SVG real (`mapa-locales.svg`, 680 × 500) a 700 px de ancho y su proporción (≈ 515 px de alto), arriba de la columna; en Figma el hueco era un marcador de 700 × 760 | Mismo criterio que las desviaciones 39 y 45: se usa el recurso real sin deformarlo | 4 | ✅ Aprobada |
+| 48 | Barra superior del header en rosa (Figma: marrón de 4 px) | Decisión de Laura en la Fase 6: que no se note | 6 | ✅ Aprobada |
 
 ### Recuento por motivo
 
@@ -1139,9 +1150,9 @@ Para la comparación final. Cada desviación cuenta en su motivo principal. Se a
 |---|---|---|
 | **Accesibilidad** (contraste, WCAG, alternativas) | 16 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37, 38, 40, 41, 42, 43, 46 |
 | **Datos y contenido** (datos reales, correcciones de Figma, textos nuevos) | 13 | 6, 7, 8, 9, 10, 11, 18, 19, 25, 26, 27, 29, 31 |
-| **Decisiones de diseño** (de Laura o de coherencia visual) | 11 | 5, 13, 14, 15, 16, 20, 22, 36, 39, 45, 47 |
+| **Decisiones de diseño** (de Laura o de coherencia visual) | 12 | 5, 13, 14, 15, 16, 20, 22, 36, 39, 45, 47, 48 |
 | **Técnicas** (lo exige la implementación o faltan recursos) | 6 | 12, 17, 21, 23, 28, 44 |
-| **Total** | **46** | Todas aprobadas. No cuenta la 3, descartada: es una excepción consciente (abajo) |
+| **Total** | **47** | Todas aprobadas. No cuenta la 3, descartada: es una excepción consciente (abajo) |
 
 
 ### Excepciones conscientes de accesibilidad
