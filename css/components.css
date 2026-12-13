@@ -1488,8 +1488,10 @@
 
 .palabra {
   display: inline-block;
-  padding-block: 0.12em;
-  margin-block: -0.12em;
+  /* Máscara ampliada abajo para que no recorte la cedilla de "AÇAÍ" ni otros
+     descendentes de Anton (con 0,12em la cortaba; corrección de Laura, Fase 7) */
+  padding-block: 0.15em 0.4em;
+  margin-block: -0.15em -0.4em;
   overflow: hidden;   /* Respaldo para navegadores sin overflow: clip */
   overflow: clip;
   vertical-align: top;

@@ -23,7 +23,7 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 Última actualización: cierre de las Fases 7 y 8.
 
 - **Fases 1 a 6:** completadas y fusionadas. **Fases 7 y 8:** terminadas en la rama `fase-7-8-entrega`, con el PR abierto para que lo revise Laura.
-- **Falta (Laura):** las respuestas a las 5 preguntas de la comparación del README y activar GitHub Pages (rama `main`, carpeta raíz) para <https://lauralustres.github.io/vibra-acai-club/>.
+- **Falta (Laura):** activar GitHub Pages (rama `main`, carpeta raíz) para <https://lauralustres.github.io/vibra-acai-club/>.
 - **Ver la web en local:** mejor por HTTP (`python3 -m http.server`). Con doble clic (`file://`) el JS funciona, pero el navegador bloquea las fuentes.
 - **Notas técnicas:** validación con vnu en local (validator.w3.org bloquea las peticiones automáticas); los PR se abren con `gh api repos/LauraLustres/vibra-acai-club/pulls`, porque `gh pr create` falla.
 
@@ -1068,7 +1068,8 @@ Por el modo de ahorro que pidió Laura, la sesión principal aplicó directament
 - Sesión principal: más espacio entre el titular de Inicio y el vídeo, proporcional al titular (la cedilla de "AÇAÍ" casi lo tocaba).
 - `revisor-qa` (una vez): 0 bloqueantes y 0 importantes; 4 menores, anotados en "Pendiente".
 - 🔍 HTML válido en las 5 páginas (vnu: 0 errores).
-- README completo (salvo las 5 respuestas de Laura) y lista "Requisitos de la PEC" marcada.
+- README completo y lista "Requisitos de la PEC" marcada; las 5 respuestas de la comparación las escribió Laura y se copiaron tal cual.
+- Corrección: la cedilla de "AÇAÍ" seguía "chocando". 🔍 La causa real era que la máscara de la animación de las letras (`.palabra`, 0,12em) la recortaba por abajo. Se amplía la máscara (0,4em abajo) y se deshace el hueco extra con el vídeo. Error de la IA: el primer arreglo atacó el síntoma (la distancia) y no la causa.
 
 ## Resumen final
 
@@ -1165,7 +1166,6 @@ Conocido al cerrar el proyecto (hallazgos menores de `revisor-qa` en la Fase 7 y
 
 | Tema | Quién |
 |---|---|
-| Respuestas a las 5 preguntas de la comparación del README | Laura |
 | Activar GitHub Pages (`main`, raíz) | Laura |
 | Con `file://` las fuentes no cargan (limitación del navegador; por HTTP o Pages, bien). Anotado en el README | — |
 | A 1024 px, "Únete al Club Vibra" de la newsletter de Inicio sobresale 38 px de su columna (no tapa nada) | Menor |

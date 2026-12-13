@@ -46,9 +46,7 @@
 
 .hero__media {
   position: relative;
-  /* Hueco extra proporcional al titular: la cedilla de "AÇAÍ" baja por debajo
-     de la línea y casi tocaba el vídeo (corrección de Laura, Fase 7) */
-  margin: calc(var(--espacio-hero) + 0.2 * var(--fs-display)) var(--espacio-s) 0;
+  margin: var(--espacio-hero) var(--espacio-s) 0;
 }
 
 .hero__video {
