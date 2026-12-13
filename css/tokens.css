@@ -1,5 +1,213 @@
 /* ==========================================================================
    Vibra Açaí Club · css/tokens.css
-   Variables de diseño: paleta (con --color-azul-texto), tipografías y @font-face, escala con clamp(), espaciados, radios, duraciones y curvas.
-   Se escribe en la Fase 4 (estilista-css). Vacío en la Fase 3.
+   Variables de diseño: paleta (con --color-azul-texto), colores derivados
+   (hover, línea del pie y foco), @font-face, escala tipográfica con clamp(),
+   espaciados, márgenes laterales, radios, medidas de cabecera y botones,
+   duraciones, curvas y capas (z-index).
+   Es el ÚNICO archivo con valores de color: el resto usa var(--color-…).
+   Fase 4 (estilista-css), parte A.
    ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Fuentes alojadas en el proyecto (assets/fonts/, licencia OFL)
+   Rutas relativas a css/. font-display: swap para no bloquear el texto.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Anton";
+  src: url("../assets/fonts/anton-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("../assets/fonts/red-hat-display-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("../assets/fonts/red-hat-display-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("../assets/fonts/red-hat-display-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("../assets/fonts/red-hat-display-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+:root {
+  /* ------------------------------------------------------------------------
+     2. Paleta de la guía de estilo (skill identidad-visual, tabla 1)
+     ------------------------------------------------------------------------ */
+  --color-rosa: #DFB2CF;
+  --color-naranja: #DE593E;
+  --color-azul: #5B6DB0;        /* Solo texto GRANDE (≥ 24 px o ≥ 18,66 px en negrita) */
+  --color-azul-texto: #3C4A7D;  /* Texto pequeño azul y enlaces del menú */
+  --color-crema: #EBE7E3;
+  --color-verde: #C6D38B;
+  --color-marron: #4D3532;
+  --color-rosa-claro: #F0D5E6;  /* Detalles y títulos de los pasos de Club (sobre azul, 3,61:1) */
+  --color-blanco: #FFFFFF;      /* Texto pequeño sobre las secciones azules (4,93:1) */
+
+  /* ------------------------------------------------------------------------
+     3. Colores derivados
+     Hover de botones: un 8 % más oscuro (mezcla con negro al 8 %).
+     ------------------------------------------------------------------------ */
+  --color-azul-hover: color-mix(in srgb, var(--color-azul) 92%, black);
+  --color-azul-texto-hover: color-mix(in srgb, var(--color-azul-texto) 92%, black);
+  --color-naranja-hover: color-mix(in srgb, var(--color-naranja) 92%, black);
+
+  /* Línea separadora del pie: marrón más claro de Figma (≈ rgb(100, 79, 76)) */
+  --color-pie-linea: color-mix(in srgb, var(--color-crema) 15%, var(--color-marron));
+
+  /* Color del contorno de foco. Por defecto azul texto (4,62:1 sobre rosa y
+     6,92:1 sobre crema). Las secciones oscuras lo cambian a crema. */
+  --color-foco: var(--color-azul-texto);
+
+  /* ------------------------------------------------------------------------
+     4. Tipografías
+     ------------------------------------------------------------------------ */
+  --font-titular: Anton, "Arial Narrow", sans-serif;
+  --font-texto: "Red Hat Display", system-ui, sans-serif;
+
+  --lh-titular: 1.1;  /* ≥ 1 para que no se corten la Ç ni las tildes */
+  --lh-texto: 1.5;
+
+  /* ------------------------------------------------------------------------
+     5. Escala tipográfica (Figma a 1280 px → clamp() fluido)
+     ------------------------------------------------------------------------ */
+  --fs-display: clamp(3.5rem, 12vw, 10.75rem);    /* 172 px */
+  --fs-h2: clamp(2.5rem, 6.5vw, 5.25rem);         /*  84 px */
+  --fs-h3: clamp(1.75rem, 2.6vw, 2.125rem);       /*  34 px (también la franja) */
+  --fs-body: clamp(1rem, 1.2vw, 1.125rem);        /*  18 px */
+  --fs-price: clamp(1.375rem, 2.2vw, 1.875rem);   /*  30 px */
+
+  /* Tamaños de los componentes comunes */
+  --fs-nav: clamp(1.5rem, 2.3vw, 1.8125rem);      /* 29 px; nunca < 24 px: la píldora es crema sobre azul/naranja */
+  --fs-boton: clamp(1.5rem, 2.2vw, 1.75rem);      /* 28 px; nunca < 24 px (texto grande) */
+  --fs-boton-pequeno: 1.25rem;                    /* 20 px; texto pequeño, por eso fondo azul texto */
+  --fs-pie-titulo: 1.25rem;                       /* 20 px */
+  --fs-pie-enlace: 0.9375rem;                     /* 15 px */
+  --fs-mini: 0.75rem;                             /* 12 px (créditos) */
+  --fs-pie-marca: clamp(2.25rem, 5vw, 4rem);      /* 64 px */
+
+  /* ------------------------------------------------------------------------
+     6. Espaciados (escala en rem)
+     ------------------------------------------------------------------------ */
+  --espacio-3xs: 0.25rem;  /*  4 px */
+  --espacio-2xs: 0.5rem;   /*  8 px */
+  --espacio-xs: 0.75rem;   /* 12 px */
+  --espacio-s: 1rem;       /* 16 px */
+  --espacio-m: 1.5rem;     /* 24 px */
+  --espacio-l: 2rem;       /* 32 px */
+  --espacio-xl: 3rem;      /* 48 px */
+  --espacio-2xl: 4rem;     /* 64 px */
+  --espacio-3xl: 6rem;     /* 96 px */
+
+  /* Relleno vertical de las secciones (propuesta: Figma no fija un valor único) */
+  --espacio-seccion: clamp(3.5rem, 8vw, 7.5rem);
+
+  /* ------------------------------------------------------------------------
+     7. Rejilla y márgenes laterales
+     ------------------------------------------------------------------------ */
+  --ancho-contenedor: 70rem;              /* 1120 px */
+  --gutter: 1.25rem;                      /* Provisional, se decide en la Fase 5 */
+  --gutter-cabecera: var(--gutter);       /* Provisional, se decide en la Fase 5 */
+
+  /* ------------------------------------------------------------------------
+     8. Radios, bordes y foco
+     ------------------------------------------------------------------------ */
+  --radius-card: 1.5rem;
+  --radius-pildora: 999px;
+
+  --borde-barra: 4px;          /* Barra marrón superior del header */
+  --borde-linea-pie: 2px;
+  --grosor-subrayado: 4px;     /* Subrayado naranja del menú (activo y hover) */
+  --separacion-subrayado: 0.3em;
+  --borde-foco: 3px;
+  --separacion-foco: 4px;
+
+  /* ------------------------------------------------------------------------
+     9. Cabecera (medidas de Figma a 1280 px en los valores de escritorio)
+     ------------------------------------------------------------------------ */
+  --alto-logo-cabecera: 4.5rem;           /* Provisional en móvil (Fase 5) */
+  --alto-cabecera: 12.5rem;               /* Provisional en móvil: logo + menú en 2 filas */
+  --ancho-pildora-menu: 8.625rem;         /* 138 px: píldora "Carta" en escritorio */
+  --alto-pildora-menu: 3.8125rem;         /*  61 px */
+  --hueco-menu: 3.875rem;                 /*  62 px entre "Club Vibra" y "Carta" */
+
+  /* ------------------------------------------------------------------------
+     10. Botones (tabla 3 de identidad-visual: medidas de las páginas de Figma)
+     ------------------------------------------------------------------------ */
+  --alto-boton: 3.75rem;                  /* 60 px */
+  --padding-boton: 2.5rem;                /* 40 px */
+  --alto-boton-pequeno: 2.9375rem;        /* 47 px */
+  --padding-boton-pequeno: 1.25rem;       /* 20 px */
+  --giro-hover: -4deg;
+
+  /* ------------------------------------------------------------------------
+     11. Franja animada y pie
+     ------------------------------------------------------------------------ */
+  --alto-franja: 5rem;                    /* 80 px */
+  --alto-logo-pie: 6rem;                  /* Provisional en móvil (Fase 5) */
+
+  /* ------------------------------------------------------------------------
+     12. Duraciones y curvas (skill javascript-animaciones, sección 4)
+     ------------------------------------------------------------------------ */
+  --dur-rapida: 200ms;
+  --dur-media: 400ms;
+  --dur-lenta: 800ms;
+  --dur-franja: 35s;                      /* Una vuelta completa de la franja */
+  --curva-salida: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ------------------------------------------------------------------------
+     13. Capas
+     ------------------------------------------------------------------------ */
+  --z-cabecera: 100;
+  --z-carga: 1000;
+  --z-salto: 1100;                        /* "Saltar al contenido", por encima de todo */
+}
+
+
+/* --------------------------------------------------------------------------
+   14. Valores que cambian con el ancho (mobile-first)
+   -------------------------------------------------------------------------- */
+
+/* Tablet: provisional hasta la Fase 5 */
+@media (min-width: 48em) {
+  :root {
+    --gutter: 2.5rem;                     /* Provisional, se decide en la Fase 5 */
+    --alto-cabecera: 9.75rem;             /* Provisional: logo + menú en 1 fila */
+  }
+}
+
+/* Escritorio: medidas de Figma */
+@media (min-width: 64em) {
+  :root {
+    --gutter: 5rem;                       /* 80 px */
+    --gutter-cabecera: 3.5rem;            /* 56 px: el header de Figma no usa 80 px */
+    --alto-logo-cabecera: 8.4375rem;      /* 135 px visibles en Figma */
+    --alto-cabecera: 11.375rem;           /* 4 px de barra + 178 px = 182 px */
+    --alto-logo-pie: 8.4375rem;           /* 135 px */
+  }
+}
