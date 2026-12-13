@@ -10,8 +10,8 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 | Fase | Nombre | Rama | Estado | PR |
 |---|---|---|---|---|
 | 1 | Análisis y planificación | — (sin código) | ✅ Completada | — |
-| 2 | Entorno, Git y documentación | `fase-2-entorno` | 👀 En revisión | [LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1) |
-| 3 | HTML | `fase-3-html` | ⏳ Pendiente | — |
+| 2 | Entorno, Git y documentación | `fase-2-entorno` | ✅ Completada | [LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1) |
+| 3 | Recursos y estructura HTML | `fase-3-html` | 🔄 En curso | — |
 | 4 | CSS | `fase-4-css` | ⏳ Pendiente | — |
 | 5 | Responsive | `fase-5-responsive` | ⏳ Pendiente | — |
 | 6 | JavaScript e interacciones | `fase-6-javascript` | ⏳ Pendiente | — |
@@ -174,8 +174,10 @@ Forma de trabajar con Git a partir de ahora:
 - Una rama por fase (por ejemplo fase-2-entorno).
 - Commits pequeños en español.
 - Al terminar cada fase, abre un pull request a main para que yo lo revise y lo fusione.
-- Yo trabajo en local con GitHub Desktop y VSCodium. Si hago cambios a mano, te avisaré para que actualices tu copia antes de seguir.
+- Yo trabajo en local con GitHub Desktop y Visual Studio Code. Si hago cambios a mano, te avisaré para que actualices tu copia antes de seguir.
 ```
+
+> Nota: en el prompt original ponía "VSCodium". Laura lo corrigió en la Fase 3: el editor que usa es Visual Studio Code. Se corrige aquí a petición suya.
 
 ### Qué hizo la IA
 
@@ -405,7 +407,7 @@ Registra en PLAN.md, en la entrada de la Fase 2, lo que he revisado y corregido.
   - investigó los alérgenos en la web real y los dejó documentados en `docs/RECURSOS.md`, sin usarlos todavía.
 
 ### Qué revisó o corrigió Laura
-- Revisó el PR y lo valoró positivamente, pero pidió cambios antes de fusionarlo.
+- Revisó el PR y lo valoró positivamente. Tras los cambios, lo fusionó., pero pidió cambios antes de fusionarlo.
 - **Corrección:** la IA había copiado en el prompt 1 de la Fase 1 la ruta interna del archivo adjunto (`@"/root/.claude/uploads/…"`). Laura pidió sustituirla por "(con el zip vibra-acai-club-recursos.zip adjunto)".
 - **README:** aportó las 5 preguntas de la comparación (faltaban) y pidió la lista "Requisitos de la PEC", que se irá marcando.
 - **Créditos:** aceptó la redacción y pidió añadir que es un proyecto académico sin ánimo de lucro y que no es la web oficial.
@@ -433,6 +435,97 @@ Registra en PLAN.md, en la entrada de la Fase 2, lo que he revisado y corregido.
 **Hallazgo sobre los alérgenos** (para que Laura decida):
 - 🔍 La carta de la web real muestra los alérgenos de cada bowl **solo como pictogramas, sin nombres**. El texto alternativo es el mismo en todos y remite al personal.
 - 💡 La lectura de los pictogramas está en `docs/RECURSOS.md`, marcada como interpretación de la IA y **sin usar** hasta que Laura decida.
+
+---
+
+## Fase 3 — Recursos y estructura HTML
+
+**Fecha:** 13/12/2026 · **Agentes:** `director` coordina, `maquetador-html` escribe el HTML y `revisor-qa` revisa antes del PR. La parte A (recursos) la ejecuta el `director` siguiendo la skill `recursos-rendimiento`.
+
+### Prompt de Laura (literal)
+
+```text
+Corrección: en local no uso VSCodium, sino Visual Studio Code (con GitHub Desktop). Corrígelo en PLAN.md, README.md y en cualquier otro archivo donde aparezca, y regístralo en PLAN.md como corrección mía.
+
+He fusionado el PR de la Fase 2. Alérgenos: usamos solo el aviso general de Figma, sin iconos por bowl. Deja tu tabla en RECURSOS.md como consulta documentada y "no usada", y regístralo en PLAN.md.
+
+FASE 3 — RECURSOS Y ESTRUCTURA HTML
+
+Actualiza main y crea la rama fase-3-html. Trabaja usando los agentes del proyecto (director coordina, maquetador-html escribe, revisor-qa revisa antes del PR) y sigue sus skills. Indica en PLAN.md qué agente hizo cada parte.
+
+La fase tiene dos partes con una parada obligatoria entre ellas.
+
+PARTE A — PROCESAR RECURSOS (commits separados, uno por tipo de recurso)
+1. Vídeo:
+   - Recorta hero.mp4 a 15-20 s, eligiendo el tramo más representativo del local, y comprímelo por debajo de 3 MB, sin audio y con faststart.
+   - Regenera hero-poster.jpg a partir del primer fotograma del tramo elegido, para que no haya salto al empezar.
+2. SVG:
+   - Ajusta los colores a la paleta exacta y sustituye el celeste.
+   - Haz únicos los ids internos (clip-path, etc.) para que se puedan usar en línea.
+   - Elimina los metadatos innecesarios sin cambiar el dibujo.
+3. Logo de la pantalla de carga: crea un archivo aparte, logo-vibra-carga.svg, con el logo en rosa y sin "AÇAÍ CLUB", y con cada letra como un elemento separado, para animarla en la Fase 6. No modifiques logo-vibra.svg.
+4. Iconos nuevos en SVG, con el estilo de los existentes y con la paleta:
+   - 5 de beneficios (corazón, rayo, escudo, flor, gota).
+   - 3 de ventajas del club (estrella, rayo, corazón; reutiliza los que puedas).
+   - Escudo de alérgenos.
+5. Mapa ilustrado en SVG con 2 pins (San Andrés y La Marina), según Figma.
+6. Fuentes: descarga Anton y Red Hat Display en woff2 (solo los pesos decididos, subconjunto latino) en assets/fonts/, con sus licencias OFL.
+7. Actualiza docs/RECURSOS.md con el resultado: tamaños, pesos de archivo y qué se ha generado con IA.
+
+PARADA: al terminar la parte A, haz push y genera una hoja de contacto en docs/revisiones/fase-3-recursos.png con todos los SVG procesados, los iconos nuevos, el mapa y el logo de carga, sobre fondos de la paleta. Así los reviso visualmente.
+Dime también la duración, el peso y el tramo del vídeo.
+NO empieces la parte B hasta que te lo apruebe.
+
+PARTE B — HTML (cuando yo apruebe la parte A)
+- Cinco páginas: index.html, carta.html, club-vibra.html, donde-estamos.html y legal.html. Header y footer idénticos en todas (sin plantillas ni compilación).
+- Requisitos:
+  - HTML semántico: landmarks, un solo h1 por página, encabezados en orden.
+  - Enlace "Saltar al contenido" y aria-current en la página activa.
+  - Botón del menú móvil preparado, con aria-expanded y aria-controls.
+- Contenido:
+  - Todo el de Figma, con las decisiones de la Fase 1: precios, locales con horarios, extras y 5 bowls en Carta.
+  - Respuestas del FAQ redactadas por ti y marcadas en PLAN.md como "pendientes de validar por Laura".
+  - legal.html con textos breves y genéricos, indicando que es un proyecto académico.
+- "Crea tu bowl": formulario real.
+  - Tamaño con radios.
+  - Toppings y extras con checkbox.
+  - fieldset y legend en cada grupo.
+  - Debe funcionar y leerse sin JS.
+- FAQ con <details> y <summary>.
+- Vídeo con autoplay muted loop playsinline y poster. El botón de pausa se deja en el HTML, oculto con el atributo hidden hasta que lo active el JS.
+- Franja animada: texto duplicado con aria-hidden="true" en la copia.
+- Imágenes:
+  - alt descriptivo, o vacío si son decorativas.
+  - width y height reales.
+  - loading="lazy" salvo en las del primer pantallazo.
+- Formularios:
+  - label en cada campo, con los type, required y autocomplete correctos.
+  - action vacío o "#": el envío se simulará en la Fase 6.
+- Deja enlazados los CSS y JS previstos en la Fase 1, creados vacíos con un comentario de cabecera. No escribas CSS ni JS todavía.
+- Valida las 5 páginas con el validador del W3C (o con html-validate si no tienes acceso) y corrige todos los errores.
+- Pasa revisor-qa y adjunta su informe en el PR.
+
+Al terminar la parte B:
+- Haz commits por página.
+- Abre el PR "Fase 3: recursos y estructura HTML".
+- Enséñame los <title> y el esquema de encabezados (h1-h3) de cada página.
+- Actualiza PLAN.md.
+No fusiones.
+```
+
+### Qué revisó o corrigió Laura (al empezar la fase)
+- **Corrección:** su editor en local es **Visual Studio Code**, no VSCodium. El `director` lo ha corregido en `PLAN.md` (con una nota en el prompt de la Fase 1), en `.gitignore`, en `.editorconfig` y en la skill `git-documentacion`. En `README.md` no aparecía.
+- Fusionó el PR de la Fase 2 ([LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1)).
+- **Alérgenos:** solo el aviso general de Figma, sin iconos por bowl. La tabla de pictogramas queda en `docs/RECURSOS.md` como consulta documentada y **no usada**.
+
+### Qué hizo la IA
+*En curso.*
+
+### Decisiones
+- Alérgenos: aviso general de Figma, sin iconos por bowl; no se dibujan iconos `icon-alergeno-*`.
+
+### Errores de la IA detectados
+*En curso.*
 
 ---
 
@@ -470,7 +563,6 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 
 | Tema | Fase |
 |---|---|
-| **Alérgenos:** decidir si se usan los pictogramas de la web real (ver `docs/RECURSOS.md` → Alérgenos) o solo el aviso general | Antes de la Fase 3 |
 | Procesar recursos, en commits separados del HTML: vídeo de 15–20 s y < 3 MB, colores de los SVG, variante rosa del logo, iconos nuevos, mapa SVG y fuentes woff2 | Inicio de la Fase 3 |
 | Enseñar a Laura los `<title>` de cada página | 3 |
 | Validar las respuestas del FAQ redactadas por la IA | 3 |

@@ -43,11 +43,10 @@ Mismo estilo que los existentes: formas planas, trazo redondeado, `viewBox` cuad
 |---|---|
 | `icon-corazon.svg` | Beneficio "Mejora la salud del corazón" y ventaja "Novedades" |
 | `icon-rayo.svg` | "Aumenta la energía" y "Descuentos" |
-| `icon-escudo.svg` | "Fortalece el sistema inmune" y aviso general de alérgenos de Carta |
+| `icon-escudo.svg` | "Fortalece el sistema inmune" y aviso general de alérgenos de Carta (no hay iconos de alérgenos por bowl: decisión de la Fase 3) |
 | `icon-flor.svg` | "Mejora la función cognitiva" |
 | `icon-gota.svg` | "Mejora la salud de la piel" |
 | `icon-estrella.svg` | Ventaja "Premios" |
-| `icon-alergeno-*.svg` | Iconos de alérgenos por bowl: **solo si Laura acepta los datos** de la web real (ver `docs/RECURSOS.md` → Alérgenos). Si no, no se dibujan y Carta muestra solo el aviso general de Figma |
 | Pin del mapa | Se dibuja dentro del SVG del mapa (`assets/illustrations/mapa-locales.svg`, por crear), con 2 pins |
 
 Todos los iconos nuevos se documentan como **generados con IA** en `docs/RECURSOS.md` y en el README.

@@ -69,12 +69,13 @@ El vídeo se ha recomprimido (H.264, sin audio, `faststart` para que empiece a r
 | Foto propia del bowl **Vibra Club** | No existe. Se usa `vasos-vibra.webp` como sustituta (aprobada) |
 | Foto del local **Take Away · La Marina** | No existe. Se usa `lattes-vibra.webp` como sustituta (aprobada) |
 | Iconos de beneficios y ventajas del club | **Los dibujará la IA** (ver "Recursos por crear") |
-| Iconos de alérgenos | Solo si Laura acepta los datos de la web real (ver "Alérgenos"). Si no, Carta lleva solo el aviso general de Figma |
+| Iconos de alérgenos | **No se crean.** Decisión de la Fase 3: Carta lleva solo el aviso general de alérgenos de Figma |
 | Logo para la pantalla de carga (rosa y sin "AÇAÍ CLUB") | **Lo creará la IA** a partir de `logo-vibra.svg` |
 | Mapa ilustrado con 2 pins | **Lo dibujará la IA** en SVG |
 | Fuentes Anton y Red Hat Display (woff2) | Se descargarán de su repositorio oficial, con licencia OFL |
 
-## Alérgenos de los bowls (pendiente de que Laura decida si se usan)
+## Alérgenos de los bowls — consulta documentada, NO USADA
+**Decisión de Laura (Fase 3):** no se usan. Carta muestra solo el aviso general de alérgenos de Figma, sin iconos por bowl. Esta tabla se conserva como registro de la consulta.
 **Fuente:** carta de la web oficial, <https://vibracaiclub.com/carta/> (consultada el 13/12/2026).
 
 🔍 **Lo que muestra la fuente:**
@@ -92,7 +93,7 @@ El vídeo se ha recomprimido (H.264, sin audio, `faststart` para que empiece a r
 | Pistacho Lover | ✓ | ✓ | ✓ | | ✓ | |
 | Gocho Mood | ✓ | ✓ | ✓ | | ✓ | ✓ |
 
-⚠️ No se usan hasta que Laura lo decida. Si no se aceptan como dato, Carta muestra solo el aviso general de alérgenos de Figma, sin iconos por bowl.
+⚠️ **No usada.**
 
 ## Recursos por crear (generados con IA)
 Se crearán en una fase posterior y se marcarán como **generados con IA**.
@@ -104,7 +105,6 @@ Se crearán en una fase posterior y se marcarán como **generados con IA**.
 | `icons/icon-flor.svg` | Beneficio "Función cognitiva" |
 | `icons/icon-gota.svg` | Beneficio "Salud de la piel" |
 | `icons/icon-estrella.svg` | Ventaja "Premios" (Club Vibra) |
-| `icons/icon-alergeno-*.svg` | Solo si se aprueban los datos de "Alérgenos": gluten, cacahuete, frutos de cáscara, huevo, lácteos y soja |
 | `logo/logo-vibra-carga.svg` | Pantalla de carga: "¡VIBRA!" en rosa `#DFB2CF`, una forma por letra |
 | `illustrations/mapa-locales.svg` | Mapa ilustrado con los pins de San Andrés y La Marina |
 
