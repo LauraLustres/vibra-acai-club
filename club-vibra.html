@@ -53,7 +53,7 @@
 
   <main id="contenido">
 
-    <section class="seccion seccion--rosa hero-club">
+    <section class="seccion seccion--rosa hero-club" aria-labelledby="club-titulo">
       <div class="contenedor hero-club__contenedor">
         <div class="hero-club__texto">
           <h1 class="hero-club__titulo" id="club-titulo">Únete al Club Vibra</h1>
@@ -115,19 +115,20 @@
       </div>
     </section>
 
-    <section class="seccion seccion--naranja newsletter newsletter--tarjeta" id="unete" aria-labelledby="unete-titulo">
+    <section class="seccion seccion--naranja newsletter newsletter--tarjeta" id="unete" aria-label="Suscripción a la newsletter del Club Vibra">
       <div class="contenedor newsletter__contenedor">
       <div class="newsletter__texto">
         <h2 class="newsletter__titulo" id="unete-titulo">Únete al Club Vibra</h2>
         <p class="newsletter__intro">Suscríbete a nuestra newsletter y recibe premios y descuentos exclusivos.</p>
       </div>
+      <!-- Campos sin "name" a propósito: sin JS el formulario no envía ningún dato (ni a la URL); forms.js los lee por id en la Fase 6 -->
       <form class="formulario newsletter__formulario" action="#" data-formulario="newsletter" aria-labelledby="unete-titulo">
         <div class="formulario__campo">
           <label class="formulario__etiqueta visually-hidden" for="club-newsletter-email">Email</label>
-          <input class="formulario__input" id="club-newsletter-email" name="email" type="email" autocomplete="email" placeholder="Email" required>
+          <input class="formulario__input" id="club-newsletter-email" type="email" autocomplete="email" placeholder="Email" required>
         </div>
         <div class="formulario__campo formulario__campo--check">
-          <input class="formulario__check" id="club-newsletter-terminos" name="terminos" type="checkbox" required>
+          <input class="formulario__check" id="club-newsletter-terminos" type="checkbox" required>
           <label class="formulario__etiqueta" for="club-newsletter-terminos">Acepto los <a href="legal.html#privacidad">términos y condiciones legales</a></label>
         </div>
         <button class="boton boton--acento" type="submit">Enviar</button>

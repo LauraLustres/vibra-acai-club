@@ -66,6 +66,7 @@ Cada página:
 - Cada campo tiene un `<label>` asociado. Si en Figma solo hay placeholder, la etiqueta se mantiene accesible (visible o con `.visually-hidden`), y el placeholder nunca sustituye a la etiqueta.
 - Cada formulario tiene un contenedor de mensajes con `role="status"` o `aria-live="polite"`.
 - No hay servidor: el envío se simula con JS, y sin JS el formulario no envía datos a ningún sitio externo.
+- Por eso los campos de newsletter y contacto **no llevan `name`**: sin JS, el envío a `action="#"` no añade ningún dato a la URL (comprobado en la Fase 3). `forms.js` los lee por `id`. "Crea tu bowl" sí lleva `name` (lo necesitan los radios), pero no tiene botón de envío.
 
 ## 4. Imágenes, iconos y vídeo
 - `alt` descriptivo en fotos con contenido ("Bowl Pistacho Lover con kiwi, fresa y crema de pistacho"); `alt=""` en decoración (frutas flotantes, formas, ilustraciones sin información).

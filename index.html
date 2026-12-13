@@ -53,12 +53,12 @@
 
   <main id="contenido">
 
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-titulo">
       <h1 class="hero__titulo" id="hero-titulo">Vibra Açaí Club</h1>
       <div class="hero__media">
         <!-- autoplay pedido por Laura: vídeo silenciado y decorativo, con botón de pausa en la Fase 6 (WCAG 2.2.2) -->
         <!-- [html-validate-disable-next no-autoplay] -->
-        <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster.jpg" width="1280" height="720" aria-hidden="true">
+        <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg" width="1280" height="720" aria-hidden="true">
           <source src="assets/video/hero.mp4" type="video/mp4">
         </video>
         <!-- Botón de pausa: oculto hasta que video.js lo active (Fase 6) -->
@@ -242,13 +242,14 @@
         <h2 class="newsletter__titulo" id="newsletter-titulo">Únete al Club Vibra</h2>
         <p class="newsletter__intro">Suscríbete a nuestra newsletter y recibe premios y descuentos exclusivos.</p>
       </div>
+      <!-- Campos sin "name" a propósito: sin JS el formulario no envía ningún dato (ni a la URL); forms.js los lee por id en la Fase 6 -->
       <form class="formulario newsletter__formulario" action="#" data-formulario="newsletter" aria-labelledby="newsletter-titulo">
         <div class="formulario__campo">
           <label class="formulario__etiqueta visually-hidden" for="inicio-newsletter-email">Email</label>
-          <input class="formulario__input" id="inicio-newsletter-email" name="email" type="email" autocomplete="email" placeholder="Email" required>
+          <input class="formulario__input" id="inicio-newsletter-email" type="email" autocomplete="email" placeholder="Email" required>
         </div>
         <div class="formulario__campo formulario__campo--check">
-          <input class="formulario__check" id="inicio-newsletter-terminos" name="terminos" type="checkbox" required>
+          <input class="formulario__check" id="inicio-newsletter-terminos" type="checkbox" required>
           <label class="formulario__etiqueta" for="inicio-newsletter-terminos">Acepto los <a href="legal.html#privacidad">términos y condiciones legales</a></label>
         </div>
         <button class="boton boton--acento" type="submit">Enviar</button>
