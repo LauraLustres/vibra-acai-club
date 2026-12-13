@@ -26,7 +26,7 @@ Los detalles y valores concretos están en las skills; aquí solo el resumen.
 |---|---|---|
 | Páginas | `index.html`, `carta.html`, `club-vibra.html`, `donde-estamos.html` y `legal.html` (aviso legal, privacidad y cookies con anclas) | [html-accesible](.claude/skills/html-accesible/SKILL.md) |
 | Paleta | La de la guía, más `--color-azul-texto: #3C4A7D` solo para texto pequeño | [identidad-visual](.claude/skills/identidad-visual/SKILL.md) |
-| Naranja sobre rosa | Titulares con 2,04:1. Se decide en la Fase 4 con una muestra comparativa | [identidad-visual](.claude/skills/identidad-visual/SKILL.md) |
+| Naranja sobre rosa | Titulares con `#DE593E` (2,04:1): **excepción consciente** de accesibilidad decidida por Laura en la Fase 4, por coherencia con el logo. Menú en `#3C4A7D`, texto pequeño sobre azul en blanco y pasos de Club en rosa claro | [identidad-visual](.claude/skills/identidad-visual/SKILL.md) |
 | Newsletter de Club | Opción A: fondo naranja con tarjeta crema | [identidad-visual](.claude/skills/identidad-visual/SKILL.md) |
 | Estado activo del menú | Carta: píldora naranja. Club y Dónde: subrayado naranja. Inicio: ninguno | [identidad-visual](.claude/skills/identidad-visual/SKILL.md) |
 | Precios | Bowls de la casa 9 / 12 / 15 €. "Crea tu bowl" 4,50 / 8 / 11 / 15 € con 1 / 2 / 3 / 4 toppings. Extras: topping +0,90 €, proteína vegetal +1,50 €, bebida +2,00 €, zumo natural +2,40 € | [html-accesible](.claude/skills/html-accesible/SKILL.md) |

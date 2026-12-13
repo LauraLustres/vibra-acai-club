@@ -35,18 +35,26 @@ Mínimos de AA: 4,5:1 para texto pequeño y 3:1 para texto grande.
 | Crema / azul texto | 6,92 | Cualquier texto |
 | Crema / marrón | 9,13 | Cualquier texto |
 | Rosa / marrón | 6,10 | Cualquier texto |
-| Blanco / azul | 4,93 | Cualquier texto |
+| Blanco / azul | 4,93 | Cualquier texto (texto pequeño sobre las secciones azules, decisión de la Fase 4) |
 | Azul `#5B6DB0` / crema | 4,01 | Solo texto grande |
 | Crema / azul | 4,01 | Solo texto grande |
 | Blanco / naranja | 3,75 | Solo texto grande |
 | Naranja / crema | 3,05 | Solo texto grande |
 | Crema / naranja | 3,05 | Solo texto grande |
 | Naranja / marrón | 2,996 | ✗ Ningún texto: no llega a 3:1 (antes se redondeaba a 3,00). Solo se usa en "VIBRA AÇAÍ CLUB" del footer (`.pie__marca`), que es un **logotipo** (excepción de WCAG 1.4.3) y lleva `aria-hidden` |
-| Azul / rosa | 2,68 | ✗ Ningún texto |
-| Naranja / rosa | 2,04 | ⚠️ **Pendiente: Fase 4** |
+| Rosa claro / azul | 3,61 | Solo texto grande (títulos de los pasos de Club, decisión de la Fase 4) |
+| Azul / rosa | 2,68 | ✗ Ningún texto (los enlaces del menú usan `--color-azul-texto`, 4,62:1) |
+| Rosa / azul | 2,68 | ✗ Ningún texto |
+| Naranja / rosa | 2,04 | ⚠️ **Excepción consciente:** solo titulares grandes (ver abajo). No cumple WCAG AA |
 | Azul / naranja | 1,32 | ✗ Ningún texto |
 
-**Pendiente (Fase 4):** los titulares naranjas sobre rosa (2,04:1) no llegan a 3:1. Se preparará una muestra con el naranja original y con un naranja más oscuro **solo para titulares sobre rosa**, y Laura elegirá.
+### Excepción consciente de accesibilidad: titulares naranjas sobre rosa (decisión de Laura, Fase 4)
+
+- **Qué:** los titulares en naranja `#DE593E` sobre rosa `#DFB2CF` dan **2,04:1**. **No cumplen WCAG AA** (1.4.3 pide 3:1 para texto grande).
+- **Titulares afectados:** "Vibra Açaí Club" (hero de Inicio), "Nuestros bowls más fresh", "Nuestra buena vibra", "Únete al Club Vibra" (newsletter de Inicio y hero de Club), "Dónde estamos" (hero), "Escríbenos" y "Alérgenos e información nutricional".
+- **Motivo (identidad visual, decisión de Laura):** coherencia con el logo, que usa exactamente `#DE593E` desde la Fase 3. Con otro naranja en los titulares, la marca tendría dos naranjas distintos. La web real de Vibra ya usa un naranja sobre rosa con un contraste similar (`#F04C31`, 1,97:1 calculado).
+- **Alternativa descartada:** `#BC3A20` (3,03:1, cumple como texto grande). Se vio en `docs/revisiones/fase-4/muestra-contraste.html`.
+- **Límites:** la excepción solo cubre esos titulares grandes. Ningún otro texto naranja va sobre rosa, y ningún texto pequeño usa la combinación.
 
 ## 2. Tipografías
 
@@ -120,7 +128,7 @@ Medidas tomadas de las **páginas** de Figma a 1280 px (decisión de Laura en la
 |---|---|---|---|
 | 1 | Nueva variable `--color-azul-texto: #3C4A7D` para el texto pequeño azul | El azul `#5B6DB0` da 2,68:1 sobre rosa y 4,01:1 sobre crema; con `#3C4A7D` se obtiene 4,62:1 y 6,92:1 (AA) | Aprobado |
 | 2 | Newsletter de Club: opción A, con el fondo naranja y el texto y el formulario dentro de una tarjeta crema | En Figma era azul sobre naranja (1,32:1), ilegible | Aprobado |
-| 3 | Titulares naranjas sobre rosa | 2,04:1, no llega a 3:1 | Pendiente (Fase 4) |
+| 3 | Titulares naranjas sobre rosa | Se mantiene `#DE593E` (Figma): **excepción consciente** de accesibilidad, 2,04:1 (ver la sección 1) | Decidido: sin cambio |
 | 4 | Botón pequeño con fondo `#3C4A7D` | El texto de menos de 24 px necesita 4,5:1; crema sobre azul solo da 4,01:1 | Aprobado |
 | 5 | Estado activo de Carta: píldora naranja | Figma no lo definía | Aprobado |
 | 6 | Colores de los SVG ajustados a la paleta y sin el celeste `#83C8EF` | Los SVG traían tonos distintos (`#f04c31`, `#566eb5`, `#e8b0d1`, `#c1d080`) | Aprobado |
@@ -130,12 +138,18 @@ Medidas tomadas de las **páginas** de Figma a 1280 px (decisión de Laura en la
 | 10 | Animaciones inspiradas en la web real (frutas flotantes, bowl recortado, entrada del hero, titulares, imágenes y píldora con giro) | Decisión de Laura en la Fase 1 | Aprobado |
 | 11 | Footer sin el enlace "Ajustes de cookies" | La web no usa cookies: no hay nada que ajustar | Aprobado |
 | 12 | Diseño móvil y tablet | Figma solo tiene escritorio | Se propone en la Fase 5 |
+| 13 | Enlaces del menú en `--color-azul-texto` | Azul sobre rosa da 2,68:1; con `#3C4A7D`, 4,62:1 | Aprobado (Fase 4) |
+| 14 | Texto pequeño sobre las secciones azules en blanco | Crema sobre azul da 4,01:1; blanco, 4,93:1 | Aprobado (Fase 4) |
+| 15 | Títulos de los pasos de Club en rosa claro | Rosa sobre azul da 2,68:1; rosa claro, 3,61:1 | Aprobado (Fase 4) |
+| 16 | Subtítulo del CTA de Inicio como texto grande | Crema pequeño sobre naranja da 3,05:1 | Aprobado (Fase 4) |
+| 17 | Botones con las medidas de las páginas de Figma | Ver la sección 3 | Aprobado (Fase 4) |
 
 El historial completo de desviaciones está en `PLAN.md` → "Desviaciones de Figma".
 
 ## Lista de comprobación
 - [ ] Ningún color en el CSS fuera de `tokens.css`, y ningún hex que no esté en la tabla 1.
 - [ ] El texto pequeño azul usa `--color-azul-texto`; ninguna combinación marcada con ✗ se usa para texto.
+- [ ] Naranja sobre rosa solo aparece en los titulares de la excepción consciente.
 - [ ] Titulares en Anton mayúsculas; texto en Red Hat Display. No se usa ninguna otra fuente.
 - [ ] Los botones siguen la tabla 3, con hover (−4° y un 8 % más oscuro) y foco visible.
 - [ ] El estado activo de cada página coincide con la tabla 4.

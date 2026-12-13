@@ -766,6 +766,28 @@ Además, añade en PLAN.md un recuento de las desviaciones de Figma agrupadas po
 Prepara la muestra y PARA.
 ```
 
+### Prompt 3 de Laura (literal): elección de la muestra
+
+```text
+He revisado la muestra a tamaño real. Muy clara, gracias. Decisiones:
+
+Caso 1, titulares naranjas sobre rosa: A, mantenemos #DE593E.
+Motivo: coherencia con el logo, que usa exactamente #DE593E desde la Fase 3. Si los titulares usaran otro naranja, la marca tendría dos naranjas distintos. Además, la web real de Vibra usa #F04C31 sobre rosa (2,00:1), así que la marca ya convive con este contraste.
+Regístralo en PLAN.md y en la skill identidad-visual como excepción consciente de accesibilidad:
+- ratio 2,04:1;
+- titulares afectados;
+- motivo;
+- alternativa descartada: #BC3A20 (3,03:1).
+Deja claro que no cumple WCAG AA y que es una decisión mía de identidad visual.
+Caso 2, enlaces del menú: B (#3C4A7D).
+Caso 3, texto pequeño sobre azul: B (blanco).
+Caso 4, títulos de los pasos de Club: B (rosa claro #F0D5E6).
+
+Registra los casos 2, 3 y 4 en PLAN.md como desviaciones aprobadas, con el ratio de antes y de después, y actualiza el recuento por motivos. La muestra se queda en docs/revisiones/fase-4/ como prueba del proceso.
+
+Continúa con la parte A: tokens.css, fuentes, base.css, layout.css y los componentes comunes (header, footer, botones y franja), seguidos de sus capturas junto a Figma. PARA cuando termines la parte A.
+```
+
 ### Qué hizo la IA
 
 **Paso 0 (sesión principal):**
@@ -793,6 +815,12 @@ Prepara la muestra y PARA.
 - Aprobó el plan de la Fase 4 y pidió corregir las 6 incoherencias de la documentación.
 - **Dudas 1, 2 y 3 (colores): no las aprobó todavía.** Pidió verlas en la muestra junto con el naranja, original frente a propuesta y con el ratio debajo, para elegir cada caso por separado.
 - Pidió un recuento de las desviaciones de Figma agrupadas por motivo.
+- **Revisó la muestra a tamaño real y eligió caso por caso (prompt 3):**
+  - Caso 1, titulares naranjas sobre rosa: **A, se mantiene `#DE593E`** como excepción consciente de accesibilidad (ver "Excepciones conscientes de accesibilidad").
+  - Caso 2, enlaces del menú: **B, `#3C4A7D`**.
+  - Caso 3, texto pequeño sobre azul: **B, blanco**.
+  - Caso 4, títulos de los pasos de Club: **B, rosa claro `#F0D5E6`**.
+  - La muestra se queda en `docs/revisiones/fase-4/` como prueba del proceso.
 
 ### Decisiones
 - **CTA de Inicio:** "Échale un ojo a nuestra carta completa" pasa a texto grande (desviación 35).
@@ -801,6 +829,8 @@ Prepara la muestra y PARA.
 - **Franja:** pausa con `:hover`, sin animación con movimiento reducido y botón de pausa en la Fase 6 (desviación 37).
 - **Header:** el logo se centra con una rejilla con `subgrid`, sin tocar el HTML. Orden de tabulación: logo → Dónde estamos → Club Vibra → Carta.
 - **Frame de Inicio:** mide 1366 px con una franja negra; se compara solo el área de 1280 px.
+- **Muestra de contraste:** caso 1 sin cambio (excepción consciente, decisión de identidad visual de Laura); casos 2, 3 y 4 con la propuesta (desviaciones 32, 33 y 34 aprobadas). Se actualizaron `identidad-visual` (tabla de contrastes, sección de la excepción y tabla 7), `revisor-qa` (cómo informar de la excepción) y el resumen de `CLAUDE.md`.
+- 🔍 Dato comprobado: el naranja de la web real, `#F04C31`, da **1,97:1** sobre rosa según el cálculo WCAG (Laura lo citó como 2,00:1; la conclusión no cambia).
 
 ### Errores de la IA detectados
 _(Se completa al avanzar la fase.)_
@@ -815,7 +845,7 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 |---|---|---|---|---|
 | 1 | `--color-azul-texto: #3C4A7D` para el texto pequeño azul | **Accesibilidad:** `#5B6DB0` da 2,68:1 sobre rosa y 4,01:1 sobre crema; `#3C4A7D` da 4,62:1 y 6,92:1 | 1 | ✅ Aprobada |
 | 2 | Newsletter de Club, opción A: fondo naranja y contenido en una tarjeta crema (titular crema 3,05:1 al ser texto grande, texto `#3C4A7D` sobre crema 6,92:1, botón azul) | **Accesibilidad:** en Figma era azul sobre naranja, 1,32:1 | 1 | ✅ Aprobada |
-| 3 | Titulares naranjas sobre rosa: `#DE593E` (Figma) o `#BC3A20` (3,03:1) | **Accesibilidad:** 2,04:1, por debajo de 3:1 | 4 | ⏳ Laura elige con la muestra (caso 1) |
+| 3 | Titulares naranjas sobre rosa: se proponía `#BC3A20` (3,03:1) | **Accesibilidad:** 2,04:1, por debajo de 3:1 | 4 | ❌ Descartada: Laura mantiene `#DE593E` como excepción consciente (ver abajo) |
 | 4 | Botón pequeño con fondo `#3C4A7D` | **Accesibilidad:** crema sobre azul da 4,01:1 y el texto de menos de 24 px necesita 4,5:1 | 2 | ✅ Aprobada |
 | 5 | Estado activo de Carta: píldora naranja | Figma no lo diferenciaba | 1 | ✅ Aprobada |
 | 6 | "Crea tu bowl": Mediano con 2 toppings y Grande con 3 | En Figma estaban invertidos (3 y 2); se corrige con el dato real | 1 | ✅ Aprobada |
@@ -844,9 +874,9 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 29 | Locales con su nombre completo, horario y tipo de servicio en Inicio y en Dónde estamos | Decisión de Laura en la Fase 1 | 3 | ✅ Aprobada |
 | 30 | Encabezado oculto "Nuestros locales" en Dónde estamos | **Accesibilidad:** la sección del mapa no tiene título visible en Figma | 3 | ✅ Aprobada |
 | 31 | Página `legal.html` con introducción de proyecto académico e índice de anclas | Requisito de Laura (Fase 1); Figma no la tiene | 3 | ✅ Aprobada |
-| 32 | Enlaces del menú sobre rosa: `#5B6DB0` (Figma) o `#3C4A7D` (4,62:1) | **Accesibilidad:** 2,68:1; aunque son texto grande (Anton ≈ 30 px), no llegan a 3:1 | 4 | ⏳ Laura elige con la muestra (caso 2) |
-| 33 | Texto pequeño sobre azul (Beneficios de Inicio y Cómo funciona de Club): crema (Figma) o blanco (4,93:1) | **Accesibilidad:** crema da 4,01:1 y hace falta 4,5:1 | 4 | ⏳ Laura elige con la muestra (caso 3) |
-| 34 | Títulos de los pasos de Club sobre azul: rosa (Figma) o rosa claro (3,61:1) | **Accesibilidad:** rosa sobre azul da 2,68:1 | 4 | ⏳ Laura elige con la muestra (caso 4) |
+| 32 | Enlaces del menú sobre rosa en `#3C4A7D` en lugar de `#5B6DB0` | **Accesibilidad:** de 2,68:1 (no llega a 3:1, aunque es texto grande de ≈ 30 px) a 4,62:1 | 4 | ✅ Aprobada (caso 2 de la muestra) |
+| 33 | Texto pequeño sobre azul (Beneficios de Inicio y Cómo funciona de Club) en blanco en lugar de crema | **Accesibilidad:** de 4,01:1 (hace falta 4,5:1) a 4,93:1 | 4 | ✅ Aprobada (caso 3 de la muestra) |
+| 34 | Títulos de los pasos de Club sobre azul en rosa claro `#F0D5E6` en lugar de rosa | **Accesibilidad:** de 2,68:1 a 3,61:1 (texto grande, mínimo 3:1) | 4 | ✅ Aprobada (caso 4 de la muestra) |
 | 35 | Subtítulo del CTA de Inicio ("Échale un ojo…") como texto grande | **Accesibilidad:** crema pequeño sobre naranja da 3,05:1; como texto grande cumple | 4 | ✅ Aprobada |
 | 36 | Botones con las medidas de las páginas de Figma (≈ 60 px de alto, texto Anton ≥ 24 px) en lugar de las de la guía (48 / 40 px) | Las páginas mandan sobre la guía; con texto ≥ 24 px, crema sobre azul y sobre naranja cumplen como texto grande | 4 | ✅ Aprobada |
 | 37 | Franja animada que se pausa con el ratón, queda quieta con movimiento reducido y tendrá un botón de pausa (Fase 6) | **Accesibilidad:** WCAG 2.2.2 (el hover no sirve con teclado) | 4 | ✅ Aprobada |
@@ -857,19 +887,26 @@ Para la comparación final. Cada desviación cuenta en su motivo principal. Se a
 
 | Motivo | Nº | Desviaciones |
 |---|---|---|
-| **Accesibilidad** (contraste, WCAG, alternativas) | 11 | 1, 2, 3, 4, 24, 30, 32, 33, 34, 35, 37 |
+| **Accesibilidad** (contraste, WCAG, alternativas) | 10 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37 |
 | **Datos y contenido** (datos reales, correcciones de Figma, textos nuevos) | 13 | 6, 7, 8, 9, 10, 11, 18, 19, 25, 26, 27, 29, 31 |
 | **Decisiones de diseño** (de Laura o de coherencia visual) | 8 | 5, 13, 14, 15, 16, 20, 22, 36 |
 | **Técnicas** (lo exige la implementación o faltan recursos) | 5 | 12, 17, 21, 23, 28 |
-| **Total** | **37** | 33 aprobadas y 4 pendientes de la muestra (3, 32, 33 y 34) |
+| **Total** | **36** | Todas aprobadas. No cuenta la 3, descartada: es una excepción consciente (abajo) |
 
-Si Laura se queda con el color original en alguno de los 4 casos pendientes, esa fila pasa a "Descartada" y deja de contar.
+### Excepciones conscientes de accesibilidad
+
+Lugares donde la web **no cumple WCAG AA a sabiendas**, por decisión de Laura. No son desviaciones de Figma (se mantiene Figma), pero se registran aparte para la comparación final y para la revisión de la Fase 7.
+
+| # | Qué | Ratio | Mínimo AA | Motivo (decisión de Laura) | Alternativa descartada | Fase |
+|---|---|---|---|---|---|---|
+| E1 | Titulares naranjas `#DE593E` sobre rosa `#DFB2CF`: "Vibra Açaí Club" (hero de Inicio), "Nuestros bowls más fresh", "Nuestra buena vibra", "Únete al Club Vibra" (newsletter de Inicio y hero de Club), "Dónde estamos" (hero), "Escríbenos" y "Alérgenos e información nutricional" | **2,04:1** · **no cumple WCAG AA** (1.4.3) | 3:1 (texto grande) | **Identidad visual:** coherencia con el logo, que usa exactamente `#DE593E` desde la Fase 3; otro naranja daría a la marca dos naranjas distintos. La web real ya usa `#F04C31` sobre rosa (1,97:1) | `#BC3A20` (3,03:1), vista en `docs/revisiones/fase-4/muestra-contraste.html` | 4 |
+
+No es excepción, porque WCAG la excluye: "VIBRA AÇAÍ CLUB" del footer, naranja sobre marrón (2,996:1). Es un logotipo y lleva `aria-hidden`.
 
 ## Pendiente
 
 | Tema | Fase |
 |---|---|
-| **Muestra de contraste con 4 casos** (titulares naranjas sobre rosa, enlaces del menú, texto pequeño sobre azul y títulos de los pasos de Club): Laura elige cada caso por separado (desviaciones 3, 32, 33 y 34) | 4 |
 | Cambio de HTML de la newsletter de Club (`<h2>` fuera de la tarjeta y botón azul), por `maquetador-html`, en un commit propio y validado | 4 |
 | Precarga de las fuentes (`<link rel="preload">`) junto con los `@font-face` | 4 |
 | Franja animada: pausa con `:hover` y quieta con movimiento reducido (Fase 4); botón de pausa (Fase 6) | 4 y 6 |
