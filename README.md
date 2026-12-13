@@ -146,6 +146,8 @@ A nivel de diseño, me parece mejor la web de la PEC 4, la que hice a mano, porq
 
 En medidas, esta web con IA se ajusta más al Figma: la IA medía los frames y ajustaba tamaños, espaciados y alturas de sección casi al píxel, y comparaba cada página con su frame sección por sección explicando qué era fiel y qué no. Pero que se parezca más al Figma no significa que sea mejor diseño.
 
+Aun así, de esta web me gustaron mucho las animaciones y el apartado de la carta, con la calculadora de "Crea tu bowl". Me parecen muy originales para una web de este tipo.
+
 Las diferencias que tiene esta web son conscientes y están documentadas. La mayoría son por accesibilidad: un azul más oscuro para el texto pequeño, texto blanco sobre el azul y un tamaño mínimo de letra. Otras se deben a que se usaron los datos y recursos reales de la marca, como el logo, los precios y los horarios. En el naranja de los titulares preferí ser fiel al diseño y al logo antes que cumplir el contraste.
 
 ### 5. ¿Qué has aprendido al comparar ambos procesos?
