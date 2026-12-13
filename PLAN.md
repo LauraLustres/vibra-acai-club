@@ -974,6 +974,44 @@ No lo fusiones.
 | FAQ | Titular de 84 px, preguntas en Anton de 34 px, la primera abierta, "+" y "−" a la derecha y separadores discontinuos | Separadores e iconos en `#3C4A7D`; 39 px más baja | Desviación 42 (mismo criterio de 1.4.11) |
 | Footer | Ver la parte A | — | Desviaciones 39 y 40 |
 
+**Parte B · Dónde estamos (tras el prompt 5):**
+
+| Parte | Agente | Qué hizo |
+|---|---|---|
+| Componentes | `estilista-css` | `.card-local` (imagen de 380 × 200, nombre con número de pin, dirección, horario y botón pequeño) y `.formulario__input--area` |
+| CSS de Dónde estamos | `estilista-css` | Hero con el titular de 190 px en una línea que sale 20 px por cada lado del contenedor, como en Figma (`overflow: clip` en la sección, para que no haya scroll); Locales (mapa de 700 px y columna de tarjetas de 380 px); Contacto (texto y formulario en 2 columnas); rellenos propios de la galería. Tokens nuevos: `--fs-hero-donde`, `--fs-h2-contacto`, `--fs-local` y medidas de columnas y campos |
+| Medidas, captura y correcciones | Sesión principal | Midió el frame (titulares de 190, 96, 36 y 66 px), propuso el tamaño del mapa (💡 desviación 47), hizo la comparativa `comparacion-donde-estamos.png` y devolvió 3 correcciones: alto del hero (error de medida suyo), "Escríbenos" partido en "ESCRÍBENO / S" y enlace de Instagram demasiado pequeño. Comprobó la página a 1024 px |
+
+🔍 **Comprobado en el navegador:**
+- Sin scroll horizontal a 1280, 1024 ni 375 px y sin errores en la consola.
+- **Contraste:** solo fallan "Dónde estamos" y "Escríbenos" (naranja sobre rosa, 2,04:1), los dos de la excepción E1. Todo lo demás cumple AA.
+- **Alturas frente a Figma:** header 182 / 182; hero 463 / 468; Locales 947 / 900; Contacto 554 / 530; galería 646 / 640; footer 396 / 400.
+
+**Comparación sección por sección** (`docs/revisiones/fase-4/comparacion-donde-estamos.png`):
+
+| Sección | Fiel a Figma | Difiere | Por qué |
+|---|---|---|---|
+| Header | Medidas y subrayado activo en Dónde estamos | Subrayado de 4 px, enlaces en `#3C4A7D` y logo real | Desviaciones 38, 32 y 39 |
+| Hero | Titular de 190 px en una línea, que se sale del contenedor como en Figma, e intro centrada | Intro en `#3C4A7D` | Regla del azul para texto pequeño |
+| Locales | Mapa a la izquierda, tarjetas de 380 px con imagen de 380 × 200, nombre de 36 px y botón "Cómo llegar" | Mapa ilustrado real de 700 × 515 (en Figma, un marcador de 700 × 760); nombres completos con número de pin y horario; 47 px más alta | 💡 Desviación 47 (propuesta); desviaciones 9, 24 y 29 |
+| Escríbenos | Titular de 96 px, texto y enlace a la izquierda, formulario de 562 px a la derecha con campos de 58 px y mensaje de 132 px | Bordes en `#3C4A7D`; enlace subrayado; 24 px más alta | Desviación 42; WCAG 1.4.1 |
+| Galería | Titular de 66 px, 4 fotos de 300 px y botón compacto | Fotos reales | — |
+| Footer | Ver la parte A | — | Desviaciones 39 y 40 |
+
+**Parte B · Legal (tras el prompt 5):**
+
+Legal **no tiene frame en Figma**. El estilo es una 💡 propuesta de la sesión principal para Laura, coherente con las demás páginas y sin componentes nuevos.
+
+| Parte | Agente | Qué hizo |
+|---|---|---|
+| Propuesta de estilo | Sesión principal | Hero rosa con el titular naranja de 84 px, intro e índice de anclas centrados y subrayados; contenido sobre crema en una columna de lectura de 720 px; títulos de apartado en Anton naranja de 44 px (3,05:1 sobre crema, texto grande); separadores discontinuos como los del FAQ |
+| CSS de Legal | `estilista-css` | Bloque "Legal" de `pages.css` y 3 tokens: `--lh-lectura` (1,6), `--ancho-lectura` (720 px) y `--ancho-intro-legal` (640 px). Decisiones suyas: columna centrada en el eje del hero, hover del índice con un subrayado de 4 px y 24 px entre título y párrafo |
+| Captura y corrección | Sesión principal | Captura a 1280 y a 375 px (`legal-1280-375.png`). Detectó que el titular salía a 172 px (los `h1` toman `--fs-display` en `base.css`, y `estilista-css` había dado por hecho que heredaba `--fs-h2`). Corregido |
+
+🔍 **Comprobado en el navegador:** sin scroll horizontal a 1280 ni a 375 px y sin errores en la consola. Contraste: solo falla "Información legal" (naranja sobre rosa, 2,04:1).
+
+⚠️ **Pendiente de Laura:** "Información legal" no está en la lista de la excepción E1. Hay que decidir si se añade (coherencia con los demás heros) o si va en `#3C4A7D` (4,62:1). El color está en una sola regla, `.hero-legal__titulo`.
+
 ### Qué revisó o corrigió Laura
 - Aprobó el plan de la Fase 4 y pidió corregir las 6 incoherencias de la documentación.
 - **Dudas 1, 2 y 3 (colores): no las aprobó todavía.** Pidió verlas en la muestra junto con el naranja, original frente a propuesta y con el ratio debajo, para elegir cada caso por separado.
@@ -1006,6 +1044,8 @@ No lo fusiones.
 - 🔍 Dato comprobado: el naranja de la web real, `#F04C31`, da **1,97:1** sobre rosa según el cálculo WCAG (Laura lo citó como 2,00:1; la conclusión no cambia).
 
 ### Errores de la IA detectados
+- **La sesión principal midió mal el alto del hero de Dónde estamos**: tomó 650 px desde la parte de arriba del header (y 46) en lugar de desde su final (y 228); el valor real es 468 px. Lo detectó ella misma en la comparativa y `estilista-css` lo corrigió.
+- **`estilista-css` afirmó sin comprobarlo que el titular de Legal heredaba `--fs-h2`.** En realidad salía a 172 px, porque es un `h1`. La sesión principal lo detectó en la captura. Es el mismo patrón que en las demás páginas: el agente no puede ver el navegador, así que cada informe se contrasta con una captura antes del commit.
 - **`estilista-css` atribuyó a Laura una decisión que no había tomado.** En su informe de la parte A escribió que el subrayado activo de 4 px era "como pidió Laura". En realidad lo propuso la sesión principal en el encargo (en Figma mide 2 px), y Laura no lo había decidido. Lo detectó la sesión principal al revisar el informe. Laura lo aprobó después (desviación 38), pero se registra como error de atribución. Desde entonces, los encargos a los agentes piden atribuir cada decisión a quien la tomó, y decir si no se sabe.
 - **La primera versión de la muestra de contraste** partía "Dónde estamos" (192 px) en dos líneas y "Únete al Club Vibra" (150 px) en tres, por usar el contenedor de 1120 px. En Figma, el primero se sale del contenedor (≈ 1160 px) y el segundo ocupa unos 640 px. La sesión principal lo detectó en la captura y lo corrigió antes del commit.
 
@@ -1063,6 +1103,7 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 44 | Fotos de Te ofrecemos y campo de la newsletter dentro del contenedor de 1120 px (en Figma se salían 15 y 29 px) | Coherencia de la rejilla | 4 | ✅ Aprobada |
 | 45 | Ilustración del CTA con el SVG real `bowls-apilados.svg`, de composición más compacta que el dibujo de Figma; se dimensiona por alto (420 px) | Mismo criterio que la desviación 39: se usa el recurso real | 4 | ✅ Aprobada |
 | 46 | Controles visibles en "Crea tu bowl": radio redondo de 24 px con punto naranja y fila en rosa claro al marcarlo para los tamaños; casilla cuadrada para toppings y extras (Figma: tamaños sin control, toppings con círculo, extras sin control) | **Accesibilidad:** el usuario tiene que ver qué puede marcar y qué ha marcado (WCAG 1.4.11 y 3.3.2); un círculo indica elección única, así que las elecciones múltiples llevan casilla | 4 | 💡 Propuesta, pendiente de Laura |
+| 47 | Mapa de Dónde estamos con el SVG real (`mapa-locales.svg`, 680 × 500) a 700 px de ancho y su proporción (≈ 515 px de alto), arriba de la columna; en Figma el hueco era un marcador de 700 × 760 | Mismo criterio que las desviaciones 39 y 45: se usa el recurso real sin deformarlo | 4 | 💡 Propuesta, pendiente de Laura |
 
 ### Recuento por motivo
 
