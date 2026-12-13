@@ -1,0 +1,410 @@
+# PLAN.md — Historial del proyecto Vibra Açaí Club (PEC 6)
+
+Historial completo del desarrollo con IA: fases, prompts, decisiones, errores y correcciones.
+**Autora y responsable de las decisiones:** Laura Lustres. **IA de desarrollo:** Claude Code. **IA asesora:** una segunda conversación de Claude, usada para preparar prompts y recursos.
+
+Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
+
+## Estado de las fases
+
+| Fase | Nombre | Rama | Estado | PR |
+|---|---|---|---|---|
+| 1 | Análisis y planificación | — (sin código) | ✅ Completada | — |
+| 2 | Entorno, Git y documentación | `fase-2-entorno` | 👀 En revisión | Se enlazará al abrirlo |
+| 3 | HTML | `fase-3-html` | ⏳ Pendiente | — |
+| 4 | CSS | `fase-4-css` | ⏳ Pendiente | — |
+| 5 | Responsive | `fase-5-responsive` | ⏳ Pendiente | — |
+| 6 | JavaScript e interacciones | `fase-6-javascript` | ⏳ Pendiente | — |
+| 7 | Revisión | `fase-7-revision` | ⏳ Pendiente | — |
+| 8 | Documentación y entrega | `fase-8-entrega` | ⏳ Pendiente | — |
+
+---
+
+## Fase 1 — Análisis y planificación
+
+**Fecha:** 13/12/2026
+
+### Prompts de Laura (literales)
+
+**Prompt 1 — Encargo del análisis** (con el zip de recursos adjunto)
+
+```text
+@"/root/.claude/uploads/9a499f0e-2e23-5730-b626-24c36313c978/9546f839-vibra-acai-club-recursos.zip" FASE 1 — ANÁLISIS Y PLANIFICACIÓN DEL PROYECTO VIBRA AÇAÍ CLUB
+Contexto
+Estoy haciendo la PEC 6 de una asignatura de diseño web: desarrollar una web completa de VIBRA AÇAÍ CLUB usando IA como apoyo. Tú generas y propones; yo reviso, corrijo y decido. El proyecto parte de cero (no reutilizamos código anterior), pero debe respetar el diseño de Figma que hice en la PEC 3.
+IMPORTANTE: en esta fase NO escribas código ni crees archivos. Solo analiza y planifica.
+
+1. Materiales adjuntos
+
+* docs/referencias/figma/: 00-guia-de-estilo, 01-inicio, 02-carta, 03-club-vibra, 04-donde-estamos. Es la referencia PRINCIPAL.
+* docs/referencias/web-original/: capturas de vibracaiclub.com (inicio, carta, tienda) y pantalla-carga.png (pantalla de carga de la web real: fondo naranja con el logo "¡VIBRA!" en rosa con letras desordenadas).
+* docs/RECURSOS.md: inventario de imágenes, iconos, ilustraciones, logo y vídeo, ya renombrados, con su uso previsto.
+* Web original: https://vibracaiclub.com/ (si puedes acceder a ella).
+
+Usa estos materiales como referencia. No inventes diseños nuevos.
+
+2. Análisis del diseño de Figma
+Analiza por separado cada una de las 4 páginas (Inicio, Carta, Club Vibra, Dónde estamos):
+
+* Secciones en orden, contenido y jerarquía visual.
+* Componentes que se repiten entre páginas (header, footer, botón píldora, card de bowl, paso numerado, fila de precio con línea punteada, formulario newsletter, galería, acordeón…).
+* Funcionalidades que implican JavaScript.
+* Estado activo del menú en cada página.
+
+Analiza también la guía de estilo:
+
+* Paleta: Rosa #DFB2CF, Naranja #DE593E, Azul #5B6DB0, Crema #EBE7E3, Verde #C6D38B, Marrón #4D3532, Rosa claro #F0D5E6, Blanco #FFFFFF.
+* Tipografías: Anton (titulares, menú) y Red Hat Display (texto e interfaz).
+* Escala tipográfica, sistema de botones, espaciados (margen lateral 80 px, grid de 1120 px), fondos alternos por sección.
+
+Señala cualquier INCOHERENCIA que encuentres entre páginas (precios, textos, direcciones, datos sin definir…) y propón cómo resolverla, sin decidir por mí.
+
+3. Web original
+En las capturas se ven cosas que no están en Figma: separadores ondulados entre secciones, frutas y bayas flotando sobre los titulares, una foto girada en diagonal, una franja animada con "VIBRA", pestañas en la carta (Bowls / Brioches / Café / Lattes), iconos de alérgenos y una ilustración de bowl en la sección de beneficios.
+
+* Identifica cuáles podríamos incorporar sin romper el diseño de Figma.
+* Si puedes acceder a la web, analiza: pantalla de carga y transición de entrada, animaciones al hacer scroll, hovers, comportamiento del header y del menú, animaciones de imágenes y textos.
+* NO inventes comportamientos que no hayas podido comprobar. Si no puedes inspeccionar algo, dilo y explica qué necesitarías (por ejemplo, que yo te describa o grabe la interacción).
+
+4. Recursos
+Revisa docs/RECURSOS.md y las imágenes adjuntas. Confirma o corrige el uso que propongo para cada recurso en cada página y señala lo que falte (por ejemplo, fotos para alguna card o galería).
+5. Requisitos de la entrega (para tenerlos en cuenta en la planificación)
+
+* Mínimo 4 páginas completas con navegación entre ellas, header y footer comunes.
+* HTML semántico y válido, CSS organizado, al menos una interacción con JavaScript.
+* Responsive revisado al detalle (móvil, tablet, escritorio).
+* Pantalla de carga inicial inspirada en la original.
+* Git con .gitignore y .gitattributes.
+* PLAN.md: historial completo del proyecto (fases, prompts, decisiones, errores y correcciones).
+* Archivos markdown de AGENTES: uno por cada agente o rol que trabaja en el proyecto.
+* Archivos markdown de SKILLS: uno por cada conjunto de ajustes o criterios que hay que aplicar.
+* README.md: herramientas de IA, prompts principales, partes generadas con IA, cambios manuales, comparación con mi proyecto manual y enlace al Figma.
+
+6. Qué quiero recibir
+Un informe organizado con:
+7. Resumen de lo que has entendido.
+8. Análisis de cada página de Figma.
+9. Análisis de la identidad visual.
+10. Revisión del inventario de recursos.
+11. Análisis de la web original: qué has comprobado y qué no has podido comprobar.
+12. Lista de funcionalidades a implementar, separando las imprescindibles de las opcionales.
+13. Propuesta de estructura de carpetas y archivos del proyecto.
+14. Propuesta de agentes y skills (solo nombre y una línea de descripción cada uno; los desarrollaremos en la Fase 2).
+15. Dificultades técnicas previsibles.
+16. Incoherencias detectadas en el diseño.
+17. Preguntas que necesitas que te responda antes de empezar.
+
+Separa claramente lo que has OBSERVADO de lo que PROPONES o INTERPRETAS.
+Forma de trabajo
+Trabajaremos por fases: 1 Análisis · 2 Entorno, Git y documentación · 3 HTML · 4 CSS · 5 Responsive · 6 JavaScript e interacciones · 7 Revisión · 8 Documentación y entrega.
+No avances a la siguiente fase ni generes nada por tu cuenta. Explica lo que vas a hacer y espera mi aprobación.
+```
+
+**Prompt 2 — Decisiones sobre el primer informe**
+
+```text
+Apruebo el análisis de la Fase 1. Buen trabajo, sobre todo con las incoherencias y la corrección del inventario. Estas son mis decisiones:
+
+1. Precios:
+   - Bowls de la casa: 9 / 12 / 15 €.
+   - "Crea tu bowl": Pequeño 4,50 € (1 topping), Mediano 8 € (2 toppings), Grande 11 € (3 toppings), Gigante 15 € (4 toppings).
+   - Extras: topping extra +0,90 €, proteína vegetal +[TÚ] €, bebida +[TÚ] €, zumo natural +[TÚ] €.
+   - Aclara con un texto que son dos productos distintos.
+2. Locales: combinamos los nombres de Figma y de la web real. "Açaí Club · San Andrés" (R. San Andrés, 126) y "Take Away · La Marina" (Av. Montoto, 5, bajo izquierda). Añade los horarios de la web real.
+3. Sí, ajusta los colores de los SVG a la paleta de la guía. Elimina el celeste.
+4. Contraste:
+   - Acepto un azul más oscuro solo para el texto pequeño, como variable aparte (--color-azul-texto).
+   - Para la newsletter de Club, propónme 2 opciones con el ratio calculado y yo elijo.
+   - Anota en PLAN.md todos los cambios respecto a Figma por accesibilidad.
+5. Carta: 5 bowls con precio.
+6. Estado activo en Carta: la píldora en naranja. En Inicio, nada.
+7. Web original: sí, solicita acceso a vibracaiclub.com y te lo apruebo. Cuando la hayas analizado, actualiza el punto 5 y decidimos qué incorporar. De momento me quedo con: frutas flotantes, bowl recortado sobre "Te ofrecemos", botón de pausa del vídeo, iconos de alérgenos y franja animada.
+8. "Crea tu bowl" será una calculadora interactiva (Fase 6), pero el HTML debe funcionar sin JS.
+9. Mapa ilustrado en SVG con 2 pins. El botón "Cómo llegar" enlaza a Google Maps.
+10. Iconos que faltan: dibújalos tú en SVG, con el estilo de los existentes y con la paleta. Lo documentaré como generado con IA.
+11. No tengo más fotos. Acepto tu reparto.
+12. Pantalla de carga: una vez por sesión, de 2 segundos como máximo. Que no aparezca si el usuario tiene activado prefers-reduced-motion y que nunca bloquee la web.
+13. Vídeo: recórtalo a unos 15-20 segundos y comprímelo por debajo de 3 MB.
+14. Fuentes: [TÚ: Google Fonts o alojadas en el proyecto].
+15. Legales: una sola página legal.html sencilla, con anclas para aviso legal, privacidad y cookies. "Contacto" enlaza a donde-estamos.html#escribenos. En lugar de "Design by Zero" pon "Design by [TÚ: tu nombre]".
+16. Ver punto 7.
+17. No tengo diseños para móvil ni tablet. Propónlos tú, pero enséñame la propuesta antes de programarla (Fase 5).
+18. Figma: [TÚ: enlace]. El repositorio lo crearemos en la Fase 2. Publicaremos en GitHub Pages.
+19. Solo en español.
+20. Redacta tú las respuestas del FAQ y yo las valido.
+
+Cambios en tu propuesta:
+- Reduce los agentes a unos 5 y las skills a unas 6, uniendo las que se solapan.
+- Guárdalos donde Claude Code los usa de verdad: .claude/agents/ y .claude/skills/<nombre>/SKILL.md, más un CLAUDE.md con las reglas generales del proyecto.
+- No crees nada todavía. Primero dame la lista revisada de agentes y skills.
+
+Ahora:
+1. Solicita acceso a vibracaiclub.com y analiza lo pendiente: carga, transiciones, scroll, hovers, header y menú móvil.
+2. Devuélveme un resumen corto con las decisiones finales y la lista revisada de agentes y skills.
+No pases a la Fase 2.
+```
+
+**Prompt 3 — Respuestas pendientes y repositorio**
+
+```text
+Respuestas a lo pendiente:
+1. Newsletter de Club: opción A (naranja con tarjeta crema).
+2. Naranja sobre rosa: lo decidimos en la Fase 4. Prepárame una muestra con el naranja original y con un naranja más oscuro solo para titulares sobre rosa, y elijo al verlas.
+3. Precios de extras: apruebo bebida +2,00 €, zumo +2,40 € y proteína vegetal +1,50 €.
+4. "Design by [Laura lustres]". Figma: https://www.figma.com/design/VYXPb3cSNBG0AKC3CX2rVi/Dise%C3%B1o_webconIA?node-id=3-11&t=69FOyrD2431QdK1j-0.
+
+Animaciones que añadimos a las ya elegidas:
+- Entrada del hero tras la pantalla de carga.
+- Titulares que entran palabra a palabra.
+- Imágenes que se descubren al aparecer.
+- Header sticky.
+- Hover de la píldora con giro.
+Dejamos fuera la rotación diagonal y el separador curvo, como opcionales si sobra tiempo.
+Todas con JS y CSS propios, sin GSAP ni librerías, y desactivadas con prefers-reduced-motion.
+
+Importante: la web original es solo inspiración. Recrea los efectos con código propio y no copies código, textos de código ni archivos de vibracaiclub.com.
+
+Repositorio:
+He creado el repositorio público LauraLustres/vibra-acai-club en GitHub con GitHub Desktop. Ya contiene un README inicial y las carpetas assets/ y docs/ con los recursos y referencias.
+Añádelo a esta sesión con permiso de escritura y clónalo.
+Confírmame que ves los archivos y que la estructura es la del zip.
+No crees ni modifiques nada todavía: en el siguiente mensaje te daré las instrucciones de la Fase 2.
+
+Forma de trabajar con Git a partir de ahora:
+- Una rama por fase (por ejemplo fase-2-entorno).
+- Commits pequeños en español.
+- Al terminar cada fase, abre un pull request a main para que yo lo revise y lo fusione.
+- Yo trabajo en local con GitHub Desktop y VSCodium. Si hago cambios a mano, te avisaré para que actualices tu copia antes de seguir.
+```
+
+### Qué hizo la IA
+
+**Informe 1: análisis de Figma, de los recursos y de las capturas.** No pudo acceder a la web: el dominio estaba bloqueado por la red del entorno.
+- 🔍 **Análisis de las 4 páginas:** secciones en orden, componentes repetidos (header, footer, píldora, card de bowl, paso numerado, fila con línea punteada, columnas con icono, newsletter, galería, CTA, mapa ilustrado y acordeón), funcionalidades con JS y estado activo de cada página (ninguno en Inicio ni en Carta; subrayado naranja en Club y Dónde).
+- 🔍 **Identidad visual:** paleta, escala (Display 172, H2 84, H3 34, cuerpo 18 Medium y precio 30 Bold), botones, margen de 80 px y grid de 1120 px. Se **calcularon los contrastes WCAG** y aparecieron fallos: azul sobre rosa 2,68, naranja sobre rosa 2,04 y azul sobre naranja 1,32.
+- 🔍 **Revisión del inventario:** se miró cada imagen y se renderizó cada SVG. Se detectaron identificaciones erróneas en `RECURSOS.md` (ver "Errores") y recursos que faltan: iconos de beneficios, de ventajas del club y de alérgenos, foto de Vibra Club, foto de La Marina y logo rosa para la pantalla de carga. El vídeo dura 58 s y pesa 6,5 MB.
+- 🔍 **Capturas de la web original:** pantalla de carga, hero con vídeo y botón de pausa, frutas flotantes, separadores, pestañas de la carta, alérgenos y datos reales (locales, horarios, 2 y 3 toppings en Mediano y Grande, topping extra a 0,90 €).
+- 💡 **Propuestas:** funcionalidades imprescindibles y opcionales, estructura de carpetas, 8 agentes y 11 skills (luego reducidos), dificultades técnicas, **17 incoherencias** con opciones y **20 preguntas**.
+
+**Informe 2: web original analizada con acceso real.** Al reintentarlo, el dominio ya respondía: el entorno figuraba con red sin restricciones y no hizo falta cambiar la configuración.
+- 🔍 **Código y comportamiento comprobados** leyendo el código público y con capturas automáticas (Playwright), en escritorio y móvil. La web está hecha con Astro y GSAP (ScrollTrigger y SplitText).
+  - **Pantalla de carga:** una vez por sesión, sin movimiento reducido, letras que aparecen al azar con rebote, una cortina curva y unos 3,5–4 s en total.
+  - **Animaciones al hacer scroll:** titulares palabra a palabra, imágenes que se descubren, parallax de frutas, galería que se puede arrastrar y foto de bowls fija (sticky).
+  - **Header y menú:** header sticky de 148 px y menú móvil accesible a pantalla completa.
+  - **Hovers:** la píldora pasa a naranja y las demás píldoras giran −4°.
+  - **Otros:** franja animada en CSS, botón de pausa del vídeo y footer en acordeón en móvil.
+- 💡 Hallazgo que corrige la interpretación del informe 1: la "foto girada en diagonal" **no es un diseño estático**, sino una rotación que ocurre al hacer scroll.
+- 💡 **Propuestas:**
+  - `--color-azul-texto: #3C4A7D` (4,62:1 sobre rosa).
+  - Dos opciones para la newsletter de Club: A, naranja con tarjeta crema; B, fondo marrón.
+  - Fuentes alojadas en el proyecto.
+  - Precios para los extras: bebida 2,00 € (precio real del agua), zumo 2,40 € (precio real de Zumos Aura) y proteína 1,50 € (inventado y avisado).
+  - 5 agentes y 6 skills.
+
+**Al final de la fase**, se añadió el repositorio a la sesión con permiso de escritura y se verificó que su contenido es idéntico byte a byte al zip, más el `README.md` y el `.gitattributes` iniciales.
+
+### Qué revisó o corrigió Laura
+- Aprobó el análisis y destacó las incoherencias y la corrección del inventario.
+- Redujo la propuesta de **8 agentes y 11 skills a 5 y 6**, y pidió guardarlos donde Claude Code los usa: `.claude/agents/` y `.claude/skills/<nombre>/SKILL.md`, más `CLAUDE.md`.
+- Pidió **2 opciones con su ratio** para la newsletter de Club, en lugar de aceptar una solución única.
+- Aplazó la decisión del naranja sobre rosa a la Fase 4, con una muestra visual.
+- Exigió que la web original sea **solo inspiración**, sin copiar código, textos de código ni archivos.
+- Corrigió la grafía de su nombre: "Laura Lustres".
+
+### Decisiones
+1. **Precios:**
+   - Bowls de la casa: 9 / 12 / 15 €.
+   - "Crea tu bowl": Pequeño 4,50 € (1 topping), Mediano 8 € (2), Grande 11 € (3), Gigante 15 € (4).
+   - Extras: topping +0,90 €, proteína vegetal +1,50 €, bebida +2,00 € y zumo natural +2,40 €.
+   - Un texto aclara que son dos productos distintos.
+2. **Locales:**
+   - "Açaí Club · San Andrés": R. San Andrés, 126, de 10:00 a 21:00.
+   - "Take Away · La Marina": Av. Montoto, 5, bajo izquierda, de 15:30 a 22:00.
+3. **SVG:** colores ajustados a la paleta y sin el celeste.
+4. **Contraste:** `--color-azul-texto` para el texto pequeño, newsletter de Club en **opción A** (naranja con tarjeta crema) y todos los cambios por accesibilidad anotados en este PLAN. Naranja sobre rosa: se decide en la Fase 4.
+5. **Carta:** 5 bowls con precio.
+6. **Estado activo:** en Carta, la píldora naranja; en Inicio, nada.
+7. **Web original:**
+   - Se incorporan: frutas flotantes, bowl recortado sobre "Te ofrecemos", botón de pausa del vídeo, iconos de alérgenos, franja animada, entrada del hero tras la pantalla de carga, titulares palabra a palabra, imágenes que se descubren, header sticky y hover de la píldora con giro.
+   - Opcionales: rotación diagonal y separador curvo.
+   - Todo con JS y CSS propios, sin librerías y desactivado con `prefers-reduced-motion`.
+8. **"Crea tu bowl":** calculadora interactiva en la Fase 6, con un HTML que funcione sin JS.
+9. **Mapa:** ilustrado en SVG con 2 pins; "Cómo llegar" enlaza a Google Maps.
+10. **Iconos que faltan:** los dibuja la IA en SVG y se documentan como generados con IA.
+11. **Fotos:** se acepta el reparto propuesto con sustitutas.
+12. **Pantalla de carga:** una vez por sesión, 2 s como máximo, nunca con movimiento reducido y nunca bloquea.
+13. **Vídeo:** 15–20 s y menos de 3 MB.
+14. **Fuentes:** alojadas en el proyecto. Lo propuso la IA por el RGPD, por no depender de terceros y por la precarga.
+15. **Legal:** una sola `legal.html` con anclas. "Contacto" → `donde-estamos.html#escribenos`. Créditos: "Design by Laura Lustres".
+16. **Responsive:** sin diseños de móvil ni tablet; la IA los propone y Laura los aprueba **antes** de programarlos (Fase 5).
+17. **Publicación e idioma:** GitHub Pages, solo en español. Figma: <https://www.figma.com/design/VYXPb3cSNBG0AKC3CX2rVi/Dise%C3%B1o_webconIA?node-id=3-11&t=69FOyrD2431QdK1j-0>.
+18. **FAQ:** las respuestas las redacta la IA y las valida Laura.
+19. **Git:** una rama por fase, commits pequeños en español y PR a `main` que fusiona Laura.
+
+### Errores de la IA detectados
+1. **Inventario inicial de `docs/RECURSOS.md`** (lo preparó la conversación de Claude que Laura usó como asesora de prompts y de preparación de recursos). Claude Code lo corrigió en el informe 1, tras mirar cada imagen:
+   - `bowl-mesa.webp` figuraba como "Card Vibra Club", pero es el **Tropical Soul** visto desde arriba (mango, plátano y pepitas de chocolate).
+   - `bowl-pared-vibra.webp` figuraba solo como "Bowl delante del mural Vibra", pero es el **Gocho Mood**, el mismo bowl que `bowl-gocho-mood.webp`.
+   - `gift-card-anverso/reverso.webp` figuraban como "Posible tarjeta del Club Vibra", pero son la **tarjeta regalo** de la tienda (2 bowls M + 2 cafés), no una tarjeta de socio.
+2. **Interpretación corregida por la propia IA:** en el informe 1, la "foto girada en diagonal" se trató como un elemento estático del diseño original. En el informe 2, con acceso al código, se comprobó que es una rotación al hacer scroll.
+3. **Propuesta inicial sobredimensionada:** 8 agentes y 11 skills con solapamientos. Laura la redujo a 5 y 6.
+
+---
+
+## Fase 2 — Entorno, Git y documentación
+
+**Fecha:** 13/12/2026
+
+### Prompt de Laura (literal)
+
+```text
+FASE 2 — PREPARACIÓN DEL ENTORNO, GIT Y DOCUMENTACIÓN
+
+Respuesta pendiente: sí, "Laura Lustres", con las dos iniciales en mayúscula.
+
+Objetivo de esta fase: preparar el repositorio y la documentación del proceso. NO escribas todavía HTML, CSS ni JS de la web, ni proceses recursos (vídeo, SVG, fuentes): eso va en las fases siguientes.
+
+Trabaja en la rama fase-2-entorno, creada desde main.
+
+1. Configuración de Git y del editor
+- .gitignore: archivos del sistema (.DS_Store, Thumbs.db, desktop.ini), carpetas de editores (.vscode/ salvo extensions.json, .idea/), node_modules/, logs, .env y .claude/settings.local.json. La carpeta .claude/ SÍ se sube, porque contiene los agentes y las skills.
+- .gitattributes: mantén "* text=auto" y añade finales de línea LF para html, css, js, md, svg y json. Marca como binary jpg, png, webp, mp4, woff y woff2. Comenta cada bloque para que yo lo entienda.
+- .editorconfig: UTF-8, LF, 2 espacios e insertar línea final.
+
+2. CLAUDE.md (raíz)
+Reglas generales del proyecto:
+- Trabajo por fases. No avanzar sin mi aprobación.
+- Separar lo observado de lo propuesto.
+- Figma es la referencia principal; la web original solo inspira, sin copiar su código.
+- Sin librerías.
+- Accesibilidad y prefers-reduced-motion.
+- Registrar todo en PLAN.md.
+- Flujo de Git: rama por fase, commits en español, PR a main.
+Incluye un resumen de las decisiones de la Fase 1 y enlaza a las skills para los detalles, sin repetir su contenido.
+
+3. Agentes (.claude/agents/, 5 archivos)
+director, maquetador-html, estilista-css, desarrollador-js y revisor-qa.
+Cada uno con el formato de subagente de Claude Code:
+- Frontmatter con name, description y tools (solo las herramientas que necesite).
+- Rol.
+- Responsabilidades.
+- Qué skills debe consultar.
+- Qué NO debe hacer.
+- Cómo entrega su trabajo.
+Tienen que ser específicos de ESTE proyecto, con sus colores, decisiones y archivos, no genéricos.
+
+4. Skills (.claude/skills/<nombre>/SKILL.md, 6 carpetas)
+identidad-visual, html-accesible, css-responsive, javascript-animaciones, recursos-rendimiento y git-documentacion.
+Cada una con:
+- Frontmatter con name y una description que diga cuándo usarla.
+- Reglas concretas y comprobables, con valores reales: hex, tamaños, ratios de contraste, puntos de corte, nombres de archivo…
+- Una lista de comprobación final.
+En identidad-visual incluye una tabla "Cambios respecto a Figma" con el motivo de cada cambio (azul de texto #3C4A7D, newsletter opción A, etc.).
+
+5. PLAN.md (historial del proyecto)
+- Tabla de las 8 fases con su estado.
+- Una entrada por fase, con:
+  - fecha
+  - prompt que te di (literal)
+  - qué hiciste tú
+  - qué revisé o corregí yo
+  - decisiones tomadas
+  - errores de la IA detectados
+- La entrada de la Fase 1 debe resumir los dos informes de análisis y todas mis decisiones.
+- Registra como error detectado el inventario inicial de RECURSOS.md: lo preparó otra conversación de Claude que usé como asesora de prompts y de preparación de recursos, y tú corregiste las identificaciones de bowl-mesa, bowl-pared-vibra y gift-card.
+- Una sección "Desviaciones de Figma" y otra "Pendiente".
+
+6. README.md (esqueleto)
+Reemplaza el README inicial por la estructura final, con las secciones aún pendientes marcadas como "Se completará en la Fase 8":
+- Descripción del proyecto.
+- Enlace al Figma.
+- Enlace a la web publicada.
+- Estructura de carpetas.
+- Herramientas de IA utilizadas: Claude Code para el desarrollo y una segunda conversación de Claude como asesora de prompts y de preparación de recursos.
+- Prompts principales.
+- Partes generadas con IA.
+- Cambios realizados manualmente.
+- Comparación con el proyecto manual, con las 5 preguntas de la PEC.
+- Créditos.
+
+7. Corrige docs/RECURSOS.md
+- Arregla los usos de bowl-mesa, bowl-pared-vibra y gift-card-* según tu análisis.
+- Añade lo que falta: iconos que dibujarás, foto de Vibra Club y foto de La Marina.
+
+Al terminar:
+- Haz commits separados por bloque (git, CLAUDE.md, agentes, skills, PLAN, README, RECURSOS).
+- Abre un pull request a main titulado "Fase 2: entorno, Git y documentación".
+- Dame un resumen con la lista de archivos creados y qué debo revisar especialmente.
+NO fusiones el PR: lo reviso y lo fusiono yo.
+```
+
+### Qué hizo la IA
+- Creó la rama `fase-2-entorno` desde `main` actualizado.
+- **Git y editor:** `.gitignore` comentado (sistema, editores salvo `.vscode/extensions.json`, `node_modules/`, logs, `.env` y `.claude/settings.local.json`), `.gitattributes` comentado (`* text=auto`, LF para html, css, js, md, svg y json, y binarios para jpg, png, webp, mp4, woff y woff2) y `.editorconfig` (UTF-8, LF, 2 espacios y línea final). Comprobó con `git add --renormalize .` que ningún archivo existente cambiaba de final de línea.
+- **`CLAUDE.md`:** reglas generales, resumen de las decisiones de la Fase 1 con enlaces a las skills y mapa del proyecto.
+- **5 agentes** en `.claude/agents/` (`director`, `maquetador-html`, `estilista-css`, `desarrollador-js` y `revisor-qa`). Tienen frontmatter con las herramientas mínimas: `revisor-qa` no puede escribir y `maquetador-html` y `estilista-css` no tienen Bash.
+- **6 skills** en `.claude/skills/<nombre>/SKILL.md`, con valores reales (hex, ratios, puntos de corte, archivos y precios) y una lista de comprobación final. `identidad-visual` incluye la tabla "Cambios respecto a Figma".
+- **Este `PLAN.md`**, el esqueleto del `README.md` y la corrección de `docs/RECURSOS.md`.
+- Commits separados por bloque y PR a `main`.
+
+### Qué revisó o corrigió Laura
+*Pendiente de su revisión del PR.*
+
+### Decisiones
+- Nombre de los créditos: "Laura Lustres", con las dos iniciales en mayúscula.
+- 💡 Propuestas de la IA incluidas en las skills, **marcadas como propuesta y pendientes de validar**:
+  - escalas `clamp()`;
+  - puntos de corte (768, 1024 y 1280 px) y márgenes en móvil y tablet;
+  - fondo `#3C4A7D` en el botón pequeño;
+  - sustitución del celeste en `arandanos.svg` y `forma-naranja.svg`;
+  - fotos sustitutas para Vibra Club y La Marina;
+  - `<title>` de cada página;
+  - qué hacer con el enlace "Ajustes de cookies".
+
+### Errores de la IA detectados
+*Pendiente de la revisión de Laura.*
+
+---
+
+## Desviaciones de Figma
+
+Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
+
+| # | Desviación | Motivo | Fase | Estado |
+|---|---|---|---|---|
+| 1 | `--color-azul-texto: #3C4A7D` para el texto pequeño azul | **Accesibilidad:** `#5B6DB0` da 2,68:1 sobre rosa y 4,01:1 sobre crema; `#3C4A7D` da 4,62:1 y 6,92:1 | 1 | ✅ Aprobada |
+| 2 | Newsletter de Club, opción A: fondo naranja y contenido en una tarjeta crema (titular crema 3,05:1 al ser texto grande, texto `#3C4A7D` sobre crema 6,92:1, botón azul) | **Accesibilidad:** en Figma era azul sobre naranja, 1,32:1 | 1 | ✅ Aprobada |
+| 3 | Titulares naranjas sobre rosa | **Accesibilidad:** 2,04:1, por debajo de 3:1 | 4 | ⏳ Se decide con una muestra |
+| 4 | Botón pequeño con fondo `#3C4A7D` | **Accesibilidad:** crema sobre azul da 4,01:1 y el texto de menos de 24 px necesita 4,5:1 | 4 | 💡 Propuesta |
+| 5 | Estado activo de Carta: píldora naranja | Figma no lo diferenciaba | 1 | ✅ Aprobada |
+| 6 | "Crea tu bowl": Mediano con 2 toppings y Grande con 3 | En Figma estaban invertidos (3 y 2); se corrige con el dato real | 1 | ✅ Aprobada |
+| 7 | Extras con precio: +0,90 / +1,50 / +2,00 / +2,40 € | En Figma eran "+ X,XX €" | 1 | ✅ Aprobada |
+| 8 | Carta con los 5 bowls y su precio (Figma: 3 y sin precio), y un texto que aclara los dos productos | Coherencia con Inicio y con la guía (card ×5) | 1 | ✅ Aprobada |
+| 9 | Locales "Açaí Club · San Andrés" y "Take Away · La Marina", con horarios | Combinan Figma y los datos reales | 1 | ✅ Aprobada |
+| 10 | "Av. Montoto" en todas las páginas | Figma tenía "Montouto" en Dónde estamos | 1 | ✅ Aprobada |
+| 11 | Mapa ilustrado con 2 pins | Figma tenía un pin para dos locales | 1 | ✅ Aprobada |
+| 12 | Toppings con casillas de selección múltiple, en un formulario real | La calculadora necesita poder elegir varios (Figma dibujaba círculos de tipo radio) | 1 | ✅ Derivada de la decisión 8 |
+| 13 | Hero de Inicio con vídeo y botón de pausa | Figma tenía una imagen; el botón cumple WCAG 2.2.2 | 1 | ✅ Aprobada |
+| 14 | Animaciones y elementos de la web real: frutas flotantes, bowl recortado, entrada del hero, titulares, imágenes, píldora con giro, header sticky, franja animada e iconos de alérgenos | Decisión de Laura en la Fase 1 | 1 | ✅ Aprobada |
+| 15 | Pantalla de carga | Requisito de la PEC, inspirada en la original | 1 | ✅ Aprobada |
+| 16 | Colores de los SVG ajustados a la paleta y sin celeste | Coherencia con la guía | 1 | ✅ Aprobada |
+| 17 | Iconos nuevos dibujados por la IA | Faltaban recursos | 1 | ✅ Aprobada |
+| 18 | Footer: "Contacto" → `donde-estamos.html#escribenos`, legales en `legal.html` y "Design by Laura Lustres" | En Figma no había destino ni autoría correcta | 1 | ✅ Aprobada |
+| 19 | Respuestas de 3 preguntas del FAQ redactadas por la IA | Figma solo tenía la primera | 1 | ✅ Aprobada (pendiente de validar el texto) |
+| 20 | Diseño de móvil y tablet | Figma solo tiene escritorio | 5 | ⏳ Se propone en la Fase 5 |
+
+## Pendiente
+
+| Tema | Fase |
+|---|---|
+| Muestra del naranja original frente a un naranja oscuro para titulares sobre rosa; elige Laura | 4 |
+| Validar el fondo `#3C4A7D` en el botón pequeño | 4 |
+| Validar las escalas `clamp()`, los puntos de corte y los márgenes; propuesta de diseño móvil y tablet por página | 4–5 |
+| Datos de alérgenos de cada bowl (necesarios antes de dibujar sus iconos) | Antes de la Fase 3 |
+| "Ajustes de cookies" en el footer: ¿quitarlo o mantenerlo? | Antes de la Fase 3 |
+| Validar los `<title>` propuestos | 3 |
+| Validar las respuestas del FAQ redactadas por la IA | 3 |
+| Procesar recursos: vídeo de 15–20 s, colores de los SVG, variante rosa del logo, iconos nuevos, mapa SVG y fuentes woff2. **Propuesta:** al inicio de la Fase 3, o en una subfase de recursos | Por decidir |
+| Validar las fotos sustitutas: `vasos-vibra` para Vibra Club y `lattes-vibra` para La Marina | 3 |
+| Textos menores de Figma: "En vibra" → "En Vibra"; "UN ESPACIO UN SABOR" sin coma | 3 |
+| Activar GitHub Pages y añadir el enlace al README | 8 |
