@@ -250,6 +250,10 @@
         <p class="franja__texto" aria-hidden="true">Cuando tú quieras · Vibra · Cuando tú quieras · Vibra ·</p>
         <p class="franja__texto" aria-hidden="true">Cuando tú quieras · Vibra · Cuando tú quieras · Vibra ·</p>
       </div>
+      <!-- Botón de pausa (WCAG 2.2.2): oculto hasta que franja.js lo active; con movimiento reducido no aparece porque la franja ya está parada -->
+      <button class="franja__pausa" type="button" aria-label="Pausar la franja animada" hidden>
+        <span class="franja__pausa-icono" aria-hidden="true"></span>
+      </button>
     </div>
 
     <section class="seccion seccion--rosa newsletter" aria-labelledby="newsletter-titulo">

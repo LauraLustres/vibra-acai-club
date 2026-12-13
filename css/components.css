@@ -319,9 +319,64 @@
     animation: franja-desplazamiento var(--dur-franja) linear infinite;
   }
 
-  .franja:hover .franja__pista,
-  .franja:focus-within .franja__pista {
+  /* Pausa al pasar el ratón por el texto y con el botón de franja.js
+     (Fase 6: ya no con :focus-within, para que el botón no se contradiga) */
+  .franja__pista:hover,
+  .franja--pausada .franja__pista {
     animation-play-state: paused;
+  }
+}
+
+/* Botón de pausa/reanudar (Fase 6): a la derecha, sobre la pista */
+.franja {
+  position: relative;
+}
+
+.franja__pausa:not([hidden]) {
+  position: absolute;
+  inset-inline-end: var(--espacio-s);
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+
+
+/* ==========================================================================
+   BOTÓN DE PAUSA/REPRODUCIR (Fase 6) — vídeo del hero y franja
+   Círculo azul de 48 px con icono crema dibujado en CSS: dos barras
+   (reproduciendo) o triángulo (data-estado="pausado").
+   ========================================================================== */
+
+:is(.hero__pausa, .franja__pausa):not([hidden]) {
+  --color-foco: var(--color-crema);
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: var(--borde-campo) solid var(--color-crema);
+  border-radius: var(--radius-pildora);
+  background-color: var(--color-azul-texto);
+  cursor: pointer;
+}
+
+:is(.hero__pausa, .franja__pausa):hover {
+  background-color: var(--color-azul-texto-hover);
+}
+
+:is(.hero__pausa-icono, .franja__pausa-icono) {
+  width: 1rem;
+  height: 1rem;
+  background-color: var(--color-crema);
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0);
+}
+
+[data-estado="pausado"] > :is(.hero__pausa-icono, .franja__pausa-icono) {
+  clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+}
+
+@media (forced-colors: active) {
+  :is(.hero__pausa-icono, .franja__pausa-icono) {
+    background-color: ButtonText;
   }
 }
 
