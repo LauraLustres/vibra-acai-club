@@ -1079,6 +1079,11 @@ Por el modo de ahorro que pidió Laura, la sesión principal aplicó directament
 - **Excepciones conscientes de accesibilidad:** E1 (titulares naranja sobre rosa) y E2 (vídeo continuo sin pausa), decididas por Laura.
 - **Errores de la IA:** registrados en cada fase (atribución falsa, medidas mal tomadas, tamaños equivocados, módulos JS que no funcionaban con `file://`); todos se detectaron y corrigieron antes de la entrega.
 
+## Ajustes finales (tras la entrega)
+
+- Frutas de "Te ofrecemos" visibles también entre 1024 y 1279 px, con medidas en vw (sesión principal, modo ahorro). 🔍 Sin solapes con el titular, el párrafo ni las fotos y sin scroll horizontal a 1024, 1100, 1150, 1200, 1279, 1280 y 1440 px. Error de la IA: el tramo quedó marcado "se revisará en la Fase 5" y no se revisó.
+- Header que se oculta al bajar y reaparece al subir (`js/cabecera.js`, petición de Laura). No se oculta con el menú abierto ni con el foco dentro; sin JS sigue sticky. 🔍 Probado a 375 y 1280 px.
+
 ## Desviaciones de Figma
 
 Registro acumulado de todo lo que la web hará distinto a Figma y por qué.

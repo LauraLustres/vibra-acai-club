@@ -158,15 +158,55 @@
    espacio, un sabor," y la otra baya junto a "una vibra"). Posiciones en %
    del ancho de la sección y top en rem. Sin animación: el parallax
    (data-parallax) llega en la Fase 6.
-   Se muestran solo desde 1280 px (80em). Por debajo, ocultas: en móvil y
-   tablet no hay hueco libre, y entre 1024 y 1279 px se revisará en la Fase 5.
+   Se muestran desde 1024 px (64em). En móvil y tablet se ocultan: no hay
+   hueco libre sin tapar el texto (propuesta de responsive aprobada).
    ========================================================================== */
 
 .flotantes {
   display: none;
 }
 
-/* Solo desde 1280 px: a 1024 px el bowl y la baya 1 tapaban el titular */
+/* Entre 1024 y 1279 px (portátiles): las mismas posiciones que a 1280 px,
+   pasadas a vw para que encojan con el titular (petición de Laura tras la
+   Fase 7; antes aquí se ocultaban porque a medidas fijas tapaban el titular) */
+@media (min-width: 64em) and (max-width: 79.9375em) {
+  .flotantes {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .flotantes__item {
+    position: absolute;
+  }
+
+  .flotantes__item--bowl {
+    top: 5vw;
+    right: 3%;
+    width: 19.375vw;
+  }
+
+  .flotantes__item--baya-1 {
+    top: 7.8125vw;
+    left: 52.34%;
+    width: 5.625vw;
+  }
+
+  .flotantes__item--baya-2 {
+    top: 33.75vw;
+    left: 61%;
+    width: 6.25vw;
+  }
+
+  .flotantes__item--fresa {
+    top: 23.83vw;
+    left: 78%;             /* Algo más a la derecha que a 1280: a 1024 rozaba "sabor," */
+    width: 7.8125vw;
+  }
+}
+
+/* Desde 1280 px: medidas de la composición aprobada */
 @media (min-width: 80em) {
   .flotantes {
     display: block;
@@ -196,7 +236,7 @@
 
   /* Baya 2: a la derecha de "una vibra" */
   .flotantes__item--baya-2 {
-    top: 24rem;
+    top: 27rem;            /* Más abajo que en la Fase 4: al subir con el parallax llegaba a "sabor," */
     left: 61%;
     width: 5rem;           /* 80 px */
   }
