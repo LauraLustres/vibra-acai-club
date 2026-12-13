@@ -102,16 +102,60 @@ Decisiones y correcciones mías sobre lo que propuso la IA (el detalle de cada u
 
 Respuestas escritas por Laura Lustres.
 
-1. **¿Qué ha sido más rápido con IA?**
-   _Pendiente: la escribe Laura._
-2. **¿Qué ha sido más difícil de controlar?**
-   _Pendiente: la escribe Laura._
-3. **¿Qué partes del código has tenido que corregir?**
-   _Pendiente: la escribe Laura._
-4. **¿Qué resultado visual es más fiel al diseño de la PEC 3?**
-   _Pendiente: la escribe Laura._
-5. **¿Qué has aprendido al comparar ambos procesos?**
-   _Pendiente: la escribe Laura._
+### 1. ¿Qué ha sido más rápido con IA?
+
+En general, todo el proceso ha sido mucho más rápido que en el proyecto manual. La IA generaba el código HTML y CSS, hacía los commits y abría los pull requests en GitHub, así que yo podía dedicar el tiempo a revisar y decidir en lugar de escribir cada línea.
+
+Lo que más tiempo me ha ahorrado:
+
+- **El análisis inicial.** La IA estudió los frames de Figma y la web original de Vibra, y además detectó incoherencias en mi propio diseño que yo no había visto: precios distintos entre páginas, toppings incluidos que no tenían sentido y una dirección escrita de dos formas.
+- **La preparación de los recursos.** Renombró y optimizó las imágenes a WebP, recortó y comprimió el vídeo de 6,5 MB a 2 MB, ajustó los colores de los SVG a la paleta y dibujó los iconos que faltaban.
+- **El cálculo de contrastes de color.** A mano no lo habría comprobado combinación por combinación.
+- **La documentación del proceso.** Los agentes, las skills y el historial en `PLAN.md` se iban generando a medida que avanzábamos.
+
+### 2. ¿Qué ha sido más difícil de controlar?
+
+Lo más difícil ha sido el código. La IA lo escribe a su manera, y en el proyecto manual yo establecía mi propio orden y lo iba revisando a medida que avanzaba, aunque me llevara más tiempo. Con la IA tenía que revisar después algo que no había escrito yo, y entender por qué estaba hecho así.
+
+También he tenido que vigilar otros aspectos:
+
+- **Me atribuyó una decisión que no había tomado.** Escribió que yo había pedido un subrayado de 4 px en el menú, y no era cierto. Me di cuenta porque revisaba el historial.
+- **Algunas comprobaciones parecían correctas y no lo eran.** Por ejemplo, comparó imágenes que en realidad no se habían cargado.
+- **Tomaba decisiones de diseño por su cuenta.** Colocó las frutas decorativas casi al azar y fue acumulando cambios respecto a Figma.
+- **El límite de uso.** Tuve que aprender a pedir informes más cortos para poder terminar el proyecto.
+
+Aun así, he comprobado que a la IA también se la puede "programar" para que trabaje a mi manera. Con los archivos `CLAUDE.md`, los agentes y las skills le marqué unas reglas: trabajar por fases, no avanzar sin mi aprobación, no usar librerías, cuidar la accesibilidad y registrarlo todo en `PLAN.md`. A partir de ahí, su forma de trabajar se acercó mucho más a la mía.
+
+### 3. ¿Qué partes del código has tenido que corregir?
+
+- **Maquetación:** había elementos que chocaban entre sí por no respetar los márgenes, y la web no estaba bien adaptada a pantallas grandes.
+- **Formularios:** sin JavaScript, enviaban los datos personales (email, nombre y mensaje) en la dirección de la página. Se corrigió para que no se enviaran.
+- **Vídeo del hero:** se reproducía automáticamente y no había forma de pararlo sin JavaScript. Ahora solo arranca con JavaScript, y si el usuario tiene activado el movimiento reducido se ve una imagen fija.
+- **SVG:** sus identificadores internos se repetían y podían dar errores, y los colores no coincidían exactamente con la paleta.
+- **Franja animada:** dejaba un hueco vacío al final de cada vuelta. Se solucionó duplicando el texto.
+- **Tamaños:** el botón "@vibracaiclub" era más grande que en Figma y los titulares no medían exactamente 172 y 84 px.
+- **Elementos decorativos:** las frutas flotantes estaban mal colocadas y las reorganizamos alrededor del titular.
+- **Colores:** cambié algunos por contraste, como el azul del menú y el texto sobre fondo azul. En el naranja de los titulares decidí mantener el original por coherencia con el logo, aunque no llegue al contraste mínimo.
+- **Documentación:** también corregí detalles como el editor que uso (Visual Studio Code y no VSCodium) y una ruta interna que se había colado en el historial.
+
+### 4. ¿Qué resultado visual es más fiel al diseño de la PEC 3?
+
+Esta web ha quedado más parecida al Figma que la que hice a mano. La IA medía los frames y ajustaba tamaños, espaciados y alturas de sección casi al píxel. Además, comparaba cada página con su frame de Figma sección por sección y explicaba qué era fiel y qué no.
+
+Las diferencias que tiene son conscientes y están documentadas. La mayoría son por accesibilidad: un azul más oscuro para el texto pequeño, texto blanco sobre el azul y un tamaño mínimo de letra. Otras se deben a que se usaron los datos y recursos reales de la marca, como el logo, los precios y los horarios. En el naranja de los titulares preferí ser fiel al diseño y al logo antes que cumplir el contraste.
+
+### 5. ¿Qué has aprendido al comparar ambos procesos?
+
+He aprendido a aprovechar mucho más la inteligencia artificial. La IA funciona mejor si la trato como una herramienta a la que hay que dirigir, y no como algo que hace el trabajo sola.
+
+Lo que me ha funcionado:
+
+- **Trabajar por fases con paradas para revisar.** Así podía corregir los errores antes de que se repitieran en otras páginas.
+- **Escribir prompts claros**, con los materiales de referencia y las decisiones ya tomadas.
+- **Documentarlo todo.** La documentación sirvió de memoria del proyecto: cuando empecé una sesión nueva, la IA continuó el trabajo solo leyendo `CLAUDE.md` y `PLAN.md`.
+- **Usar una IA para revisar a otra.** Una conversación de Claude me ayudó con los prompts y la otra desarrolló la web, y se corrigieron errores entre ellas.
+
+Sobre todo he aprendido que las decisiones de diseño siguen siendo mías. La IA propone, calcula y escribe código muy rápido, pero soy yo quien tiene que revisar, decidir y responder del resultado final.
 
 ## Requisitos de la PEC
 
@@ -123,7 +167,7 @@ Se marca cada requisito cuando está terminado y revisado.
 - [x] JavaScript propio, sin librerías
 - [x] Código revisado (validación W3C y revisión de calidad de la Fase 7)
 - [x] README
-- [ ] Comparación (respuestas de Laura)
+- [x] Comparación (respuestas de Laura)
 - [x] Git con .gitignore y .gitattributes (Fase 2)
 - [x] PLAN.md
 - [x] Agentes (Fase 2, en `.claude/agents/`)
