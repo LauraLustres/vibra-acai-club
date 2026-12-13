@@ -805,6 +805,26 @@ Decisiones:
 Parte B: empieza por Inicio y PARA cuando la termines, con su captura a 1280 px junto al frame de Figma y la tabla fiel / difiere / por qué. Quiero revisar Inicio antes de que hagas las otras páginas, para corregir pronto los errores que se repitan.
 ```
 
+### Prompt 5 de Laura (literal): aprobación de Inicio
+
+```text
+Apruebo Inicio. La comparativa es muy clara.
+
+Decisiones:
+1. Desviaciones 41 a 45: aprobadas.
+2. Tamaños de titular: aplica los dos ajustes (172 px el display y 84 px los de sección a 1280 px) y actualiza identidad-visual con las fórmulas nuevas.
+3. Frutas flotantes de "Te ofrecemos": el bowl de arriba a la derecha me gusta. La fresa y las bayas de abajo a la izquierda parecen colocadas al azar. Inspírate en la composición de la web original: agrupa las frutas alrededor del titular "TE OFRECEMOS / UNA VIBRA", sin tapar texto. Enséñame una captura de esa sección cuando lo cambies.
+4. Comprueba que ningún elemento flotante tapa texto ni provoca scroll horizontal a 1280 ni a 375 px.
+
+Después continúa con Carta, Club Vibra, Dónde estamos y Legal, en ese orden y con un commit por página. Cada página lleva su comparativa a 1280 px y su tabla fiel / difiere / por qué. Aplica lo aprendido en Inicio para no repetir los mismos errores.
+
+Al terminar:
+- Pasa revisor-qa.
+- Actualiza PLAN.md.
+- Abre el PR "Fase 4: diseño CSS" y enséñame el resumen.
+No lo fusiones.
+```
+
 ### Qué hizo la IA
 
 **Paso 0 (sesión principal):**
@@ -917,6 +937,10 @@ Parte B: empieza por Inicio y PARA cuando la termines, con su captura a 1280 px 
   - Botón "@vibracaiclub" al tamaño de Figma, más pequeño que el resto: variante `.boton--compacto`.
   - Logo: se mantiene el SVG real de la marca; el dibujo de Figma era una aproximación (desviación 39).
   - Créditos del footer en crema sólido, por contraste (desviación 40).
+- **Aprobó Inicio (prompt 5):**
+  - Desviaciones 41 a 45 aprobadas.
+  - Tamaños de titular corregidos: `--fs-display` a `13.44vw` (172 px) y `--fs-h2` a `6.5625vw` (84 px). La skill `identidad-visual` recoge las fórmulas nuevas.
+  - Frutas flotantes: se queda el bowl de arriba a la derecha. Pidió agrupar la fresa y las bayas alrededor del titular, inspirándose en la composición de la web original, porque "parecen colocadas al azar".
 
 ### Decisiones
 - **CTA de Inicio:** "Échale un ojo a nuestra carta completa" pasa a texto grande (desviación 35).
@@ -980,11 +1004,11 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 38 | Subrayado del estado activo (Club y Dónde) de 4 px en lugar de 2 px | **Accesibilidad:** visibilidad del indicador de página actual | 4 | ✅ Aprobada |
 | 39 | Logo con el SVG real de la marca (letras más juntas que en Figma) | El dibujo de Figma era una aproximación del logo | 4 | ✅ Aprobada |
 | 40 | Créditos del footer en crema sólido (en Figma, un crema más apagado) | **Accesibilidad:** más contraste para un texto de 12 px | 4 | ✅ Aprobada |
-| 41 | Texto corrido a 16 px como mínimo (Figma ≈ 14 px); ingredientes, nutrientes y textos de beneficios a 15 px | **Accesibilidad:** legibilidad | 4 | ⏳ Propuesta (revisión de Inicio) |
-| 42 | Bordes del campo y de la casilla de los formularios en `#3C4A7D` (Figma: azul `#5B6DB0`) | **Accesibilidad:** WCAG 1.4.11, 3:1 para los límites de los controles sobre crema y rosa | 4 | ⏳ Propuesta (revisión de Inicio) |
-| 43 | Nombres de los bowls (Anton 30 px, sobre rosa) en `#3C4A7D` | **Accesibilidad:** azul sobre rosa da 2,68:1 (mismo criterio que la desviación 32) | 4 | ⏳ Propuesta (revisión de Inicio) |
-| 44 | Fotos de Te ofrecemos y campo de la newsletter dentro del contenedor de 1120 px (en Figma se salían 15 y 29 px) | Coherencia de la rejilla | 4 | ⏳ Propuesta (revisión de Inicio) |
-| 45 | Ilustración del CTA con el SVG real `bowls-apilados.svg`, de composición más compacta que el dibujo de Figma; se dimensiona por alto (420 px) | Mismo criterio que la desviación 39: se usa el recurso real | 4 | ⏳ Propuesta (revisión de Inicio) |
+| 41 | Texto corrido a 16 px como mínimo (Figma ≈ 14 px); ingredientes, nutrientes y textos de beneficios a 15 px | **Accesibilidad:** legibilidad | 4 | ✅ Aprobada |
+| 42 | Bordes del campo y de la casilla de los formularios en `#3C4A7D` (Figma: azul `#5B6DB0`) | **Accesibilidad:** WCAG 1.4.11, 3:1 para los límites de los controles sobre crema y rosa | 4 | ✅ Aprobada |
+| 43 | Nombres de los bowls (Anton 30 px, sobre rosa) en `#3C4A7D` | **Accesibilidad:** azul sobre rosa da 2,68:1 (mismo criterio que la desviación 32) | 4 | ✅ Aprobada |
+| 44 | Fotos de Te ofrecemos y campo de la newsletter dentro del contenedor de 1120 px (en Figma se salían 15 y 29 px) | Coherencia de la rejilla | 4 | ✅ Aprobada |
+| 45 | Ilustración del CTA con el SVG real `bowls-apilados.svg`, de composición más compacta que el dibujo de Figma; se dimensiona por alto (420 px) | Mismo criterio que la desviación 39: se usa el recurso real | 4 | ✅ Aprobada |
 
 ### Recuento por motivo
 
@@ -992,13 +1016,12 @@ Para la comparación final. Cada desviación cuenta en su motivo principal. Se a
 
 | Motivo | Nº | Desviaciones |
 |---|---|---|
-| **Accesibilidad** (contraste, WCAG, alternativas) | 12 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37, 38, 40 |
+| **Accesibilidad** (contraste, WCAG, alternativas) | 15 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37, 38, 40, 41, 42, 43 |
 | **Datos y contenido** (datos reales, correcciones de Figma, textos nuevos) | 13 | 6, 7, 8, 9, 10, 11, 18, 19, 25, 26, 27, 29, 31 |
-| **Decisiones de diseño** (de Laura o de coherencia visual) | 9 | 5, 13, 14, 15, 16, 20, 22, 36, 39 |
-| **Técnicas** (lo exige la implementación o faltan recursos) | 5 | 12, 17, 21, 23, 28 |
-| **Total** | **39** | Todas aprobadas. No cuenta la 3, descartada: es una excepción consciente (abajo) |
+| **Decisiones de diseño** (de Laura o de coherencia visual) | 10 | 5, 13, 14, 15, 16, 20, 22, 36, 39, 45 |
+| **Técnicas** (lo exige la implementación o faltan recursos) | 6 | 12, 17, 21, 23, 28, 44 |
+| **Total** | **44** | Todas aprobadas. No cuenta la 3, descartada: es una excepción consciente (abajo) |
 
-Pendientes de la revisión de Inicio, sin contar todavía: 41, 42 y 43 (accesibilidad), 44 (técnica) y 45 (diseño).
 
 ### Excepciones conscientes de accesibilidad
 
@@ -1014,7 +1037,6 @@ No es excepción, porque WCAG la excluye: "VIBRA AÇAÍ CLUB" del footer, naranj
 
 | Tema | Fase |
 |---|---|
-| **Revisión de Inicio por Laura:** desviaciones 41 a 45, posición de los flotantes y tokens `--fs-display` / `--fs-h2` | 4 |
 | Cambio de HTML de la newsletter de Club (`<h2>` fuera de la tarjeta y botón azul), por `maquetador-html`, en un commit propio y validado | 4 |
 | Franja animada: pausa con `:hover` y quieta con movimiento reducido (Fase 4); botón de pausa (Fase 6) | 4 y 6 |
 | Propuesta de móvil y tablet por página (márgenes y reorganización de bloques), aprobada **antes** de programarla | 5 |
