@@ -811,6 +811,28 @@ Continúa con la parte A: tokens.css, fuentes, base.css, layout.css y los compon
 
 **Muestra de contraste (parte A, paso 1):** `estilista-css` creó `docs/revisiones/fase-4/muestra-contraste.html` con los 4 casos que pidió Laura (original frente a propuesta, fondo y tamaño reales y ratio debajo). La sesión principal midió los tamaños en los frames de Figma, calculó los ratios e hizo la captura `muestra-contraste.png` a 1280 px.
 
+**Parte A, base y componentes comunes (tras el prompt 3):**
+
+| Parte | Agente | Qué hizo |
+|---|---|---|
+| Precarga de fuentes | `maquetador-html` | Sustituyó el comentario de la Fase 4 por los `<link rel="preload">` de Anton 400 y Red Hat Display 500 en las 5 páginas |
+| `tokens.css` | `estilista-css` | Paleta, colores derivados con `color-mix()` (hover un 8 % más oscuro, línea del pie), `--color-foco`, `@font-face` de los 5 woff2 con `font-display: swap`, escala con `clamp()`, espacios, `--gutter` (provisional en móvil y tablet), radios, duraciones y curvas, `z-index` y altura del header |
+| `base.css` | `estilista-css` | Reset, tipografía, enlaces, foco visible, `.skip-link`, `.visually-hidden`, `scroll-padding-top` para las anclas, pantalla de carga oculta salvo con `data-carga="activa"` y el único bloque con `!important` (movimiento reducido) |
+| `layout.css` | `estilista-css` | `.contenedor` de 1120 px y fondos `.seccion--rosa`, `--crema`, `--azul` (texto pequeño en blanco) y `--naranja` |
+| `components.css` (comunes) | `estilista-css` | Header sticky con rejilla y `subgrid`; estado activo (píldora naranja en Carta, subrayado naranja en Club y Dónde); botones `.boton`, `--acento` y `--pequeno` con hover (−4° y un 8 % más oscuro) y foco; franja con `@keyframes` solo sin movimiento reducido y pausa con `:hover`; footer |
+| `muestra-componentes.html` | `estilista-css` | Página interna con los botones sobre sus fondos reales, para capturarlos |
+| Medidas, capturas y comprobación | Sesión principal | Medió header, footer y franja en los frames de Figma para el encargo. Hizo las capturas a 1280 px con Chromium (normal, hover y foco) y las comparativas `comparacion-header.png`, `-footer.png`, `-botones.png` y `-franja.png`. Validó el HTML (0 errores) y comprobó a 375 px que no hay scroll horizontal |
+
+🔍 **Comprobado en el navegador (1280 px):**
+- El header mide 182 px, como en Figma. El footer mide 396 px (Figma: 400).
+- Los botones normales miden 60 px de alto con texto de 28 px, y "Cómo llegar" 47 px con texto de 20 px.
+- Las 5 páginas no tienen scroll horizontal ni a 1280 ni a 375 px.
+- Con movimiento reducido, la franja no se anima y los botones no giran.
+- La pantalla de carga no aparece salvo con `data-carga="activa"`.
+- No hay ningún hex fuera de `tokens.css`.
+
+🔍 El validador de CSS del W3C marca un error en `layout.css`: `width: min(100% - 2 * var(--gutter), …)`. Es un falso positivo: el validador no entiende `min()` con `var()`; el CSS es válido y Chromium lo aplica.
+
 ### Qué revisó o corrigió Laura
 - Aprobó el plan de la Fase 4 y pidió corregir las 6 incoherencias de la documentación.
 - **Dudas 1, 2 y 3 (colores): no las aprobó todavía.** Pidió verlas en la muestra junto con el naranja, original frente a propuesta y con el ratio debajo, para elegir cada caso por separado.
@@ -833,7 +855,8 @@ Continúa con la parte A: tokens.css, fuentes, base.css, layout.css y los compon
 - 🔍 Dato comprobado: el naranja de la web real, `#F04C31`, da **1,97:1** sobre rosa según el cálculo WCAG (Laura lo citó como 2,00:1; la conclusión no cambia).
 
 ### Errores de la IA detectados
-_(Se completa al avanzar la fase.)_
+- **`estilista-css` atribuyó a Laura el grosor de 4 px del subrayado activo** ("como pidió Laura"). En realidad lo propuso la sesión principal en el encargo; en Figma mide 2 px. Se corrige aquí y se pregunta a Laura (ver Pendiente).
+- **La primera versión de la muestra de contraste** partía "Dónde estamos" (192 px) en dos líneas y "Únete al Club Vibra" (150 px) en tres, por usar el contenedor de 1120 px. En Figma, el primero se sale del contenedor (≈ 1160 px) y el segundo ocupa unos 640 px. La sesión principal lo detectó en la captura y lo corrigió antes del commit.
 
 ---
 
@@ -907,8 +930,9 @@ No es excepción, porque WCAG la excluye: "VIBRA AÇAÍ CLUB" del footer, naranj
 
 | Tema | Fase |
 |---|---|
+| **Franja: copias de la frase.** Con 2 copias (≈ 750 px cada una) queda un hueco al final de cada vuelta en pantallas de más de ≈ 750 px. Propuesta: 4 copias (1 leída y 3 con `aria-hidden`), por `maquetador-html`. Espera la aprobación de Laura | 4 |
+| **Subrayado del estado activo:** 4 px (propuesta, más visible) o 2 px (Figma). Espera la decisión de Laura | 4 |
 | Cambio de HTML de la newsletter de Club (`<h2>` fuera de la tarjeta y botón azul), por `maquetador-html`, en un commit propio y validado | 4 |
-| Precarga de las fuentes (`<link rel="preload">`) junto con los `@font-face` | 4 |
 | Franja animada: pausa con `:hover` y quieta con movimiento reducido (Fase 4); botón de pausa (Fase 6) | 4 y 6 |
 | Propuesta de móvil y tablet por página (márgenes y reorganización de bloques), aprobada **antes** de programarla | 5 |
 | `video.js`: arrancar el vídeo solo sin movimiento reducido y activar el botón de pausa | 6 |
