@@ -12,7 +12,7 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 | 1 | Análisis y planificación | — (sin código) | ✅ Completada | — |
 | 2 | Entorno, Git y documentación | `fase-2-entorno` | ✅ Completada | [LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1) |
 | 3 | Recursos y estructura HTML | `fase-3-html` | ✅ Completada | [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) |
-| 4 | CSS | `fase-4-css` | 🔄 En curso | — |
+| 4 | CSS | `fase-4-css` | 👀 En revisión (PR abierto) | — |
 | 5 | Responsive | `fase-5-responsive` | ⏳ Pendiente | — |
 | 6 | JavaScript e interacciones | `fase-6-javascript` | ⏳ Pendiente | — |
 | 7 | Revisión | `fase-7-revision` | ⏳ Pendiente | — |
@@ -20,18 +20,16 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 
 ## Estado actual y cómo continuar
 
-Esta sección permite que una sesión nueva de Claude Code siga el proyecto sin la conversación anterior. **Se actualiza al cerrar cada fase.** Última actualización: cierre de la Fase 3 (13/12/2026).
+Esta sección permite que una sesión nueva de Claude Code siga el proyecto sin la conversación anterior. **Se actualiza al cerrar cada fase.** Última actualización: cierre de la Fase 4 (13/12/2026).
 
 ### Dónde estamos
-- **Fases 1 y 2:** completadas y fusionadas.
-- **Fase 3:** completada. Laura fusionó el PR [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) en `main` (marcada como ✅ al empezar la Fase 4, en la rama `fase-4-css`).
-- **Fase 4:** en curso en la rama `fase-4-css`, en una sesión nueva abierta en la raíz del repo. Ver su entrada más abajo.
+- **Fases 1, 2 y 3:** completadas y fusionadas.
+- **Fase 4:** terminada en la rama `fase-4-css`, con el PR "Fase 4: diseño CSS" abierto y **pendiente de la revisión de Laura**. La IA no lo fusiona.
 - **Qué hay en el repo:**
-  - Recursos procesados (`docs/RECURSOS.md`).
-  - Las 5 páginas HTML validadas (W3C y html-validate: 0 errores).
-  - `css/` con 6 archivos vacíos (`tokens`, `base`, `layout`, `components`, `pages` y `utilities`).
-  - `js/` con 10 módulos vacíos, todos con su comentario de cabecera.
-  - Todavía **no hay ni una línea de CSS ni de JS**.
+  - El CSS de las 5 páginas, fiel a Figma a 1280 px (`tokens`, `base`, `layout`, `components` y `pages`; `utilities` sigue vacío).
+  - Comparativas en `docs/revisiones/fase-4/`.
+  - Todavía **no hay JS** (Fase 6).
+  - El móvil y la tablet no se rompen, pero no están diseñados (Fase 5).
 
 ### Antes de empezar cualquier fase
 1. Leer `CLAUDE.md` (reglas), esta sección, la entrada de la última fase, "Desviaciones de Figma" y "Pendiente".
@@ -39,34 +37,20 @@ Esta sección permite que una sesión nueva de Claude Code siga el proyecto sin 
 3. Presentar a Laura el plan de la fase y **esperar su aprobación** antes de ejecutarlo. No avanzar de fase sin permiso.
 4. Copiar en la entrada de la fase **el prompt literal** de cada mensaje de Laura.
 
-### Próximos pasos: Fase 4 (CSS)
-Agente `estilista-css`, con las skills `identidad-visual` y `css-responsive`.
-1. **Primero, la muestra de contraste** (desviaciones 3, 32, 33 y 34, pendientes de Laura). En la Fase 4 se amplió a 4 casos (ver la entrada de la Fase 4). El caso del naranja: Hay que enseñarle, antes de dar estilo a los titulares sobre rosa, la misma combinación con dos naranjas:
-   - el original `#DE593E` (2,04:1 sobre `#DFB2CF`);
-   - un naranja más oscuro de su mismo tono, solo para titulares sobre rosa. Candidato calculado: `#BC3A20`, 3,03:1, el mínimo para texto grande. Para 4,5:1 haría falta `#8E2C18`, que ya parece marrón.
-   - Titulares afectados: hero de Inicio, "Nuestros bowls más fresh", "Dónde estamos" (hero), "Escríbenos", "Únete al Club Vibra" (Inicio y hero de Club), "Nuestra buena vibra", "Alérgenos…".
-   - Ella elige al verlas. Se registra en la desviación 3 y en la tabla 7 de `identidad-visual`.
-2. `tokens.css`:
-   - paleta, incluido `--color-azul-texto: #3C4A7D`;
-   - `@font-face` de `assets/fonts/` con `font-display: swap`;
-   - escala con `clamp()`;
-   - espaciados, radios, duraciones y curvas.
+### Próximos pasos
+1. **Laura revisa el PR de la Fase 4 y decide:**
+   - las desviaciones 46 (controles visibles de "Crea tu bowl") y 47 (tamaño del mapa);
+   - si "Información legal" entra en la excepción E1 o va en `#3C4A7D`;
+   - el estilo propuesto para Legal.
+2. **Fase 5 (responsive):**
+   - la IA propone el diseño de móvil y tablet, y Laura lo aprueba **antes** de programarlo;
+   - incluir el hallazgo H3 (titular de la newsletter de Inicio a 1024 px).
+3. **Fase 6:** JS (carga, menú móvil, acordeón, formularios, calculadora, vídeo y pausa de la franja).
 
-   Añadir en el `<head>` de las 5 páginas la precarga de Anton y Red Hat Display 500 (hay un comentario que marca el sitio).
-3. Por orden, `base.css`, `layout.css`, `components.css`, `pages.css` y `utilities.css`, en escritorio y fieles a Figma (1280 px), con las desviaciones aprobadas:
-   - newsletter de Club en opción A;
-   - estado activo de Carta en píldora naranja;
-   - botón pequeño con `#3C4A7D`;
-   - el resto, en "Desviaciones de Figma".
-4. El HTML ya trae las clases BEM y los ganchos. Hay que tener en cuenta:
-   - las mayúsculas de los titulares se ponen con `text-transform`, porque en el HTML van en minúscula normal;
-   - el orden del menú en el HTML es logo → lista (decisión 3.6): en escritorio se coloca con CSS **sin cambiar el orden de tabulación** de forma engañosa;
-   - el botón del menú móvil y el de pausa del vídeo llevan `hidden` hasta la Fase 6;
-   - la pantalla de carga solo se muestra con `html[data-carga="activa"]`, y los estados ocultos de las animaciones solo con `html.js`;
-   - en la franja, la copia va en `aria-hidden`; tiene que poder pararse o anularse con movimiento reducido;
-   - en el pie, `.pie__marca` lleva `aria-hidden` y `body` lleva la clase `pagina-…`.
-5. Mobile-first **solo en lo que no requiere decisión**. La propuesta de móvil y tablet se enseña a Laura en la Fase 5, **antes** de programarla.
-6. Revisión de `revisor-qa` (contraste calculado, foco visible, comparación con Figma a 1280 px) y PR "Fase 4: CSS".
+### Notas técnicas
+- `gh pr create` falla por GraphQL: los PR se abren con `gh api repos/LauraLustres/vibra-acai-club/pulls`.
+- `estilista-css` no tiene Bash: no puede ver el navegador. Cada informe suyo se contrasta con una captura antes del commit.
+- vnu da un falso positivo con `min()` y `var()` en CSS.
 
 ### Después
 - **Fase 5:** propuesta de móvil y tablet por página → aprobación → responsive (320–1440 px).
@@ -1012,6 +996,30 @@ Legal **no tiene frame en Figma**. El estilo es una 💡 propuesta de la sesión
 
 ⚠️ **Pendiente de Laura:** "Información legal" no está en la lista de la excepción E1. Hay que decidir si se añade (coherencia con los demás heros) o si va en `#3C4A7D` (4,62:1). El color está en una sola regla, `.hero-legal__titulo`.
 
+**Revisión de `revisor-qa` antes del PR:**
+
+🔍 Lo que revisó a 1280 y 375 px (y, como información, a 768 y 1024):
+- contraste de todo el texto y de los límites de los controles;
+- foco y orden de tabulación de las 5 páginas;
+- scroll horizontal;
+- movimiento reducido;
+- validación de HTML y CSS;
+- reglas de las skills;
+- consola.
+
+Todo cumple, salvo la excepción E1 (aprobada) y "Información legal" (pendiente de Laura). El HTML valida sin errores. El CSS da 3 falsos positivos de vnu con `min()` y `var()`.
+
+| # | Hallazgo | Gravedad | Qué se hizo |
+|---|---|---|---|
+| H1 | Club: scroll horizontal entre ≈ 1010 y 1180 px por las columnas fijas de Cómo funciona | Importante | Columnas fluidas entre 64em y 80em, y las de Figma desde 80em. 🔍 Sin scroll a 375, 768, 1024, 1100, 1180 ni 1280 px |
+| H2 | El foco del `summary` del FAQ pisaba la respuesta abierta | Menor | `outline-offset: -3px` solo en `.faq__pregunta` |
+| H3 | Inicio: "Únete al Club Vibra" de la newsletter no cabe en su columna a 1024 px (sin scroll ni solape) | Menor | Pendiente para la Fase 5 |
+| H4 | "Información legal": naranja sobre rosa, fuera de la lista de E1 | Para decidir | Pendiente de Laura |
+| H5 | Dos tokens en la misma línea de `tokens.css` | Menor | Separados |
+| H6 | Cambios sin commit | Información | Ya estaban en commits cuando terminó la revisión |
+
+Por el modo de ahorro que pidió Laura, la sesión principal aplicó directamente las correcciones de H1, H2 y H5 (3 reglas de CSS), en lugar de encargárselas a `estilista-css`.
+
 ### Qué revisó o corrigió Laura
 - Aprobó el plan de la Fase 4 y pidió corregir las 6 incoherencias de la documentación.
 - **Dudas 1, 2 y 3 (colores): no las aprobó todavía.** Pidió verlas en la muestra junto con el naranja, original frente a propuesta y con el ratio debajo, para elegir cada caso por separado.
@@ -1111,11 +1119,11 @@ Para la comparación final. Cada desviación cuenta en su motivo principal. Se a
 
 | Motivo | Nº | Desviaciones |
 |---|---|---|
-| **Accesibilidad** (contraste, WCAG, alternativas) | 15 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37, 38, 40, 41, 42, 43 |
+| **Accesibilidad** (contraste, WCAG, alternativas) | 16 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37, 38, 40, 41, 42, 43, 46 💡 |
 | **Datos y contenido** (datos reales, correcciones de Figma, textos nuevos) | 13 | 6, 7, 8, 9, 10, 11, 18, 19, 25, 26, 27, 29, 31 |
-| **Decisiones de diseño** (de Laura o de coherencia visual) | 10 | 5, 13, 14, 15, 16, 20, 22, 36, 39, 45 |
+| **Decisiones de diseño** (de Laura o de coherencia visual) | 11 | 5, 13, 14, 15, 16, 20, 22, 36, 39, 45, 47 💡 |
 | **Técnicas** (lo exige la implementación o faltan recursos) | 6 | 12, 17, 21, 23, 28, 44 |
-| **Total** | **44** | Todas aprobadas. No cuenta la 3, descartada: es una excepción consciente (abajo) |
+| **Total** | **46** | Aprobadas, salvo la 46 y la 47 (💡, pendientes de Laura). No cuenta la 3, descartada: es una excepción consciente (abajo) |
 
 
 ### Excepciones conscientes de accesibilidad
