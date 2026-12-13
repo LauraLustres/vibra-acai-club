@@ -14,60 +14,18 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 | 3 | Recursos y estructura HTML | `fase-3-html` | ✅ Completada | [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) |
 | 4 | CSS | `fase-4-css` | ✅ Completada | [LauraLustres/vibra-acai-club#3](https://github.com/LauraLustres/vibra-acai-club/pull/3) |
 | 5 | Responsive | `fase-5-responsive` | ✅ Completada | [LauraLustres/vibra-acai-club#4](https://github.com/LauraLustres/vibra-acai-club/pull/4) |
-| 6 | JavaScript e interacciones | `fase-6-javascript` | 👀 En revisión (PR abierto) | — |
-| 7 | Revisión | `fase-7-revision` | ⏳ Pendiente | — |
-| 8 | Documentación y entrega | `fase-8-entrega` | ⏳ Pendiente | — |
+| 6 | JavaScript e interacciones | `fase-6-javascript` | ✅ Completada | [LauraLustres/vibra-acai-club#5](https://github.com/LauraLustres/vibra-acai-club/pull/5) y [#6](https://github.com/LauraLustres/vibra-acai-club/pull/6) |
+| 7 | Revisión | `fase-7-8-entrega` | 👀 En revisión (PR abierto) | — |
+| 8 | Documentación y entrega | `fase-7-8-entrega` | 👀 En revisión (PR abierto) | — |
 
 ## Estado actual y cómo continuar
 
-Esta sección permite que una sesión nueva de Claude Code siga el proyecto sin la conversación anterior. **Se actualiza al cerrar cada fase.** Última actualización: cierre de la Fase 4 (13/12/2026).
+Última actualización: cierre de las Fases 7 y 8.
 
-### Dónde estamos
-- **Fases 1, 2 y 3:** completadas y fusionadas.
-- **Fase 4:** terminada en la rama `fase-4-css`, con el PR "Fase 4: diseño CSS" abierto y **pendiente de la revisión de Laura**. La IA no lo fusiona.
-- **Qué hay en el repo:**
-  - El CSS de las 5 páginas, fiel a Figma a 1280 px (`tokens`, `base`, `layout`, `components` y `pages`; `utilities` sigue vacío).
-  - Comparativas en `docs/revisiones/fase-4/`.
-  - Todavía **no hay JS** (Fase 6).
-  - El móvil y la tablet no se rompen, pero no están diseñados (Fase 5).
-
-### Antes de empezar cualquier fase
-1. Leer `CLAUDE.md` (reglas), esta sección, la entrada de la última fase, "Desviaciones de Figma" y "Pendiente".
-2. Actualizar `main` y crear la rama de la fase desde ella (`fase-4-css`…). Una rama por fase, commits pequeños en español, PR a `main` al terminar. **La IA nunca fusiona.**
-3. Presentar a Laura el plan de la fase y **esperar su aprobación** antes de ejecutarlo. No avanzar de fase sin permiso.
-4. Copiar en la entrada de la fase **el prompt literal** de cada mensaje de Laura.
-
-### Próximos pasos
-1. **Laura revisa el PR de la Fase 4 y decide:**
-   - las desviaciones 46 (controles visibles de "Crea tu bowl") y 47 (tamaño del mapa);
-   - si "Información legal" entra en la excepción E1 o va en `#3C4A7D`;
-   - el estilo propuesto para Legal.
-2. **Fase 5 (responsive):**
-   - la IA propone el diseño de móvil y tablet, y Laura lo aprueba **antes** de programarlo;
-   - incluir el hallazgo H3 (titular de la newsletter de Inicio a 1024 px).
-3. **Fase 6:** JS (carga, menú móvil, acordeón, formularios, calculadora, vídeo y pausa de la franja).
-
-### Notas técnicas
-- `gh pr create` falla por GraphQL: los PR se abren con `gh api repos/LauraLustres/vibra-acai-club/pulls`.
-- `estilista-css` no tiene Bash: no puede ver el navegador. Cada informe suyo se contrasta con una captura antes del commit.
-- vnu da un falso positivo con `min()` y `var()` en CSS.
-
-### Después
-- **Fase 5:** propuesta de móvil y tablet por página → aprobación → responsive (320–1440 px).
-- **Fase 6:** los 10 módulos de `js/`, según `javascript-animaciones`. Entre ellos, `video.js` arranca el vídeo con `play()` solo sin movimiento reducido (el HTML no lleva `autoplay`); `forms.js` lee los campos por `id` (no llevan `name`, a propósito); y la calculadora tiene sus casos de prueba en la skill.
-- **Fase 7:** revisión completa. **Fase 8:** README, GitHub Pages y respuestas de Laura a las 5 preguntas.
-
-### Notas técnicas para la sesión nueva
-- **Ver la web:** servirla por HTTP (`python3 -m http.server`, o Live Server en VS Code). Con `file://` los módulos JS fallan por CORS.
-- **Validar:**
-  - El servicio web validator.w3.org bloquea las peticiones automáticas (reto de Cloudflare). Se usa su motor en local, instalado fuera del repo: `npm i vnu-jar` en el scratchpad y `java -jar node_modules/vnu-jar/build/dist/vnu.jar --format text *.html`.
-  - Además, `html-validate` (`npm i html-validate@9`), con la configuración `html-validate:recommended`, `form-dup-name` con `shared` que incluya `checkbox` y `no-trailing-whitespace` y `void-style` desactivadas.
-  - Queda **una** regla desactivada en línea y justificada, `wcag/h32`, en la calculadora de `carta.html`.
-- **Pull requests:** `gh pr create` falla en este entorno (GraphQL 403). Funciona `gh api repos/LauraLustres/vibra-acai-club/pulls -f title=… -f head=… -f base=main -F body=@archivo`.
-- **Agentes:** en la sesión de la Fase 3 no estaban cargados como subagentes, porque la sesión se abrió fuera de la raíz del repo. El `revisor-qa` se lanzó como subagente genérico con su definición; en una sesión abierta en la raíz deberían aparecer directamente.
-- **Herramientas que no quedan en el repo:** ffmpeg, fontTools y Playwright (el Chromium del entorno). Los scripts de recursos y del HTML de la Fase 3 eran temporales.
-
----
+- **Fases 1 a 6:** completadas y fusionadas. **Fases 7 y 8:** terminadas en la rama `fase-7-8-entrega`, con el PR abierto para que lo revise Laura.
+- **Falta (Laura):** las respuestas a las 5 preguntas de la comparación del README y activar GitHub Pages (rama `main`, carpeta raíz) para <https://lauralustres.github.io/vibra-acai-club/>.
+- **Ver la web en local:** mejor por HTTP (`python3 -m http.server`). Con doble clic (`file://`) el JS funciona, pero el navegador bloquea las fuentes.
+- **Notas técnicas:** validación con vnu en local (validator.w3.org bloquea las peticiones automáticas); los PR se abren con `gh api repos/LauraLustres/vibra-acai-club/pulls`, porque `gh pr create` falla.
 
 ## Fase 1 — Análisis y planificación
 
@@ -1103,6 +1061,23 @@ Por el modo de ahorro que pidió Laura, la sesión principal aplicó directament
 - 🔍 Comprobado: `file://` funciona (vídeo, titulares, sin carga repetida); consola sin errores y sin scroll horizontal a 320, 375, 768, 1024 y 1280 px; HTML válido.
 - 💡 Pendiente de Laura: estilo del botón de pausa de la franja (desviación 49) y palabra a palabra en todos los titulares.
 
+## Fases 7 y 8 — Revisión y entrega
+
+**Modo ahorro.** Prompt de Laura (literal, resumido): "corrige esto antes de la siguiente fase, el bloque del video choca con las letras del h1 del inicio. He fusionado el PR de la Fase 6. FASES 7 Y 8 — REVISIÓN Y ENTREGA. Rama fase-7-8-entrega. MODO AHORRO. 1. Pasa revisor-qa UNA vez […] 2. Valida el HTML de nuevo. 3. README.md: completa todas las secciones excepto las respuestas a las 5 preguntas […] 4. PLAN.md: cierra todas las fases y deja el resumen final. Abre el PR "Fases 7 y 8: revisión y entrega" y no lo fusiones."
+
+- Sesión principal: más espacio entre el titular de Inicio y el vídeo, proporcional al titular (la cedilla de "AÇAÍ" casi lo tocaba).
+- `revisor-qa` (una vez): 0 bloqueantes y 0 importantes; 4 menores, anotados en "Pendiente".
+- 🔍 HTML válido en las 5 páginas (vnu: 0 errores).
+- README completo (salvo las 5 respuestas de Laura) y lista "Requisitos de la PEC" marcada.
+
+## Resumen final
+
+- **Resultado:** 5 páginas (4 de Figma y la legal) con HTML, CSS y JS propios, sin librerías ni compilación; accesibles por teclado, válidas en W3C y adaptadas de 320 px a pantallas grandes.
+- **Proceso:** 8 fases con aprobación de Laura en cada paso, 5 agentes y 6 skills, PR por fase fusionados por Laura.
+- **Desviaciones de Figma:** 49 (17 de accesibilidad, 13 de datos, 13 de diseño y 6 técnicas), todas aprobadas salvo la 49 (estilo del botón de pausa de la franja, propuesta).
+- **Excepciones conscientes de accesibilidad:** E1 (titulares naranja sobre rosa) y E2 (vídeo continuo sin pausa), decididas por Laura.
+- **Errores de la IA:** registrados en cada fase (atribución falsa, medidas mal tomadas, tamaños equivocados, módulos JS que no funcionaban con `file://`); todos se detectaron y corrigieron antes de la entrega.
+
 ## Desviaciones de Figma
 
 Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
@@ -1186,12 +1161,14 @@ No es excepción, porque WCAG la excluye: "VIBRA AÇAÍ CLUB" del footer, naranj
 
 ## Pendiente
 
-| Tema | Fase |
+Conocido al cerrar el proyecto (hallazgos menores de `revisor-qa` en la Fase 7 y tareas de Laura):
+
+| Tema | Quién |
 |---|---|
-| Cambio de HTML de la newsletter de Club (`<h2>` fuera de la tarjeta y botón azul), por `maquetador-html`, en un commit propio y validado | 4 |
-| Franja animada: pausa con `:hover` y quieta con movimiento reducido (Fase 4); botón de pausa (Fase 6) | 4 y 6 |
-| Propuesta de móvil y tablet por página (márgenes y reorganización de bloques), aprobada **antes** de programarla | 5 |
-| `video.js`: arrancar el vídeo solo sin movimiento reducido y activar el botón de pausa | 6 |
-| Marcar la lista "Requisitos de la PEC" del README a medida que se cumpla | Cada fase |
-| Activar GitHub Pages y añadir el enlace al README | 8 |
-| Respuestas de Laura a las 5 preguntas de la comparación | 8 |
+| Respuestas a las 5 preguntas de la comparación del README | Laura |
+| Activar GitHub Pages (`main`, raíz) | Laura |
+| Con `file://` las fuentes no cargan (limitación del navegador; por HTTP o Pages, bien). Anotado en el README | — |
+| A 1024 px, "Únete al Club Vibra" de la newsletter de Inicio sobresale 38 px de su columna (no tapa nada) | Menor |
+| A 1024 px, el titular de Dónde estamos queda 16 px descentrado (no se corta) | Menor |
+| Inicio pesa ≈ 2,9 MB, casi todo por el vídeo (2 MB, dentro del límite de 3 MB). Se podría recomprimir a ≈ 1,5 MB | Menor |
+| Botón de pausa de la franja: estilo propuesto (desviación 49) | Laura |
