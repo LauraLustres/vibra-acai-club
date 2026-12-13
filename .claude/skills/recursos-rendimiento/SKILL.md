@@ -58,7 +58,7 @@ Todos los iconos nuevos se documentan como **generados con IA** en `docs/RECURSO
 
 ## 6. Fuentes (alojadas en el proyecto)
 - Anton 400 y Red Hat Display 400, 500, 700 y 400 cursiva, en **woff2**, solo con los caracteres latinos (incluidos á é í ó ú ñ ç ü ¿ ¡ € ·).
-- En `assets/fonts/`, con su licencia `OFL.txt`. Se obtienen del repositorio oficial de cada fuente.
+- En `assets/fonts/` (`anton-400.woff2`, `red-hat-display-400.woff2`, `-500`, `-700` y `-400-italic`), con sus licencias `OFL-Anton.txt` y `OFL-RedHatDisplay.txt`. Origen: `google/fonts`.
 - `@font-face` en `tokens.css` con `font-display: swap`, y `<link rel="preload" as="font" type="font/woff2" crossorigin>` solo para Anton y Red Hat Display 500.
 - **Motivo:** no se envían datos a Google (RGPD), no hay dependencia de terceros en GitHub Pages y se pueden precargar.
 
@@ -73,6 +73,6 @@ Todos los iconos nuevos se documentan como **generados con IA** en `docs/RECURSO
 - [ ] Los SVG solo contienen colores de la paleta; no queda `#83c8ef`.
 - [ ] No hay ids duplicados en el DOM (comprobar los SVG en línea).
 - [ ] El vídeo dura 15–20 s, pesa menos de 3 MB y tiene poster.
-- [ ] Las fuentes son woff2 locales, con `OFL.txt` y `font-display: swap`, sin peticiones a Google Fonts.
+- [ ] Las fuentes son woff2 locales, con `OFL-*.txt` y `font-display: swap`, sin peticiones a Google Fonts.
 - [ ] Los iconos nuevos están anotados como "generados con IA".
 - [ ] Lighthouse en móvil da ≥ 90 en Rendimiento, Accesibilidad y Buenas prácticas.
