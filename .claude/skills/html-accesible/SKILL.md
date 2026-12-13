@@ -34,7 +34,7 @@ Cada página:
 | Dónde estamos | "Dónde estamos" |
 
 - Cada sección es un `<section>` con `aria-labelledby` apuntando a su `<h2>`.
-- Menú: Dónde estamos (`donde-estamos.html`), logo (`index.html`, `alt="Vibra Açaí Club, ir a inicio"`), Club Vibra (`club-vibra.html`) y Carta (`carta.html`). Página actual con `aria-current="page"`; en Inicio, ninguna.
+- Menú: en Figma se ve Dónde estamos | logo | Club Vibra | Carta. **En el HTML el logo va primero** (`index.html`, `alt="Vibra Açaí Club, ir a inicio"`), después el botón del menú móvil y la lista `#menu-movil` con Dónde estamos (`donde-estamos.html`), Club Vibra (`club-vibra.html`) y Carta (`carta.html`) (decisión de Laura en la Fase 3: patrón habitual, orden de tabulación lógico y menú móvil más simple). Página actual con `aria-current="page"`; en Inicio, ninguna.
 - Footer:
   - INFO: Carta y Contacto (`donde-estamos.html#escribenos`).
   - SÍGUENOS: @vibracaiclub (`https://www.instagram.com/vibracaiclub/`, `rel="noopener"`).
@@ -72,7 +72,7 @@ Cada página:
 - `alt` descriptivo en fotos con contenido ("Bowl Pistacho Lover con kiwi, fresa y crema de pistacho"); `alt=""` en decoración (frutas flotantes, formas, ilustraciones sin información).
 - Iconos junto a texto: `alt=""` o `aria-hidden="true"`. Un icono solo, sin texto, necesita un nombre accesible.
 - `width` y `height` en todas las imágenes; `loading="lazy"` en todo lo que queda por debajo del primer pantallazo.
-- Vídeo del hero: `muted`, `loop` y `playsinline`, sin `controls`. Lleva un `<button>` propio de pausa/reproducir con `aria-label`, y el vídeo es decorativo (`aria-hidden="true"`).
+- Vídeo del hero: `muted`, `loop` y `playsinline`, sin `controls` y **sin `autoplay`** (lo arranca `video.js` solo sin movimiento reducido; sin JS se ve el poster, y así se cumple WCAG 2.2.2). Lleva un `<button>` propio de pausa/reproducir con `aria-label`, y el vídeo es decorativo (`aria-hidden="true"`).
 
 ## 5. Interacción accesible
 - Elementos clicables: solo `<a>` (navega) o `<button>` (acción), nunca un `<div>`.
