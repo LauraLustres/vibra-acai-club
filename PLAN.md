@@ -12,8 +12,8 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 | 1 | Análisis y planificación | — (sin código) | ✅ Completada | — |
 | 2 | Entorno, Git y documentación | `fase-2-entorno` | ✅ Completada | [LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1) |
 | 3 | Recursos y estructura HTML | `fase-3-html` | ✅ Completada | [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) |
-| 4 | CSS | `fase-4-css` | 👀 En revisión (PR abierto) | — |
-| 5 | Responsive | `fase-5-responsive` | ⏳ Pendiente | — |
+| 4 | CSS | `fase-4-css` | ✅ Completada | [LauraLustres/vibra-acai-club#3](https://github.com/LauraLustres/vibra-acai-club/pull/3) |
+| 5 | Responsive | `fase-5-responsive` | 🔄 En curso | — |
 | 6 | JavaScript e interacciones | `fase-6-javascript` | ⏳ Pendiente | — |
 | 7 | Revisión | `fase-7-revision` | ⏳ Pendiente | — |
 | 8 | Documentación y entrega | `fase-8-entrega` | ⏳ Pendiente | — |
@@ -1059,6 +1059,17 @@ Por el modo de ahorro que pidió Laura, la sesión principal aplicó directament
 
 ---
 
+## Fase 5 — Responsive
+
+**Modo ahorro** (pedido por Laura): una ronda de capturas por página, sin `revisor-qa` hasta la Fase 7, informes cortos y una línea por cambio.
+
+### Prompt de Laura (literal)
+> Frutas flotantes de "Te ofrecemos": agrúpalas alrededor del titular, como en la web original, sin tapar texto ni provocar scroll horizontal. No hace falta que me enseñes captura. […] el resto que me dice ok. He fusionado el PR de la Fase 4. FASE 5 — RESPONSIVE. Rama fase-5-responsive. Sigue en MODO AHORRO. 1. Propuesta en TEXTO, sin capturas: una lista corta por página de cómo se reorganiza cada sección en móvil (375 px) y en tablet (768 px): menú hamburguesa; cards de bowls; beneficios; mapa; formularios; footer. Basa la propuesta en la web original, que ya analizaste. PARA y espera mi aprobación. 2. Cuando apruebe: implementa en css-responsive con los puntos de corte de la skill; comprueba a 320, 375, 768, 1024 y 1280 px […]; una sola captura por página a 375 px; el menú móvil se queda solo maquetado (JS en la Fase 6); abre el PR "Fase 5: responsive" y no lo fusiones.
+
+### Registro
+- Laura aprobó el resto del PR de la Fase 4 (desviaciones 46 y 47, "Información legal" y el estilo de Legal) con un "ok" general y lo fusionó.
+- Flotantes: ya agrupados alrededor del titular en la Fase 4 (commit tras el prompt 5); en esta fase se revisa su visibilidad entre 1024 y 1279 px.
+
 ## Desviaciones de Figma
 
 Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
@@ -1110,8 +1121,8 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 43 | Nombres de los bowls (Anton 30 px, sobre rosa) en `#3C4A7D` | **Accesibilidad:** azul sobre rosa da 2,68:1 (mismo criterio que la desviación 32) | 4 | ✅ Aprobada |
 | 44 | Fotos de Te ofrecemos y campo de la newsletter dentro del contenedor de 1120 px (en Figma se salían 15 y 29 px) | Coherencia de la rejilla | 4 | ✅ Aprobada |
 | 45 | Ilustración del CTA con el SVG real `bowls-apilados.svg`, de composición más compacta que el dibujo de Figma; se dimensiona por alto (420 px) | Mismo criterio que la desviación 39: se usa el recurso real | 4 | ✅ Aprobada |
-| 46 | Controles visibles en "Crea tu bowl": radio redondo de 24 px con punto naranja y fila en rosa claro al marcarlo para los tamaños; casilla cuadrada para toppings y extras (Figma: tamaños sin control, toppings con círculo, extras sin control) | **Accesibilidad:** el usuario tiene que ver qué puede marcar y qué ha marcado (WCAG 1.4.11 y 3.3.2); un círculo indica elección única, así que las elecciones múltiples llevan casilla | 4 | 💡 Propuesta, pendiente de Laura |
-| 47 | Mapa de Dónde estamos con el SVG real (`mapa-locales.svg`, 680 × 500) a 700 px de ancho y su proporción (≈ 515 px de alto), arriba de la columna; en Figma el hueco era un marcador de 700 × 760 | Mismo criterio que las desviaciones 39 y 45: se usa el recurso real sin deformarlo | 4 | 💡 Propuesta, pendiente de Laura |
+| 46 | Controles visibles en "Crea tu bowl": radio redondo de 24 px con punto naranja y fila en rosa claro al marcarlo para los tamaños; casilla cuadrada para toppings y extras (Figma: tamaños sin control, toppings con círculo, extras sin control) | **Accesibilidad:** el usuario tiene que ver qué puede marcar y qué ha marcado (WCAG 1.4.11 y 3.3.2); un círculo indica elección única, así que las elecciones múltiples llevan casilla | 4 | ✅ Aprobada |
+| 47 | Mapa de Dónde estamos con el SVG real (`mapa-locales.svg`, 680 × 500) a 700 px de ancho y su proporción (≈ 515 px de alto), arriba de la columna; en Figma el hueco era un marcador de 700 × 760 | Mismo criterio que las desviaciones 39 y 45: se usa el recurso real sin deformarlo | 4 | ✅ Aprobada |
 
 ### Recuento por motivo
 
@@ -1119,11 +1130,11 @@ Para la comparación final. Cada desviación cuenta en su motivo principal. Se a
 
 | Motivo | Nº | Desviaciones |
 |---|---|---|
-| **Accesibilidad** (contraste, WCAG, alternativas) | 16 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37, 38, 40, 41, 42, 43, 46 💡 |
+| **Accesibilidad** (contraste, WCAG, alternativas) | 16 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37, 38, 40, 41, 42, 43, 46 |
 | **Datos y contenido** (datos reales, correcciones de Figma, textos nuevos) | 13 | 6, 7, 8, 9, 10, 11, 18, 19, 25, 26, 27, 29, 31 |
-| **Decisiones de diseño** (de Laura o de coherencia visual) | 11 | 5, 13, 14, 15, 16, 20, 22, 36, 39, 45, 47 💡 |
+| **Decisiones de diseño** (de Laura o de coherencia visual) | 11 | 5, 13, 14, 15, 16, 20, 22, 36, 39, 45, 47 |
 | **Técnicas** (lo exige la implementación o faltan recursos) | 6 | 12, 17, 21, 23, 28, 44 |
-| **Total** | **46** | Aprobadas, salvo la 46 y la 47 (💡, pendientes de Laura). No cuenta la 3, descartada: es una excepción consciente (abajo) |
+| **Total** | **46** | Todas aprobadas. No cuenta la 3, descartada: es una excepción consciente (abajo) |
 
 
 ### Excepciones conscientes de accesibilidad
@@ -1132,7 +1143,7 @@ Lugares donde la web **no cumple WCAG AA a sabiendas**, por decisión de Laura. 
 
 | # | Qué | Ratio | Mínimo AA | Motivo (decisión de Laura) | Alternativa descartada | Fase |
 |---|---|---|---|---|---|---|
-| E1 | Titulares naranjas `#DE593E` sobre rosa `#DFB2CF`: "Vibra Açaí Club" (hero de Inicio), "Nuestros bowls más fresh", "Nuestra buena vibra", "Únete al Club Vibra" (newsletter de Inicio y hero de Club), "Dónde estamos" (hero), "Escríbenos" y "Alérgenos e información nutricional" | **2,04:1** · **no cumple WCAG AA** (1.4.3) | 3:1 (texto grande) | **Identidad visual:** coherencia con el logo, que usa exactamente `#DE593E` desde la Fase 3; otro naranja daría a la marca dos naranjas distintos. La web real ya usa `#F04C31` sobre rosa (1,97:1) | `#BC3A20` (3,03:1), vista en `docs/revisiones/fase-4/muestra-contraste.html` | 4 |
+| E1 | Titulares naranjas `#DE593E` sobre rosa `#DFB2CF`: "Vibra Açaí Club" (hero de Inicio), "Nuestros bowls más fresh", "Nuestra buena vibra", "Únete al Club Vibra" (newsletter de Inicio y hero de Club), "Dónde estamos" (hero), "Escríbenos", "Alérgenos e información nutricional" e "Información legal" (añadido al aprobar la Fase 4) | **2,04:1** · **no cumple WCAG AA** (1.4.3) | 3:1 (texto grande) | **Identidad visual:** coherencia con el logo, que usa exactamente `#DE593E` desde la Fase 3; otro naranja daría a la marca dos naranjas distintos. La web real ya usa `#F04C31` sobre rosa (1,97:1) | `#BC3A20` (3,03:1), vista en `docs/revisiones/fase-4/muestra-contraste.html` | 4 |
 
 No es excepción, porque WCAG la excluye: "VIBRA AÇAÍ CLUB" del footer, naranja sobre marrón (2,996:1). Es un logotipo y lleva `aria-hidden`.
 
