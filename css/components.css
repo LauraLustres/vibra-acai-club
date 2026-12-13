@@ -4,9 +4,11 @@
    Parte A de la Fase 4: cabecera y menú (.cabecera, .menu, con estado activo),
    botón píldora (.boton, .boton--acento, .boton--pequeno), franja animada
    (.franja) y pie (.pie).
-   PENDIENTE (parte B de la Fase 4): .card-bowl, .paso, .precios y .fila-precio,
-   .icono-circulo, .formulario, .newsletter, .galeria, .faq, .opcion-check y
-   .opcion-tamano.
+   Parte B, con Inicio: .boton--compacto, .card-bowl, .precios, .icono-circulo,
+   .formulario, .newsletter, .galeria y .pin-numero (bloques 5 a 11).
+   PENDIENTE (parte B, con las demás páginas): .card-bowl grande, .paso,
+   .fila-precio, .icono-circulo--crema, .formulario__input--area,
+   .newsletter--tarjeta, .faq, .opcion-check y .opcion-tamano.
    ========================================================================== */
 
 
@@ -180,7 +182,8 @@
    - .boton (primario): azul, texto crema, ≈ 60 px de alto, Anton 28 px.
    - .boton--acento: naranja, texto crema.
    - .boton--pequeno ("Cómo llegar"): azul texto, ≈ 47 px, Anton 20 px.
-   Solo existen estas tres variantes en el HTML; no se escribe CSS para las
+   - .boton--compacto ("@vibracaiclub"): azul, 56 px, Anton 24 px.
+   Solo existen estas cuatro variantes en el HTML; no se escribe CSS para las
    que nadie usa (secundario y sobre fondo oscuro).
    Hover: un 8 % más oscuro y giro de −4° (sin giro con movimiento reducido).
    Foco: el global de base.css (3 px de --color-foco, separado 4 px).
@@ -239,6 +242,15 @@
 
 .boton--pequeno:hover {
   background-color: var(--color-azul-texto-hover);
+}
+
+/* Compacto ("@vibracaiclub" en Inicio y Dónde, decisión de Laura): 56 px de
+   alto y Anton 24 px. Sigue siendo azul con texto crema (4,01:1), por eso el
+   texto no baja nunca de 24 px. */
+.boton--compacto {
+  min-height: var(--alto-boton-compacto);
+  padding-inline: var(--padding-boton-compacto);
+  font-size: var(--fs-boton-compacto);
 }
 
 /* Giro de −4° solo si el usuario no pide movimiento reducido */
@@ -416,4 +428,341 @@
     margin-block-start: 2.75rem;              /* Línea a ≈ 339 px del borde del pie */
     padding-block-start: 0.9375rem;           /* Texto a ≈ 365 px */
   }
+}
+
+
+/* ==========================================================================
+   5. CARD DE BOWL (.card-bowl) — Inicio y Carta
+   Imagen de 205 × 246 px con radio de card; nombre en Anton 30 px a 24 px de
+   la imagen; ingredientes en Red Hat 400 de 15 px (Figma ≈ 14) con 22 px de
+   interlínea y ≈ 165 px de ancho; nutrientes en cursiva.
+   Todo el texto en --color-azul-texto: sirve sobre rosa (4,62:1) y crema
+   (6,92:1). El nombre no usa --color-azul porque sobre rosa da 2,68:1.
+   La variante grande de Carta se añadirá con Carta.
+   ========================================================================== */
+
+.card-bowl {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-azul-texto);
+}
+
+.card-bowl__imagen {
+  width: 100%;
+  aspect-ratio: 205 / 246;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+.card-bowl__nombre {
+  margin-block-start: var(--espacio-m);
+  font-size: var(--fs-card-titulo);
+}
+
+.card-bowl__ingredientes,
+.card-bowl__nutrientes {
+  max-width: 10.3125rem;          /* 165 px: más estrecho que la imagen, como en Figma */
+  font-weight: 400;
+  font-size: var(--fs-detalle);
+  line-height: var(--lh-detalle);
+}
+
+.card-bowl__ingredientes {
+  margin-block-start: var(--espacio-2xs);
+}
+
+.card-bowl__nutrientes {
+  margin-block-start: var(--espacio-2xs);   /* ≈ 10 px en Figma */
+  font-style: italic;
+}
+
+
+/* ==========================================================================
+   6. PRECIOS (.precios) — Inicio y Carta
+   Lista de definición en una fila: "Mediano: 9,00 €"… Red Hat 22 px, dt en
+   700 y dd en 400, azul texto. En escritorio cada par empieza 300 px después
+   del anterior. (.fila-precio, la de la línea punteada, se hará con Carta.)
+   ========================================================================== */
+
+.precios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3xs) var(--espacio-l);
+  color: var(--color-azul-texto);
+  font-size: var(--fs-precio-fila);
+}
+
+.precios__fila {
+  display: flex;
+  gap: var(--espacio-2xs);   /* El espacio del HTML entre dt y dd se pierde en flex */
+}
+
+.precios__tamano {
+  font-weight: 700;
+}
+
+.precios__valor {
+  font-weight: 400;
+}
+
+@media (min-width: 64em) {
+  .precios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 18.75rem));   /* 300 px por par */
+    gap: 0;
+  }
+}
+
+
+/* ==========================================================================
+   7. ICONO EN CÍRCULO (.icono-circulo) — Inicio, Club y Carta
+   Círculo rosa de 72 px con el icono SVG naranja (≈ 34 px) centrado.
+   El icono es decorativo (alt=""), así que el par rosa/naranja no es texto.
+   La variante .icono-circulo--crema de Carta se añadirá con Carta.
+   ========================================================================== */
+
+.icono-circulo {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--tamano-icono-circulo);
+  height: var(--tamano-icono-circulo);
+  border-radius: 50%;
+  background-color: var(--color-rosa);
+}
+
+.icono-circulo__icono {
+  width: var(--tamano-icono);
+  height: var(--tamano-icono);
+}
+
+
+/* ==========================================================================
+   8. FORMULARIO (.formulario) — Inicio, Club y Dónde
+   - Campo: 66 px de alto, fondo crema, borde 2 px azul texto (≥ 3:1 sobre
+     crema y rosa, WCAG 1.4.11; en Figma era azul), radio 12 px.
+   - Casilla propia de 24 px (appearance: none) con borde azul texto; marcada,
+     fondo azul texto y check crema.
+   - Hover: el borde se engrosa (sombra de 1 px). Foco: el global de base.css.
+   - Separaciones con márgenes (no gap) para que el aviso vacío
+     (.formulario__estado, role="status") no ocupe sitio.
+   - .formulario__input--area (textarea de Dónde) se ajustará con Dónde.
+   ========================================================================== */
+
+.formulario {
+  display: grid;
+  justify-items: start;
+  color: var(--color-azul-texto);
+}
+
+.formulario > * + * {
+  margin-block-start: var(--espacio-s);
+}
+
+.formulario__campo {
+  justify-self: stretch;
+}
+
+.formulario__input {
+  display: block;
+  width: 100%;
+  min-height: var(--alto-input);
+  padding: var(--espacio-xs) var(--espacio-m);
+  border: var(--borde-campo) solid var(--color-azul-texto);
+  border-radius: var(--radius-campo);
+  background-color: var(--color-crema);
+  color: var(--color-azul-texto);
+  font-weight: 500;
+  transition: box-shadow var(--dur-rapida) var(--curva-salida);
+}
+
+.formulario__input::placeholder {
+  color: var(--color-azul-texto);   /* 6,92:1 sobre crema */
+  opacity: 1;                       /* Firefox lo aclara por defecto */
+}
+
+.formulario__input:hover,
+.formulario__check:hover {
+  box-shadow: 0 0 0 1px var(--color-azul-texto);
+}
+
+/* --- Fila de la casilla --- */
+.formulario__campo--check {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+}
+
+.formulario__check {
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: var(--tamano-check);
+  height: var(--tamano-check);
+  margin: 0;
+  border: var(--borde-campo) solid var(--color-azul-texto);
+  border-radius: var(--radius-check);
+  background-color: var(--color-crema);
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Check dibujado con clip-path (sin imágenes) */
+.formulario__check::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: var(--color-crema);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+  transition: transform var(--dur-rapida) var(--curva-rebote);
+}
+
+.formulario__check:checked {
+  background-color: var(--color-azul-texto);
+}
+
+.formulario__check:checked::before {
+  transform: scale(1);
+}
+
+/* Modo de alto contraste: el check usa el color del sistema */
+@media (forced-colors: active) {
+  .formulario__check::before {
+    background-color: CanvasText;
+  }
+}
+
+.formulario__etiqueta {
+  cursor: pointer;
+}
+
+/* Aviso de estado: vacío no ocupa sitio (forms.js lo rellena en la Fase 6) */
+.formulario__estado:empty {
+  margin: 0;
+}
+
+/* El botón de envío va algo más separado (≈ 31 px en Figma) */
+.formulario .boton {
+  margin-block-start: var(--espacio-l);
+}
+
+
+/* ==========================================================================
+   9. NEWSLETTER (.newsletter) — Inicio (y Club con .newsletter--tarjeta)
+   Inicio: fondo rosa (lo pone .seccion--rosa); a la izquierda el titular
+   naranja de 76 px (excepción consciente, 2,04:1) y la introducción en azul
+   texto; a la derecha el formulario.
+   Escritorio: columnas de Figma (x 80–672 y 728–1200), titular en una línea.
+   La variante .newsletter--tarjeta (Club, opción A) se hará con Club.
+   ========================================================================== */
+
+.newsletter__contenedor {
+  display: grid;
+  gap: var(--espacio-l);
+}
+
+.newsletter__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-h2-mediano);
+}
+
+.newsletter__intro {
+  margin-block-start: var(--espacio-s);
+  color: var(--color-azul-texto);
+}
+
+@media (min-width: 64em) {
+  .newsletter__contenedor {
+    /* 592 px (Figma 586; el titular de 76 px mide ≈ 588 y debe caber en una
+       línea) y 472 px */
+    grid-template-columns: minmax(0, 37rem) minmax(0, 29.5rem);
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  /* Introducción en una columna estrecha (2 líneas en Figma) */
+  .newsletter__intro {
+    max-width: 21.25rem;   /* 340 px */
+  }
+
+  /* Campo a ≈ 177 px del borde de la sección (titular a 80 px) */
+  .newsletter__formulario {
+    margin-block-start: var(--espacio-3xl);
+  }
+}
+
+
+/* ==========================================================================
+   10. GALERÍA (.galeria) — Inicio y Dónde
+   Titular naranja de 66 px en una línea, centrado (sobre crema, 3,05:1, texto grande),
+   4 imágenes de 262 × 301 px con radio de card y el botón compacto centrado.
+   Móvil (provisional, Fase 5): 2 × 2.
+   ========================================================================== */
+
+.galeria__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-galeria);
+  text-align: center;
+}
+
+.galeria__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-s);
+  margin-block-start: var(--espacio-l);
+}
+
+.galeria__imagen {
+  width: 100%;
+  aspect-ratio: 262 / 301;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+.galeria__boton {
+  display: flex;
+  width: fit-content;
+  margin: var(--espacio-l) auto 0;
+}
+
+@media (min-width: 64em) {
+  .galeria__lista {
+    grid-template-columns: repeat(4, minmax(0, 1fr));   /* 262 px con 24 px de hueco */
+    gap: var(--espacio-m);
+    margin-block-start: var(--espacio-titulo-galeria);   /* Fotos a ≈ 216 px del borde */
+  }
+}
+
+
+/* ==========================================================================
+   11. NÚMERO DEL PIN (.pin-numero) — Inicio y Dónde
+   Círculo de 28 px dentro del nombre del local, del color de su pin en el
+   mapa. Número en Red Hat 700 de 19 px (negrita ≥ 18,66 px = texto grande):
+   - --1: naranja con número crema (3,05:1, texto grande).
+   - --2: azul con número blanco (4,93:1).
+   Lleva aria-hidden en el HTML: el número ya está en el alt del mapa.
+   ========================================================================== */
+
+.pin-numero {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tamano-pin);
+  height: var(--tamano-pin);
+  border-radius: 50%;
+  font-family: var(--font-texto);
+  font-weight: 700;
+  font-size: var(--fs-pin);
+  line-height: 1;
+  vertical-align: 0.15em;
+}
+
+.pin-numero--1 {
+  background-color: var(--color-naranja);
+  color: var(--color-crema);
+}
+
+.pin-numero--2 {
+  background-color: var(--color-azul);
+  color: var(--color-blanco);
 }

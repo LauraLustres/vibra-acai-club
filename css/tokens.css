@@ -5,7 +5,7 @@
    espaciados, márgenes laterales, radios, medidas de cabecera y botones,
    duraciones, curvas y capas (z-index).
    Es el ÚNICO archivo con valores de color: el resto usa var(--color-…).
-   Fase 4 (estilista-css), parte A.
+   Fase 4 (estilista-css), parte A; ampliado en la parte B (Inicio).
    ========================================================================== */
 
 
@@ -95,7 +95,9 @@
   /* ------------------------------------------------------------------------
      5. Escala tipográfica (Figma a 1280 px → clamp() fluido)
      ------------------------------------------------------------------------ */
-  --fs-display: clamp(3.5rem, 12vw, 10.75rem);    /* 172 px */
+  /* 172 px. Parte B: 13.44vw (antes 12vw) para llegar a 172 px justo a
+     1280 px; con 12vw solo se alcanzaba a 1433 px (a 1280 daba 153,6 px). */
+  --fs-display: clamp(3.5rem, 13.44vw, 10.75rem); /* 172 px */
   --fs-h2: clamp(2.5rem, 6.5vw, 5.25rem);         /*  84 px */
   --fs-h3: clamp(1.75rem, 2.6vw, 2.125rem);       /*  34 px (también la franja) */
   --fs-body: clamp(1rem, 1.2vw, 1.125rem);        /*  18 px */
@@ -109,6 +111,22 @@
   --fs-pie-enlace: 0.9375rem;                     /* 15 px */
   --fs-mini: 0.75rem;                             /* 12 px (créditos) */
   --fs-pie-marca: clamp(2.25rem, 5vw, 4rem);      /* 64 px */
+  --fs-boton-compacto: 1.5rem;                    /* 24 px; nunca < 24 px: crema sobre azul (4,01:1) necesita texto grande */
+
+  /* Tamaños de la parte B (Inicio y componentes compartidos), a 1280 px */
+  --fs-ofrecemos: clamp(2.5rem, 8vw, 6.375rem);           /* 102 px: "Te ofrecemos / un espacio, un sabor," */
+  --fs-cta: clamp(2.5rem, 8.59375vw, 6.875rem);           /* 110 px: "¿Quieres algo más en tu vibra?" */
+  --fs-h2-mediano: clamp(2.25rem, 5.9375vw, 4.75rem);     /*  76 px: newsletter */
+  --fs-galeria: clamp(2rem, 5.15625vw, 4.125rem);         /*  66 px: titular de la galería, en una línea */
+  --fs-card-titulo: clamp(1.5rem, 2.34375vw, 1.875rem);   /*  30 px: nombres de bowl y de local; nunca < 24 px */
+  --fs-precio-fila: clamp(1.125rem, 1.71875vw, 1.375rem); /*  22 px: "Mediano: 9,00 €" */
+  --fs-subtitulo: 1.5rem;                                 /*  24 px: texto grande (subtítulo del CTA, crema sobre naranja 3,05:1) */
+  --fs-detalle: 0.9375rem;                                /*  15 px: ingredientes, nutrientes, textos de beneficios */
+  --fs-beneficio-titulo: 1rem;                            /*  16 px: Red Hat 700 */
+  --fs-pin: 1.1875rem;                                    /*  19 px en negrita 700 = texto grande (≥ 18,66 px) */
+
+  --lh-ajustado: 1;          /* Titulares de varias líneas sin tildes (Te ofrecemos) */  --lh-titular-amplio: 1.5;    /* "Nuestra buena vibra": 127 px entre líneas con 84 px de letra */
+  --lh-detalle: 1.4667;      /* 22 px de interlínea con 15 px */
 
   /* ------------------------------------------------------------------------
      6. Espaciados (escala en rem)
@@ -123,8 +141,19 @@
   --espacio-2xl: 4rem;     /* 64 px */
   --espacio-3xl: 6rem;     /* 96 px */
 
-  /* Relleno vertical de las secciones (propuesta: Figma no fija un valor único) */
+  /* Relleno vertical de las secciones (propuesta: Figma no fija un valor único).
+     A 1280 px da 102,4 px, que coincide con Ofrecemos, Bowls y Dónde de Figma. */
   --espacio-seccion: clamp(3.5rem, 8vw, 7.5rem);
+
+  /* Espacios con nombre semántico tomados de Figma a 1280 px (parte B) */
+  --espacio-fotos: 1.25rem;           /*  20 px: hueco entre las fotos de "Te ofrecemos" */
+  --espacio-local: 1.625rem;          /*  26 px: aire bajo cada local antes de la línea punteada */
+  --espacio-titulo: 2.75rem;          /*  44 px: de un titular de sección a su contenido */
+  --espacio-hero: 3.5rem;             /*  56 px: titular → vídeo y rosa bajo el vídeo */
+  --espacio-titulo-galeria: 3.5rem;   /*  56 px: titular de la galería → fotos */
+  --espacio-seccion-medio: 5rem;      /*  80 px: arriba y abajo en Buena vibra y Newsletter */
+  --espacio-seccion-corto: 5.5rem;    /*  88 px: arriba en CTA y Galería; título → iconos en Beneficios */
+  --espacio-seccion-amplio: 9rem;     /* 144 px: arriba y abajo en Beneficios */
 
   /* ------------------------------------------------------------------------
      7. Rejilla y márgenes laterales
@@ -145,6 +174,10 @@
   --separacion-subrayado: 0.3em;
   --borde-foco: 3px;
   --separacion-foco: 4px;
+  --borde-punteado: 2px;       /* Líneas punteadas azules (Dónde estamos) */
+  --borde-campo: 2px;          /* Campos de formulario y casilla */
+  --radius-campo: 0.75rem;     /* 12 px */
+  --radius-check: 0.25rem;     /*  4 px */
 
   /* ------------------------------------------------------------------------
      9. Cabecera (medidas de Figma a 1280 px en los valores de escritorio)
@@ -162,7 +195,20 @@
   --padding-boton: 2.5rem;                /* 40 px */
   --alto-boton-pequeno: 2.9375rem;        /* 47 px */
   --padding-boton-pequeno: 1.25rem;       /* 20 px */
+  --alto-boton-compacto: 3.5rem;          /* 56 px: "@vibracaiclub" (206 × 56 en Figma) */
+  --padding-boton-compacto: 1.75rem;      /* 28 px */
   --giro-hover: -4deg;
+
+  /* ------------------------------------------------------------------------
+     10 b. Medidas de componentes de la parte B (Figma a 1280 px)
+     ------------------------------------------------------------------------ */
+  --alto-input: 4.125rem;                 /* 66 px */
+  --tamano-check: 1.5rem;                 /* 24 px */
+  --tamano-icono-circulo: 4.5rem;         /* 72 px */
+  --tamano-icono: 2.125rem;               /* 34 px */
+  --tamano-pin: 1.75rem;                  /* 28 px */
+  --alto-hero-video: 40rem;               /* 640 px */
+  --alto-ilustracion-cta: 26.25rem;       /* 420 px: alto de tinta de la ilustración del CTA de Inicio */
 
   /* ------------------------------------------------------------------------
      11. Franja animada y pie
