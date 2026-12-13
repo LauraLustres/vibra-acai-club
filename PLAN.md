@@ -788,6 +788,23 @@ Registra los casos 2, 3 y 4 en PLAN.md como desviaciones aprobadas, con el ratio
 Continúa con la parte A: tokens.css, fuentes, base.css, layout.css y los componentes comunes (header, footer, botones y franja), seguidos de sus capturas junto a Figma. PARA cuando termines la parte A.
 ```
 
+### Prompt 4 de Laura (literal): aprobación de la parte A
+
+```text
+Apruebo la parte A. Las comparativas son muy claras.
+
+Decisiones:
+1. Franja: de acuerdo con las 4 copias (1 leída y 3 con aria-hidden), hecho por maquetador-html y validando de nuevo.
+2. Subrayado activo: [4 px ].
+   - Si 4 px: regístralo como desviación aprobada por visibilidad.
+   - En PLAN.md, deja registrado como error de la IA que estilista-css me atribuyó una decisión que no tomé. Lo usaré en la comparación final.
+3. Botón "@vibracaiclub": ajústalo al tamaño de Figma, que es más pequeño que el resto de botones. Crea una variante de botón si hace falta.
+4. Logo: mantenemos el SVG real de la marca. Regístralo como desviación: el dibujo de Figma era una aproximación.
+5. Créditos del footer en crema sólido: de acuerdo, por contraste.
+
+Parte B: empieza por Inicio y PARA cuando la termines, con su captura a 1280 px junto al frame de Figma y la tabla fiel / difiere / por qué. Quiero revisar Inicio antes de que hagas las otras páginas, para corregir pronto los errores que se repitan.
+```
+
 ### Qué hizo la IA
 
 **Paso 0 (sesión principal):**
@@ -843,6 +860,12 @@ Continúa con la parte A: tokens.css, fuentes, base.css, layout.css y los compon
   - Caso 3, texto pequeño sobre azul: **B, blanco**.
   - Caso 4, títulos de los pasos de Club: **B, rosa claro `#F0D5E6`**.
   - La muestra se queda en `docs/revisiones/fase-4/` como prueba del proceso.
+- **Aprobó la parte A (prompt 4)** con estas decisiones:
+  - Franja con 4 copias (1 leída y 3 con `aria-hidden`), hecha por `maquetador-html` y validada de nuevo (0 errores).
+  - Subrayado del estado activo de 4 px, por visibilidad (desviación 38).
+  - Botón "@vibracaiclub" al tamaño de Figma, más pequeño que el resto: variante `.boton--compacto`.
+  - Logo: se mantiene el SVG real de la marca; el dibujo de Figma era una aproximación (desviación 39).
+  - Créditos del footer en crema sólido, por contraste (desviación 40).
 
 ### Decisiones
 - **CTA de Inicio:** "Échale un ojo a nuestra carta completa" pasa a texto grande (desviación 35).
@@ -855,7 +878,7 @@ Continúa con la parte A: tokens.css, fuentes, base.css, layout.css y los compon
 - 🔍 Dato comprobado: el naranja de la web real, `#F04C31`, da **1,97:1** sobre rosa según el cálculo WCAG (Laura lo citó como 2,00:1; la conclusión no cambia).
 
 ### Errores de la IA detectados
-- **`estilista-css` atribuyó a Laura el grosor de 4 px del subrayado activo** ("como pidió Laura"). En realidad lo propuso la sesión principal en el encargo; en Figma mide 2 px. Se corrige aquí y se pregunta a Laura (ver Pendiente).
+- **`estilista-css` atribuyó a Laura una decisión que no había tomado.** En su informe de la parte A escribió que el subrayado activo de 4 px era "como pidió Laura". En realidad lo propuso la sesión principal en el encargo (en Figma mide 2 px), y Laura no lo había decidido. Lo detectó la sesión principal al revisar el informe. Laura lo aprobó después (desviación 38), pero se registra como error de atribución. Desde entonces, los encargos a los agentes piden atribuir cada decisión a quien la tomó, y decir si no se sabe.
 - **La primera versión de la muestra de contraste** partía "Dónde estamos" (192 px) en dos líneas y "Únete al Club Vibra" (150 px) en tres, por usar el contenedor de 1120 px. En Figma, el primero se sale del contenedor (≈ 1160 px) y el segundo ocupa unos 640 px. La sesión principal lo detectó en la captura y lo corrigió antes del commit.
 
 ---
@@ -903,6 +926,9 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 35 | Subtítulo del CTA de Inicio ("Échale un ojo…") como texto grande | **Accesibilidad:** crema pequeño sobre naranja da 3,05:1; como texto grande cumple | 4 | ✅ Aprobada |
 | 36 | Botones con las medidas de las páginas de Figma (≈ 60 px de alto, texto Anton ≥ 24 px) en lugar de las de la guía (48 / 40 px) | Las páginas mandan sobre la guía; con texto ≥ 24 px, crema sobre azul y sobre naranja cumplen como texto grande | 4 | ✅ Aprobada |
 | 37 | Franja animada que se pausa con el ratón, queda quieta con movimiento reducido y tendrá un botón de pausa (Fase 6) | **Accesibilidad:** WCAG 2.2.2 (el hover no sirve con teclado) | 4 | ✅ Aprobada |
+| 38 | Subrayado del estado activo (Club y Dónde) de 4 px en lugar de 2 px | **Accesibilidad:** visibilidad del indicador de página actual | 4 | ✅ Aprobada |
+| 39 | Logo con el SVG real de la marca (letras más juntas que en Figma) | El dibujo de Figma era una aproximación del logo | 4 | ✅ Aprobada |
+| 40 | Créditos del footer en crema sólido (en Figma, un crema más apagado) | **Accesibilidad:** más contraste para un texto de 12 px | 4 | ✅ Aprobada |
 
 ### Recuento por motivo
 
@@ -910,11 +936,11 @@ Para la comparación final. Cada desviación cuenta en su motivo principal. Se a
 
 | Motivo | Nº | Desviaciones |
 |---|---|---|
-| **Accesibilidad** (contraste, WCAG, alternativas) | 10 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37 |
+| **Accesibilidad** (contraste, WCAG, alternativas) | 12 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37, 38, 40 |
 | **Datos y contenido** (datos reales, correcciones de Figma, textos nuevos) | 13 | 6, 7, 8, 9, 10, 11, 18, 19, 25, 26, 27, 29, 31 |
-| **Decisiones de diseño** (de Laura o de coherencia visual) | 8 | 5, 13, 14, 15, 16, 20, 22, 36 |
+| **Decisiones de diseño** (de Laura o de coherencia visual) | 9 | 5, 13, 14, 15, 16, 20, 22, 36, 39 |
 | **Técnicas** (lo exige la implementación o faltan recursos) | 5 | 12, 17, 21, 23, 28 |
-| **Total** | **36** | Todas aprobadas. No cuenta la 3, descartada: es una excepción consciente (abajo) |
+| **Total** | **39** | Todas aprobadas. No cuenta la 3, descartada: es una excepción consciente (abajo) |
 
 ### Excepciones conscientes de accesibilidad
 
@@ -930,8 +956,6 @@ No es excepción, porque WCAG la excluye: "VIBRA AÇAÍ CLUB" del footer, naranj
 
 | Tema | Fase |
 |---|---|
-| **Franja: copias de la frase.** Con 2 copias (≈ 750 px cada una) queda un hueco al final de cada vuelta en pantallas de más de ≈ 750 px. Propuesta: 4 copias (1 leída y 3 con `aria-hidden`), por `maquetador-html`. Espera la aprobación de Laura | 4 |
-| **Subrayado del estado activo:** 4 px (propuesta, más visible) o 2 px (Figma). Espera la decisión de Laura | 4 |
 | Cambio de HTML de la newsletter de Club (`<h2>` fuera de la tarjeta y botón azul), por `maquetador-html`, en un commit propio y validado | 4 |
 | Franja animada: pausa con `:hover` y quieta con movimiento reducido (Fase 4); botón de pausa (Fase 6) | 4 y 6 |
 | Propuesta de móvil y tablet por página (márgenes y reorganización de bloques), aprobada **antes** de programarla | 5 |
