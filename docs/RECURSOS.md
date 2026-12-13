@@ -17,7 +17,7 @@ Pesos en unidades decimales (1 KB = 1000 B). **🤖 IA** = generado con IA (Clau
 ## Logo (`assets/logo/`)
 | Archivo | Original | Tamaño (px) | Peso | Uso |
 |---|---|---|---|---|
-| `logo-vibra.svg` | Grupo-3.svg | 137.617 × 126.671 (viewBox) | 6,5 KB | Header y footer. **Sin modificar** (indicación de Laura): conserva sus tonos `#f04c31` y `#566eb5` |
+| `logo-vibra.svg` | Grupo-3.svg | 137.617 × 126.671 (viewBox) | 5,7 KB | Header y footer. Colores ajustados a la paleta (`#DE593E` y `#5B6DB0`) e id único `logo-vibra-clip-path`, con el mismo proceso que el resto de SVG; dibujo idéntico píxel a píxel |
 | `logo-vibra-carga.svg` | — (🤖 IA, a partir de `logo-vibra.svg`) | 121 × 107 (viewBox) | 3,2 KB | Pantalla de carga: "¡VIBRA!" en rosa `#DFB2CF`, sin "AÇAÍ CLUB"; cada letra es un `<path>` con id `carga-letra-v`, `-i`, `-b`, `-r`, `-a` y `-exclamacion` |
 
 ## Iconos (`assets/icons/`)
@@ -137,7 +137,7 @@ Origen: <https://github.com/google/fonts> (`ofl/anton` y `ofl/redhatdisplay`). S
 - `web-original/pantalla-carga.png`: pantalla de carga original.
 
 ## Notas técnicas
-- **SVG:** ya no hay ids repetidos. Los que quedan llevan el nombre del archivo como prefijo (`icon-instagram-azul-clip-path`, `arandanos-clip-path`, `arandanos-clip-path-2`, `arco-verde-clip-path`, `forma-naranja-clip-path`), y los nuevos usan `carga-…` y `mapa-…`. La excepción es `logo-vibra.svg`, que no se ha modificado y conserva `id="clip-path"`: si se inserta en línea, choca con otro SVG en línea que use el mismo id. Con `<img>` no hay problema.
-- **Colores:** todos los SVG usan la paleta (`#DE593E`, `#5B6DB0`, `#DFB2CF`, `#C6D38B` y `#FFFFFF`), salvo `logo-vibra.svg`.
+- **SVG:** ya no hay ids repetidos. Los que quedan llevan el nombre del archivo como prefijo (`icon-instagram-azul-clip-path`, `arandanos-clip-path`, `arandanos-clip-path-2`, `arco-verde-clip-path`, `forma-naranja-clip-path`), y los nuevos usan `carga-…` y `mapa-…`. `logo-vibra.svg` usa `logo-vibra-clip-path` (ajustado tras la revisión de la parte A, a petición de Laura).
+- **Colores:** todos los SVG usan la paleta (`#DE593E`, `#5B6DB0`, `#DFB2CF`, `#C6D38B` y `#FFFFFF`), incluido `logo-vibra.svg`.
 - **Correcciones de la Fase 1:** el inventario inicial identificaba mal `bowl-mesa`, `bowl-pared-vibra` y `gift-card-*`. Se corrigió tras revisar cada imagen (ver `PLAN.md` → Fase 1 → Errores).
 - **Fotos:** se usan tal como llegaron (ninguna pasa de 115 KB). Si en la Fase 7 hace falta, se generarán versiones más pequeñas con `srcset`.
