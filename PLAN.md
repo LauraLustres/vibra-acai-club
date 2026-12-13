@@ -255,7 +255,9 @@ Forma de trabajar con Git a partir de ahora:
 
 **Fecha:** 13/12/2026
 
-### Prompt de Laura (literal)
+### Prompts de Laura (literales)
+
+**Prompt 1 — Encargo de la fase**
 
 ```text
 FASE 2 — PREPARACIÓN DEL ENTORNO, GIT Y DOCUMENTACIÓN
@@ -338,6 +340,55 @@ Al terminar:
 NO fusiones el PR: lo reviso y lo fusiono yo.
 ```
 
+**Prompt 2 — Revisión del PR**
+
+```text
+He revisado el PR de la Fase 2 y está muy bien. Antes de fusionarlo, haz estos cambios en la misma rama fase-2-entorno:
+
+1. PLAN.md: en el Prompt 1 de la Fase 1, quita la ruta interna del zip (@"/root/.claude/uploads/…"). Sustitúyela por la nota "(con el zip vibra-acai-club-recursos.zip adjunto)".
+
+2. README.md: estas son las 5 preguntas de la comparación con el proyecto manual:
+   1. ¿Qué ha sido más rápido con IA?
+   2. ¿Qué ha sido más difícil de controlar?
+   3. ¿Qué partes del código has tenido que corregir?
+   4. ¿Qué resultado visual es más fiel al diseño de la PEC 3?
+   5. ¿Qué has aprendido al comparar ambos procesos?
+   Las respuestas las escribo yo en la Fase 8. Deja el hueco con "Se completará en la Fase 8".
+   Añade también una sección "Requisitos de la PEC" con una lista de comprobación:
+   - 4 páginas navegables
+   - header y footer
+   - responsive
+   - JavaScript
+   - código revisado
+   - README
+   - comparación
+   - Git con .gitignore y .gitattributes
+   - PLAN.md
+   - agentes
+   - skills
+   - enlace al Figma
+   Ve marcándola a medida que avancemos.
+
+3. Valido todas tus propuestas pendientes:
+   - Tamaños fluidos con clamp() y puntos de corte en 768, 1024 y 1280 px.
+   - Botón pequeño con #3C4A7D.
+   - Celeste sustituido por verde en arandanos.svg y por azul en forma-naranja.svg.
+   - vasos-vibra para la card Vibra Club y lattes-vibra para La Marina.
+   - Tu tabla de cambios respecto a Figma.
+   - Los <title>: acéptalos, pero enséñamelos en la Fase 3.
+   Quita la marca "(propuesta)" de todo lo validado.
+
+4. Créditos: me vale tu redacción. Añade que es un proyecto académico sin ánimo de lucro y que no es la web oficial de Vibra Açaí Club.
+
+5. Alérgenos: no los inventes. Si la web real indica los alérgenos de cada bowl, úsalos como dato e indica la fuente en RECURSOS.md. Si no los indica, en Carta pondremos solo el aviso general de alérgenos de Figma, sin iconos por bowl. Dime qué has encontrado.
+
+6. "Ajustes de cookies": de acuerdo, quítalo y regístralo en "Desviaciones de Figma".
+
+7. Recursos: los procesaremos al principio de la Fase 3, en commits separados del HTML.
+
+Registra en PLAN.md, en la entrada de la Fase 2, lo que he revisado y corregido. Haz commit, haz push y avísame. Sigue sin fusionar.
+```
+
 ### Qué hizo la IA
 - Creó la rama `fase-2-entorno` desde `main` actualizado.
 - **Git y editor:** `.gitignore` comentado (sistema, editores salvo `.vscode/extensions.json`, `node_modules/`, logs, `.env` y `.claude/settings.local.json`), `.gitattributes` comentado (`* text=auto`, LF para html, css, js, md, svg y json, y binarios para jpg, png, webp, mp4, woff y woff2) y `.editorconfig` (UTF-8, LF, 2 espacios y línea final). Comprobó con `git add --renormalize .` que ningún archivo existente cambiaba de final de línea.
@@ -345,24 +396,43 @@ NO fusiones el PR: lo reviso y lo fusiono yo.
 - **5 agentes** en `.claude/agents/` (`director`, `maquetador-html`, `estilista-css`, `desarrollador-js` y `revisor-qa`). Tienen frontmatter con las herramientas mínimas: `revisor-qa` no puede escribir y `maquetador-html` y `estilista-css` no tienen Bash.
 - **6 skills** en `.claude/skills/<nombre>/SKILL.md`, con valores reales (hex, ratios, puntos de corte, archivos y precios) y una lista de comprobación final. `identidad-visual` incluye la tabla "Cambios respecto a Figma".
 - **Este `PLAN.md`**, el esqueleto del `README.md` y la corrección de `docs/RECURSOS.md`.
-- Commits separados por bloque y PR a `main`.
+- Commits separados por bloque y PR a `main` ([LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1)).
+- **Tras la revisión de Laura**, en la misma rama:
+  - quitó la ruta interna del zip del prompt 1 de la Fase 1;
+  - añadió al README las 5 preguntas de la comparación, la lista "Requisitos de la PEC" y la nota de proyecto académico;
+  - marcó como aprobadas en las skills las propuestas validadas;
+  - retiró "Ajustes de cookies";
+  - investigó los alérgenos en la web real y los dejó documentados en `docs/RECURSOS.md`, sin usarlos todavía.
 
 ### Qué revisó o corrigió Laura
-*Pendiente de su revisión del PR.*
+- Revisó el PR y lo valoró positivamente, pero pidió cambios antes de fusionarlo.
+- **Corrección:** la IA había copiado en el prompt 1 de la Fase 1 la ruta interna del archivo adjunto (`@"/root/.claude/uploads/…"`). Laura pidió sustituirla por "(con el zip vibra-acai-club-recursos.zip adjunto)".
+- **README:** aportó las 5 preguntas de la comparación (faltaban) y pidió la lista "Requisitos de la PEC", que se irá marcando.
+- **Créditos:** aceptó la redacción y pidió añadir que es un proyecto académico sin ánimo de lucro y que no es la web oficial.
+- **Alérgenos:** prohibió inventarlos; solo valen si la web real los indica, citando la fuente.
 
 ### Decisiones
 - Nombre de los créditos: "Laura Lustres", con las dos iniciales en mayúscula.
-- 💡 Propuestas de la IA incluidas en las skills, **marcadas como propuesta y pendientes de validar**:
-  - escalas `clamp()`;
-  - puntos de corte (768, 1024 y 1280 px) y márgenes en móvil y tablet;
-  - fondo `#3C4A7D` en el botón pequeño;
-  - sustitución del celeste en `arandanos.svg` y `forma-naranja.svg`;
-  - fotos sustitutas para Vibra Club y La Marina;
-  - `<title>` de cada página;
-  - qué hacer con el enlace "Ajustes de cookies".
+- **Propuestas de la IA validadas por Laura:**
+  - tamaños fluidos con `clamp()`;
+  - puntos de corte en 768, 1024 y 1280 px;
+  - botón pequeño con fondo `#3C4A7D`;
+  - celeste sustituido por verde en `arandanos.svg` y por azul en `forma-naranja.svg`;
+  - `vasos-vibra` para la card Vibra Club y `lattes-vibra` para La Marina;
+  - la tabla "Cambios respecto a Figma";
+  - los `<title>`, aceptados pero con la condición de enseñárselos en la Fase 3.
+- Siguen pendientes de aprobar en la Fase 5: los márgenes de móvil y tablet y la reorganización de bloques.
+- Se quita "Ajustes de cookies" del footer.
+- **Alérgenos:** solo se usan si la web real los indica, citando la fuente. Si no, Carta lleva solo el aviso general de Figma, sin iconos por bowl.
+- Los recursos se procesan al principio de la Fase 3, en commits separados del HTML.
+- Créditos: proyecto académico sin ánimo de lucro, que no es la web oficial de Vibra Açaí Club.
 
 ### Errores de la IA detectados
-*Pendiente de la revisión de Laura.*
+1. **Ruta interna en un prompt "literal":** la IA copió en `PLAN.md` la ruta del archivo adjunto tal como aparecía en el mensaje, un dato interno que no aporta nada al historial. Laura lo detectó y pidió sustituirlo por una nota.
+
+**Hallazgo sobre los alérgenos** (para que Laura decida):
+- 🔍 La carta de la web real muestra los alérgenos de cada bowl **solo como pictogramas, sin nombres**. El texto alternativo es el mismo en todos y remite al personal.
+- 💡 La lectura de los pictogramas está en `docs/RECURSOS.md`, marcada como interpretación de la IA y **sin usar** hasta que Laura decida.
 
 ---
 
@@ -375,7 +445,7 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 1 | `--color-azul-texto: #3C4A7D` para el texto pequeño azul | **Accesibilidad:** `#5B6DB0` da 2,68:1 sobre rosa y 4,01:1 sobre crema; `#3C4A7D` da 4,62:1 y 6,92:1 | 1 | ✅ Aprobada |
 | 2 | Newsletter de Club, opción A: fondo naranja y contenido en una tarjeta crema (titular crema 3,05:1 al ser texto grande, texto `#3C4A7D` sobre crema 6,92:1, botón azul) | **Accesibilidad:** en Figma era azul sobre naranja, 1,32:1 | 1 | ✅ Aprobada |
 | 3 | Titulares naranjas sobre rosa | **Accesibilidad:** 2,04:1, por debajo de 3:1 | 4 | ⏳ Se decide con una muestra |
-| 4 | Botón pequeño con fondo `#3C4A7D` | **Accesibilidad:** crema sobre azul da 4,01:1 y el texto de menos de 24 px necesita 4,5:1 | 4 | 💡 Propuesta |
+| 4 | Botón pequeño con fondo `#3C4A7D` | **Accesibilidad:** crema sobre azul da 4,01:1 y el texto de menos de 24 px necesita 4,5:1 | 2 | ✅ Aprobada |
 | 5 | Estado activo de Carta: píldora naranja | Figma no lo diferenciaba | 1 | ✅ Aprobada |
 | 6 | "Crea tu bowl": Mediano con 2 toppings y Grande con 3 | En Figma estaban invertidos (3 y 2); se corrige con el dato real | 1 | ✅ Aprobada |
 | 7 | Extras con precio: +0,90 / +1,50 / +2,00 / +2,40 € | En Figma eran "+ X,XX €" | 1 | ✅ Aprobada |
@@ -392,19 +462,21 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 18 | Footer: "Contacto" → `donde-estamos.html#escribenos`, legales en `legal.html` y "Design by Laura Lustres" | En Figma no había destino ni autoría correcta | 1 | ✅ Aprobada |
 | 19 | Respuestas de 3 preguntas del FAQ redactadas por la IA | Figma solo tenía la primera | 1 | ✅ Aprobada (pendiente de validar el texto) |
 | 20 | Diseño de móvil y tablet | Figma solo tiene escritorio | 5 | ⏳ Se propone en la Fase 5 |
+| 21 | Footer sin el enlace "Ajustes de cookies" | La web no usa cookies: no hay nada que ajustar | 2 | ✅ Aprobada |
+| 22 | Colores de los SVG: el celeste pasa a verde en `arandanos.svg` y a azul en `forma-naranja.svg` | Concreta la desviación 16 | 2 | ✅ Aprobada |
+| 23 | Fotos sustitutas: `vasos-vibra` en la card Vibra Club y `lattes-vibra` en La Marina | No hay fotos propias | 2 | ✅ Aprobada |
 
 ## Pendiente
 
 | Tema | Fase |
 |---|---|
-| Muestra del naranja original frente a un naranja oscuro para titulares sobre rosa; elige Laura | 4 |
-| Validar el fondo `#3C4A7D` en el botón pequeño | 4 |
-| Validar las escalas `clamp()`, los puntos de corte y los márgenes; propuesta de diseño móvil y tablet por página | 4–5 |
-| Datos de alérgenos de cada bowl (necesarios antes de dibujar sus iconos) | Antes de la Fase 3 |
-| "Ajustes de cookies" en el footer: ¿quitarlo o mantenerlo? | Antes de la Fase 3 |
-| Validar los `<title>` propuestos | 3 |
+| **Alérgenos:** decidir si se usan los pictogramas de la web real (ver `docs/RECURSOS.md` → Alérgenos) o solo el aviso general | Antes de la Fase 3 |
+| Procesar recursos, en commits separados del HTML: vídeo de 15–20 s y < 3 MB, colores de los SVG, variante rosa del logo, iconos nuevos, mapa SVG y fuentes woff2 | Inicio de la Fase 3 |
+| Enseñar a Laura los `<title>` de cada página | 3 |
 | Validar las respuestas del FAQ redactadas por la IA | 3 |
-| Procesar recursos: vídeo de 15–20 s, colores de los SVG, variante rosa del logo, iconos nuevos, mapa SVG y fuentes woff2. **Propuesta:** al inicio de la Fase 3, o en una subfase de recursos | Por decidir |
-| Validar las fotos sustitutas: `vasos-vibra` para Vibra Club y `lattes-vibra` para La Marina | 3 |
 | Textos menores de Figma: "En vibra" → "En Vibra"; "UN ESPACIO UN SABOR" sin coma | 3 |
+| Muestra del naranja original frente a un naranja oscuro para titulares sobre rosa; elige Laura | 4 |
+| Propuesta de móvil y tablet por página (márgenes y reorganización de bloques), aprobada **antes** de programarla | 5 |
+| Marcar la lista "Requisitos de la PEC" del README a medida que se cumpla | Cada fase |
 | Activar GitHub Pages y añadir el enlace al README | 8 |
+| Respuestas de Laura a las 5 preguntas de la comparación | 8 |
