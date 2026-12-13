@@ -148,17 +148,22 @@
 /* ==========================================================================
    FRUTAS FLOTANTES Y BOWL RECORTADO (.flotantes) — Inicio
    No están en Figma (desviación 14 aprobada). Decoración (aria-hidden),
-   colocada en los huecos libres de .ofrecemos sin tapar texto ni fotos.
-   Posición PROPUESTA, a revisar con Laura. Sin animación: el parallax
+   colocada sin tapar texto ni fotos. Composición pedida por Laura: el bowl
+   arriba a la derecha y la fruta agrupada alrededor del titular, inspirada
+   en la web original (una baya tras "Te ofrecemos", la fresa tras "un
+   espacio, un sabor," y la otra baya junto a "una vibra"). Posiciones en %
+   del ancho de la sección y top en rem. Sin animación: el parallax
    (data-parallax) llega en la Fase 6.
-   Móvil y tablet: ocultas (no hay hueco libre; se revisará en la Fase 5).
+   Se muestran solo desde 1280 px (80em). Por debajo, ocultas: en móvil y
+   tablet no hay hueco libre, y entre 1024 y 1279 px se revisará en la Fase 5.
    ========================================================================== */
 
 .flotantes {
   display: none;
 }
 
-@media (min-width: 64em) {
+/* Solo desde 1280 px: a 1024 px el bowl y la baya 1 tapaban el titular */
+@media (min-width: 80em) {
   .flotantes {
     display: block;
     position: absolute;
@@ -177,10 +182,11 @@
     width: 15.5rem;        /* 248 px */
   }
 
-  /* Baya 1: abajo a la izquierda, bajo el párrafo */
+  /* Baya 1: a la derecha de "Te ofrecemos" (x ≈ 670, y ≈ 100–173 a 1280 px;
+     no baja hasta la línea 2, que empieza en y ≈ 200) */
   .flotantes__item--baya-1 {
-    bottom: 6rem;
-    left: 10%;
+    top: 6.25rem;
+    left: 52.34%;
     width: 4.5rem;         /* 72 px */
   }
 
@@ -191,10 +197,11 @@
     width: 5rem;           /* 80 px */
   }
 
-  /* Fresa: entre el párrafo y las fotos */
+  /* Fresa: bajo el bowl, a la derecha del final de "un espacio, un sabor,"
+     (x ≈ 965–1065, y ≈ 305–388 a 1280 px; la línea 2 acaba en x ≈ 948) */
   .flotantes__item--fresa {
-    bottom: 9rem;
-    left: 30%;
+    top: 19.0625rem;
+    left: 75.39%;
     width: 6.25rem;        /* 100 px */
   }
 }
