@@ -518,6 +518,13 @@ No fusiones.
 - Fusionó el PR de la Fase 2 ([LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1)).
 - **Alérgenos:** solo el aviso general de Figma, sin iconos por bowl. La tabla de pictogramas queda en `docs/RECURSOS.md` como consulta documentada y **no usada**.
 
+
+**Revisión de la parte A** (aprobada, con cambios):
+- `logo-vibra.svg`: ajustarlo también a la paleta exacta y hacer único su id, con la misma comprobación píxel a píxel ("ahora que `logo-vibra-carga.svg` ya existe, no hay riesgo").
+- Mapa: añadir un número a cada pin (1 San Andrés, 2 La Marina) para que no se distingan solo por el color; la leyenda del HTML usará los mismos números.
+- Eliminar `bowl-vegano-azul.webp` y `bowl-vegano-naranja.webp`, que no tienen uso en el diseño.
+- Regenerar la hoja de contacto y empezar la parte B.
+
 ### Qué hizo la IA
 
 **Parte A — Recursos** (agente `director`, skill `recursos-rendimiento`; un commit por tipo de recurso)
@@ -530,7 +537,14 @@ No fusiones.
 7. **`docs/RECURSOS.md`** rehecho con tamaños, pesos y marcas 🤖.
 8. **Hoja de contacto** para la revisión visual: `docs/revisiones/fase-3-recursos.png`.
 
-**Parte B — HTML:** *pendiente de la aprobación de la parte A.*
+**Revisión de la parte A** (agente `director`; un commit por punto)
+- `logo-vibra.svg` ajustado a `#DE593E` y `#5B6DB0`, con id único `logo-vibra-clip-path`, con el mismo script y la misma comparación píxel a píxel (idéntico a la referencia recoloreada; el control contra el original sin recolorear sale distinto, como debe).
+- Pins del mapa numerados: **1** San Andrés y **2** La Marina, con el número dibujado como trazo blanco en una chapa del color del pin.
+- `bowl-vegano-azul.webp` y `bowl-vegano-naranja.webp` eliminados de `assets/` (anotado en `docs/RECURSOS.md`, sección "Recursos eliminados").
+- Hoja de contacto regenerada (v2).
+- Skill `recursos-rendimiento` puesta al día (ya no hay ids repetidos ni recursos "por crear").
+
+**Parte B — HTML:** *en curso.*
 
 ### Decisiones
 - Alérgenos: aviso general de Figma, sin iconos por bowl; no se dibujan iconos `icon-alergeno-*`.

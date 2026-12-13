@@ -28,13 +28,13 @@ El inventario completo, con el uso de cada archivo, está en `docs/RECURSOS.md`,
 | `#c1d080` | `#C6D38B` |
 | `#83c8ef` (celeste) | Se elimina: en `arandanos.svg` pasa a verde `#C6D38B` (tallo) y en `forma-naranja.svg` a azul `#5B6DB0` (punto) |
 
-- **Ids repetidos:** varios archivos usan `id="clip-path"`. Se insertan con `<img>`; si alguno tiene que ir en línea (por ejemplo, el logo de la pantalla de carga para animar sus letras), sus ids se renombran con un prefijo único (`carga-…`).
+- **Ids únicos:** todos los ids referenciados llevan el nombre del archivo como prefijo (`logo-vibra-clip-path`, `arandanos-clip-path`…), y los nuevos usan `carga-…` y `mapa-…`. Cualquier SVG se puede insertar en línea sin choques.
 - Los recursos se procesan **al principio de la Fase 3**, en commits separados del HTML.
 - Antes de usarlos se limpian los metadatos y atributos de editor (`data-name`…), a mano o con una herramienta que no quede en el proyecto.
 
 ## 3. Logo
-- `assets/logo/logo-vibra.svg` (naranja y azul) para el header y el footer.
-- `assets/logo/logo-vibra-carga.svg` (**por crear**): "¡VIBRA!" en rosa `#DFB2CF`, sin el texto "AÇAÍ CLUB", con cada letra como trazo independiente para animarla en la pantalla de carga.
+- `assets/logo/logo-vibra.svg` (naranja `#DE593E` y azul `#5B6DB0`) para el header y el footer.
+- `assets/logo/logo-vibra-carga.svg`: "¡VIBRA!" en rosa `#DFB2CF`, sin el texto "AÇAÍ CLUB", con cada letra como trazo independiente para animarla en la pantalla de carga.
 
 ## 4. Iconos que dibuja la IA (`assets/icons/`)
 Mismo estilo que los existentes: formas planas, trazo redondeado, `viewBox` cuadrado, solo colores de la paleta y sin ids repetidos.
@@ -47,7 +47,7 @@ Mismo estilo que los existentes: formas planas, trazo redondeado, `viewBox` cuad
 | `icon-flor.svg` | "Mejora la función cognitiva" |
 | `icon-gota.svg` | "Mejora la salud de la piel" |
 | `icon-estrella.svg` | Ventaja "Premios" |
-| Pin del mapa | Se dibuja dentro del SVG del mapa (`assets/illustrations/mapa-locales.svg`, por crear), con 2 pins |
+| Pin del mapa | Dentro de `assets/illustrations/mapa-locales.svg`: pin **1** naranja (San Andrés) y pin **2** azul (La Marina). La leyenda del HTML usa los mismos números |
 
 Todos los iconos nuevos se documentan como **generados con IA** en `docs/RECURSOS.md` y en el README.
 
