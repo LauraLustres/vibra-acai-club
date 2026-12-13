@@ -1288,6 +1288,11 @@
   }
 }
 
+/* Foco hacia dentro: con el desplazamiento global pisaba la respuesta abierta (hallazgo H2 de revisor-qa) */
+.faq__pregunta:focus-visible {
+  outline-offset: -3px;
+}
+
 .faq__respuesta {
   padding-block-end: var(--espacio-m);
   color: var(--color-azul-texto);

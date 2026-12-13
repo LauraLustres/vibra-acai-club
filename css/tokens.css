@@ -150,7 +150,8 @@
   --fs-local: clamp(1.75rem, 2.8125vw, 2.25rem);          /*  36 px: nombre del local (nunca < 24 px) */
 
   --lh-ajustado: 1;          /* Titulares de varias líneas sin tildes (Te ofrecemos) */
-  --lh-opcion: 1.2;          /* Nombre y precio de los tamaños */  --lh-titular-amplio: 1.5;    /* "Nuestra buena vibra": 127 px entre líneas con 84 px de letra */
+  --lh-opcion: 1.2;          /* Nombre y precio de los tamaños */
+  --lh-titular-amplio: 1.5;    /* "Nuestra buena vibra": 127 px entre líneas con 84 px de letra */
   --lh-detalle: 1.4667;      /* 22 px de interlínea con 15 px */
 
   /* ------------------------------------------------------------------------

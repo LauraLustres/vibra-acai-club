@@ -890,14 +890,23 @@
   }
 
   /* Fila de insignias a ≈ 80 px bajo el titular */
+  /* Columnas fluidas entre 64em y 80em (con las fijas había scroll a 1024 px, hallazgo H1 de revisor-qa) */
+  .como-funciona__lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 var(--espacio-l);
+    padding-inline-start: var(--sangria-rejilla-club);
+    margin-block-start: var(--espacio-seccion-medio);
+  }
+}
+
+@media (min-width: 80em) {
+  /* Desde 1280 px, las columnas de Figma: x 140 / 524 / 908 */
   .como-funciona__lista {
     grid-template-columns:
       minmax(0, var(--paso-columna-club))
       minmax(0, var(--paso-columna-club))
       minmax(0, 1fr);
     gap: 0;
-    padding-inline-start: var(--sangria-rejilla-club);
-    margin-block-start: var(--espacio-seccion-medio);
   }
 }
 
