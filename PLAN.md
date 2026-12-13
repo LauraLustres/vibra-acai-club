@@ -10,7 +10,7 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 | Fase | Nombre | Rama | Estado | PR |
 |---|---|---|---|---|
 | 1 | Análisis y planificación | — (sin código) | ✅ Completada | — |
-| 2 | Entorno, Git y documentación | `fase-2-entorno` | 👀 En revisión | Se enlazará al abrirlo |
+| 2 | Entorno, Git y documentación | `fase-2-entorno` | 👀 En revisión | [LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1) |
 | 3 | HTML | `fase-3-html` | ⏳ Pendiente | — |
 | 4 | CSS | `fase-4-css` | ⏳ Pendiente | — |
 | 5 | Responsive | `fase-5-responsive` | ⏳ Pendiente | — |
