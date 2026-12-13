@@ -921,6 +921,59 @@ No lo fusiones.
 - `--fs-display`: la skill decía `clamp(3.5rem, 12vw, 10.75rem)`, que a 1280 px da 153,6 px y no 172. `estilista-css` lo cambió a `13.44vw` (172 px a 1280).
 - `--fs-h2`: `6.5vw` da 83,2 px en lugar de 84. Propuesta: `6.5625vw`. No está aplicada.
 
+**Parte B · Carta (tras el prompt 5):**
+
+| Parte | Agente | Qué hizo |
+|---|---|---|
+| Componentes | `estilista-css` | `.bowls` pasa a `components.css` (lo comparten Inicio y Carta); variante `.bowls--carta`; `.paso` (fieldset con insignia y título), `.opcion-tamano`, `.opcion-check`, `.fila-precio` e `.icono-circulo--crema`. La casilla de la newsletter se reutiliza en toppings y extras |
+| CSS de Carta | `estilista-css` | Crea tu bowl (titular de 150 px, intro, 3 pasos, ilustración y bloque del total), Nuestros bowls, Alérgenos y CTA del Club, en `pages.css`. Tokens nuevos: `--fs-hero-pagina` (150 px, también para Club), tamaños de paso, opción y fila, y medidas de columnas |
+| Medidas, captura y comprobaciones | Sesión principal | Midió el frame de Figma para el encargo, propuso el aspecto de los controles (💡 desviación 46) y del total, hizo la captura y la comparativa `comparacion-carta.png`, el escaneo de contraste y la comprobación a 375 px |
+
+🔍 **Comprobado en el navegador:**
+- Sin scroll horizontal a 1280 ni a 375 px y sin errores en la consola. A 375 px los tamaños, toppings y extras se apilan en una columna y nada se sale.
+- **Contraste:** solo falla "Alérgenos e información nutricional" (naranja sobre rosa, 2,04:1), que es la excepción E1. Todo lo demás cumple AA.
+- **Texto de menos de 16 px:** las notas de los tamaños, las ayudas de cada paso, el desglose del total, la aclaración de precios, ingredientes y nutrientes van a 15 px, como los textos de detalle de la desviación 41.
+- **Alturas frente a Figma:** header 182 / 182; Crea tu bowl 1911 / 1652; Nuestros bowls 1343 / 641; Alérgenos 360 / 360; CTA 420 / 420; footer 396 / 400.
+
+**Comparación sección por sección** (`docs/revisiones/fase-4/comparacion-carta.png`):
+
+| Sección | Fiel a Figma | Difiere | Por qué |
+|---|---|---|---|
+| Header | Medidas y píldora activa en Carta | Píldora naranja (Figma: azul), enlaces en `#3C4A7D` y logo real | Decisión de la Fase 1; desviaciones 32 y 39 |
+| Crea tu bowl | Titular de 150 px en 2 líneas, insignias de 60 × 48, títulos de paso de 40 px, tamaños en 2 columnas con línea punteada, toppings en 3 columnas, extras en 2 columnas e ilustración a la derecha de los tamaños | 259 px más alta: intro, ayuda en cada paso y bloque del total. Tamaños con un radio visible y toppings y extras con casilla cuadrada. Mediano 2 y Grande 3 toppings, extras con precio y "Topping extra" como fila informativa | Desviaciones 6, 7 y 28; controles: 💡 desviación 46 (propuesta) |
+| Nuestros bowls | Titular de 76 px, columnas de 352 px, imagen de 352 × 282 y nombres en azul | 5 bowls en 2 filas (Figma: 3), fotos reales, fila de precios y aclaración | Desviaciones 8 y 27 |
+| Alérgenos | Alto de 360 px, icono en círculo crema de 72 px, titular de 44 px y texto | Texto en `#3C4A7D` | Regla del azul para texto pequeño |
+| CTA del Club | Titular crema centrado, botón azul y alto de 420 px | — | — |
+| Footer | Ver la parte A | — | Desviaciones 39 y 40 |
+
+💡 **Decisiones de `estilista-css`** (suyas, no de Laura): extras con columnas de 425 px (Figma 420) para compartir el token de los tamaños; la ilustración del paso 1 se oculta por debajo de 64em; el total usa `--fs-price` (28 px a 1280).
+
+**Parte B · Club Vibra (tras el prompt 5):**
+
+| Parte | Agente | Qué hizo |
+|---|---|---|
+| HTML de la newsletter | `maquetador-html` | Sacó el `<h2>` de la tarjeta, envolvió la intro y el formulario en `.newsletter__tarjeta` y cambió el botón a `.boton` (azul). Commit propio; validado: 0 errores |
+| Componentes | `estilista-css` | Variante `.newsletter--tarjeta` (opción A), `.paso__numero--naranja` y `.faq` (`details` sin marcador nativo, "+" y "−" propios con alternativa en alto contraste, separador discontinuo) |
+| CSS de Club | `estilista-css` | Hero con la tarjeta de socio girada −5° (−3° en móvil), Ventajas, Cómo funciona, newsletter y FAQ, en `pages.css`. Tokens nuevos: `--fs-h2-club` (80 px), `--fs-intro-hero`, `--fs-ventaja-titulo`, `--fs-paso-club-titulo`, `--fs-tarjeta-marca` y medidas de la rejilla de 1000 px |
+| Medidas, captura y correcciones | Sesión principal | Midió el frame (titulares de 150, 80, 80, 76 y 84 px; rejilla de 3 columnas de 384 px desde x 140), propuso la tarjeta de socio y la tarjeta de la newsletter, hizo la comparativa `comparacion-club-vibra.png` y detectó en el navegador que el paso 1 quedaba 6 px más bajo que los otros dos (corregido por `estilista-css`) |
+
+🔍 **Comprobado en el navegador:**
+- Sin scroll horizontal a 1280 ni a 375 px (la tarjeta girada no desborda) y sin errores en la consola.
+- **Contraste:** solo falla el titular del hero, "Únete al Club Vibra" (naranja sobre rosa, 2,04:1), que es la excepción E1. "Vibra!" de la tarjeta de socio (naranja sobre azul, 1,32:1) es el logotipo dentro de una tarjeta decorativa con `aria-hidden`, como en Figma. Se trata como el logotipo del footer, no como texto.
+- **Alturas frente a Figma:** header 182 / 182; hero 730 / 728; Ventajas 700 / 700; Cómo funciona 620 / 620; newsletter 562 / 460; FAQ 681 / 720; footer 396 / 400.
+
+**Comparación sección por sección** (`docs/revisiones/fase-4/comparacion-club-vibra.png`):
+
+| Sección | Fiel a Figma | Difiere | Por qué |
+|---|---|---|---|
+| Header | Medidas y subrayado activo en Club Vibra | Subrayado de 4 px, enlaces en `#3C4A7D` y logo real | Desviaciones 38, 32 y 39 |
+| Hero | Titular de 150 px en 2 líneas, intro, botón y tarjeta de socio girada a la derecha | "Club member" y el número de la tarjeta en blanco (Figma: crema) | Texto pequeño sobre azul: desviación 33 |
+| Ventajas | Titular de 80 px centrado, 3 columnas e iconos en círculo de 72 px | Títulos y textos en `#3C4A7D`; texto a 15 px | Regla del azul para texto pequeño; desviación 41 |
+| Cómo funciona | Titular crema de 80 px, 3 pasos en x 140 / 524 / 908 e insignias naranjas | Títulos de paso en rosa claro y texto en blanco | Desviaciones 34 y 33 |
+| Newsletter | Fondo naranja, titular de 76 px, intro a la izquierda y formulario a la derecha con el campo en x ≈ 700 | Titular en crema (Figma: azul); intro y formulario dentro de una tarjeta crema; 102 px más alta | Desviación 2 (opción A) |
+| FAQ | Titular de 84 px, preguntas en Anton de 34 px, la primera abierta, "+" y "−" a la derecha y separadores discontinuos | Separadores e iconos en `#3C4A7D`; 39 px más baja | Desviación 42 (mismo criterio de 1.4.11) |
+| Footer | Ver la parte A | — | Desviaciones 39 y 40 |
+
 ### Qué revisó o corrigió Laura
 - Aprobó el plan de la Fase 4 y pidió corregir las 6 incoherencias de la documentación.
 - **Dudas 1, 2 y 3 (colores): no las aprobó todavía.** Pidió verlas en la muestra junto con el naranja, original frente a propuesta y con el ratio debajo, para elegir cada caso por separado.
@@ -1009,6 +1062,7 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 43 | Nombres de los bowls (Anton 30 px, sobre rosa) en `#3C4A7D` | **Accesibilidad:** azul sobre rosa da 2,68:1 (mismo criterio que la desviación 32) | 4 | ✅ Aprobada |
 | 44 | Fotos de Te ofrecemos y campo de la newsletter dentro del contenedor de 1120 px (en Figma se salían 15 y 29 px) | Coherencia de la rejilla | 4 | ✅ Aprobada |
 | 45 | Ilustración del CTA con el SVG real `bowls-apilados.svg`, de composición más compacta que el dibujo de Figma; se dimensiona por alto (420 px) | Mismo criterio que la desviación 39: se usa el recurso real | 4 | ✅ Aprobada |
+| 46 | Controles visibles en "Crea tu bowl": radio redondo de 24 px con punto naranja y fila en rosa claro al marcarlo para los tamaños; casilla cuadrada para toppings y extras (Figma: tamaños sin control, toppings con círculo, extras sin control) | **Accesibilidad:** el usuario tiene que ver qué puede marcar y qué ha marcado (WCAG 1.4.11 y 3.3.2); un círculo indica elección única, así que las elecciones múltiples llevan casilla | 4 | 💡 Propuesta, pendiente de Laura |
 
 ### Recuento por motivo
 
