@@ -98,7 +98,9 @@
   /* 172 px. Parte B: 13.44vw (antes 12vw) para llegar a 172 px justo a
      1280 px; con 12vw solo se alcanzaba a 1433 px (a 1280 daba 153,6 px). */
   --fs-display: clamp(3.5rem, 13.44vw, 10.75rem); /* 172 px */
-  --fs-h2: clamp(2.5rem, 6.5vw, 5.25rem);         /*  84 px */
+  /* 84 px. 6.5625vw (antes 6.5vw, que daba 83,2 px) para llegar a 84 px
+     justo a 1280 px (decisión de Laura, Fase 4). */
+  --fs-h2: clamp(2.5rem, 6.5625vw, 5.25rem);      /*  84 px */
   --fs-h3: clamp(1.75rem, 2.6vw, 2.125rem);       /*  34 px (también la franja) */
   --fs-body: clamp(1rem, 1.2vw, 1.125rem);        /*  18 px */
   --fs-price: clamp(1.375rem, 2.2vw, 1.875rem);   /*  30 px */

@@ -69,12 +69,13 @@ Alojadas en `assets/fonts/` (ver [recursos-rendimiento](../recursos-rendimiento/
 
 | Estilo | Figma | Variable | `clamp()` |
 |---|---|---|---|
-| Display | 172 px Anton | `--fs-display` | `clamp(3.5rem, 12vw, 10.75rem)` |
-| H2 | 84 px Anton | `--fs-h2` | `clamp(2.5rem, 6.5vw, 5.25rem)` |
+| Display | 172 px Anton | `--fs-display` | `clamp(3.5rem, 13.44vw, 10.75rem)` (172 px justo a 1280 px) |
+| H2 | 84 px Anton | `--fs-h2` | `clamp(2.5rem, 6.5625vw, 5.25rem)` (84 px justo a 1280 px) |
 | H3 | 34 px Anton | `--fs-h3` | `clamp(1.75rem, 2.6vw, 2.125rem)` |
 | Cuerpo | 18 px Red Hat 500 | `--fs-body` | `clamp(1rem, 1.2vw, 1.125rem)` |
 | Precio | 30 px Red Hat 700 | `--fs-price` | `clamp(1.375rem, 2.2vw, 1.875rem)` |
 
+- Fórmulas corregidas en la Fase 4 (decisión de Laura): con `12vw` y `6.5vw`, a 1280 px salían 153,6 y 83,2 px. El `vw` se calcula como tamaño de Figma ÷ 12,8.
 - Interlineado de Anton ≥ 1 en titulares con Ç o tildes ("AÇAÍ", "DÓNDE", "ÚNETE"), para que no se corten.
 - Ningún titular puede desbordar su contenedor a 320 px de ancho.
 
