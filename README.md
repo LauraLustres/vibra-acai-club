@@ -30,20 +30,28 @@ vibra-acai-club/
 │   └── skills/        Skills con los criterios del proyecto (identidad-visual, html-accesible,
 │                      css-responsive, javascript-animaciones, recursos-rendimiento, git-documentacion)
 ├── assets/
+│   ├── fonts/         Anton y Red Hat Display en woff2, con sus licencias OFL
 │   ├── icons/         Iconos SVG
-│   ├── illustrations/ Ilustraciones y formas decorativas
+│   ├── illustrations/ Ilustraciones, formas decorativas y mapa de los locales
 │   ├── img/           Fotografías WebP (y decoracion/ con frutas recortadas)
-│   ├── logo/          Logo SVG
+│   ├── logo/          Logo SVG y variante de la pantalla de carga
 │   └── video/         Vídeo del hero y su poster
+├── css/               tokens, base, layout, components, pages y utilities (Fase 4)
+├── js/                main.js y sus módulos (Fase 6)
 ├── docs/
 │   ├── RECURSOS.md    Inventario de recursos y uso de cada uno
-│   └── referencias/   Capturas de Figma y de la web original (no forman parte de la web)
+│   ├── referencias/   Capturas de Figma y de la web original (no forman parte de la web)
+│   └── revisiones/    Hojas de contacto e informes de revisión
+├── index.html         Inicio
+├── carta.html         Carta y "Crea tu bowl"
+├── club-vibra.html    Club Vibra
+├── donde-estamos.html Dónde estamos y contacto
+├── legal.html         Aviso legal, privacidad y cookies
 ├── CLAUDE.md          Reglas generales del proyecto para Claude Code
 ├── PLAN.md            Historial completo: fases, prompts, decisiones y errores
 └── README.md
 ```
 
-Prevista: `index.html`, `carta.html`, `club-vibra.html`, `donde-estamos.html`, `legal.html`, `css/` y `js/`.
 
 ## Herramientas de IA utilizadas
 
@@ -85,8 +93,8 @@ Respuestas escritas por Laura Lustres. Se completará en la Fase 8.
 
 Se marca cada requisito cuando está terminado y revisado.
 
-- [ ] 4 páginas navegables
-- [ ] Header y footer
+- [ ] 4 páginas navegables (estructura HTML lista en la Fase 3; faltan los estilos)
+- [ ] Header y footer (HTML común en las 5 páginas desde la Fase 3; faltan los estilos)
 - [ ] Responsive
 - [ ] JavaScript
 - [ ] Código revisado

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibra Açaí Club · Bowls de açaí en A Coruña</title>
+  <meta name="description" content="Vibra Açaí Club: bowls de açaí frescos en A Coruña. Conoce nuestros bowls, la carta, el Club Vibra y nuestros dos locales.">
+  <link rel="icon" href="assets/logo/logo-vibra.svg" type="image/svg+xml">
+  <!-- Fase 4: precarga de las fuentes (Anton y Red Hat Display 500) junto con los @font-face de tokens.css -->
+  <!-- Fase 6: script en línea mínimo que pone la clase "js" y data-carga="activa" en <html> (pantalla de carga) -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="pagina-inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Pantalla de carga: solo se muestra si el script del <head> pone data-carga="activa" (Fase 6) -->
+  <div class="carga" aria-hidden="true">
+    <svg width="121" height="107" viewBox="-2 22 121 107" class="carga__logo" aria-hidden="true" focusable="false">
+      <g fill="#DFB2CF">
+        <path id="carga-letra-v" class="logo-carga__letra" data-letra="V" d="M15.052,45.837l2.124,35.1-.979.1L11.213,46.227,0,47.367l.107,1.048,11.641,47.2,12.794-1.3,1.906-48.572-.107-1.049Z"/>
+        <path id="carga-letra-i" class="logo-carga__letra" data-letra="I" d="M29.549,64.464l-.305-4.31,11.4-.767.305,4.31Zm3.445,47.809-3.3-45.706,11.4-.767,3.3,45.706Z"/>
+        <path id="carga-letra-b" class="logo-carga__letra" data-letra="B" d="M47.017,97.651,45.465,51.884l12.318-.417a13.124,13.124,0,0,1,6.28,1.26,11.93,11.93,0,0,1,4.568,3.805,10.033,10.033,0,0,1,1.847,5.632,8.814,8.814,0,0,1-.655,3.524,9.819,9.819,0,0,1-2.075,3.245,7.52,7.52,0,0,1-3.314,2.011l.022.653a9.658,9.658,0,0,1,4.726,3.244A8.11,8.11,0,0,1,71.07,79.62l.195,5.754a10.512,10.512,0,0,1-1.458,5.842,12.129,12.129,0,0,1-4.294,4.269,12.667,12.667,0,0,1-6.178,1.748Zm9.422-31.8.844-.028a2.634,2.634,0,0,0,1.909-.883,2.813,2.813,0,0,0,.739-2.087,2.925,2.925,0,0,0-.88-2.065A2.587,2.587,0,0,0,57.086,60l-.845.028Zm.78,23.014.492-.017a2.636,2.636,0,0,0,2.139-1.381,5.342,5.342,0,0,0,.808-3.169l-.1-3.008a5.31,5.31,0,0,0-1.022-3.14,2.653,2.653,0,0,0-2.226-1.2l-.493.017Z"/>
+        <path id="carga-letra-r" class="logo-carga__letra" data-letra="R" d="M84.713,72.978,73.5,74.072,68.721,25.119,80.24,24a15.774,15.774,0,0,1,7.666,1.053,14.5,14.5,0,0,1,5.812,4.269,12.178,12.178,0,0,1,2.663,6.659A9.361,9.361,0,0,1,94.6,43a13.156,13.156,0,0,1-5.418,4.058l.1,1.049a8.043,8.043,0,0,1,5.509,2.322A9.281,9.281,0,0,1,97.3,56.29l1.5,15.385L87.656,72.761l-1.5-15.385a1.662,1.662,0,0,0-.729-1.235,2.12,2.12,0,0,0-1.482-.385l-.9.088Zm-3.035-31.12,1.431-.139a2.514,2.514,0,0,0,1.7-.837,2.09,2.09,0,0,0,.562-1.643l-.4-4.057a2.165,2.165,0,0,0-.875-1.573,2.52,2.52,0,0,0-1.834-.492l-1.431.139Z"/>
+        <path id="carga-letra-a" class="logo-carga__letra" data-letra="A" d="M81.612,124.966a11.815,11.815,0,0,1-5.959-2.665,11.081,11.081,0,0,1-3.34-5.044,13.31,13.31,0,0,1-.4-6.37l1.131-6.792a11.333,11.333,0,0,1,2.769-5.807,12.856,12.856,0,0,1,5.471-3.613,13.677,13.677,0,0,1,6.837-.536l2.015.336L91.616,85.6a1.655,1.655,0,0,0-.384-1.381,2.117,2.117,0,0,0-1.331-.756,2.017,2.017,0,0,0-1.429.3,1.655,1.655,0,0,0-.811,1.183l-1.177,7.07L75.366,90.164l.819-4.922A11.28,11.28,0,0,1,78.96,79.4a12.964,12.964,0,0,1,5.465-3.578A14.316,14.316,0,0,1,97.6,78.016a13.043,13.043,0,0,1,3.974,5.149,11.285,11.285,0,0,1,.733,6.425l-6.173,37.081-7.835-1.3.4-2.426-.746-.124a5.008,5.008,0,0,1-2.849,1.912,8.082,8.082,0,0,1-3.491.237m2.947-9.41a2.113,2.113,0,0,0,1.5-.284,1.656,1.656,0,0,0,.811-1.183l1.65-9.911-2.015-.335a2.021,2.021,0,0,0-1.43.3,1.654,1.654,0,0,0-.81,1.183l-1.35,8.109a1.657,1.657,0,0,0,.383,1.382,2.027,2.027,0,0,0,1.257.743"/>
+        <path id="carga-letra-exclamacion" class="logo-carga__letra" data-letra="!" d="M108.664,92.345l-2.077-32.8h10.386l-2.077,32.8Zm-.692,3.923h7.616v8.3h-7.616Z"/>
+      </g>
+    </svg>
+  </div>
+
+  <header class="cabecera">
+    <nav class="cabecera__nav" aria-label="Principal">
+      <a class="cabecera__logo" href="index.html">
+        <img src="assets/logo/logo-vibra.svg" alt="Vibra Açaí Club, ir a inicio" width="138" height="127">
+      </a>
+      <!-- Botón del menú móvil: oculto hasta que menu.js lo active (Fase 6); sin JS el menú se ve completo -->
+      <button class="cabecera__menu-boton" type="button" aria-expanded="false" aria-controls="menu-movil" hidden>
+        <img class="cabecera__menu-icono" src="assets/icons/icon-menu.svg" alt="" width="53" height="40">
+        <span class="visually-hidden">Abrir menú</span>
+      </button>
+      <ul class="menu" id="menu-movil">
+        <li class="menu__item menu__item--donde"><a class="menu__enlace" href="donde-estamos.html">Dónde estamos</a></li>
+        <li class="menu__item menu__item--club"><a class="menu__enlace" href="club-vibra.html">Club Vibra</a></li>
+        <li class="menu__item menu__item--carta"><a class="menu__enlace menu__enlace--pildora" href="carta.html">Carta</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <section class="hero" aria-labelledby="hero-titulo">
+      <h1 class="hero__titulo" id="hero-titulo">Vibra Açaí Club</h1>
+      <div class="hero__media">
+        <!-- Sin autoplay (decisión de Laura en la Fase 3): video.js lo arranca en la Fase 6 solo si no hay movimiento reducido. Sin JS se ve el poster -->
+        <video class="hero__video" muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg" width="1280" height="720" aria-hidden="true">
+          <source src="assets/video/hero.mp4" type="video/mp4">
+        </video>
+        <!-- Botón de pausa: oculto hasta que video.js lo active (Fase 6) -->
+        <button class="hero__pausa" type="button" aria-label="Pausar vídeo" hidden>
+          <span class="hero__pausa-icono" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="seccion seccion--crema ofrecemos" aria-labelledby="ofrecemos-titulo">
+      <div class="contenedor">
+        <h2 class="ofrecemos__titulo" id="ofrecemos-titulo">
+          <span class="ofrecemos__linea">Te ofrecemos</span>
+          <span class="ofrecemos__linea">un espacio, un sabor,</span>
+          <span class="ofrecemos__linea ofrecemos__linea--grande">una vibra</span>
+        </h2>
+        <p class="ofrecemos__texto">En Vibra no damos instrucciones. No hay una única forma de disfrutar, ni una sola manera de estar. Y tú eliges qué hacer con ella.</p>
+        <ul class="ofrecemos__fotos">
+          <li class="ofrecemos__foto"><img src="assets/img/ambiente-bowl-mano.webp" alt="Una chica sostiene un vaso de açaí con fruta y la pegatina de Vibra" width="1016" height="1080" loading="lazy" decoding="async"></li>
+          <li class="ofrecemos__foto ofrecemos__foto--circulo"><img src="assets/img/bowl-mesa.webp" alt="Bowl de açaí con plátano, mango y pepitas de chocolate visto desde arriba" width="621" height="753" loading="lazy" decoding="async"></li>
+          <li class="ofrecemos__foto"><img src="assets/img/bowl-pared-vibra.webp" alt="Bowl con crema de chocolate y paçoca delante del mural de Vibra" width="952" height="937" loading="lazy" decoding="async"></li>
+        </ul>
+        <!-- Decoración flotante (parallax en la Fase 6) -->
+        <div class="flotantes" aria-hidden="true">
+          <img class="flotantes__item flotantes__item--bowl" src="assets/img/bowl-pistacho-recorte.webp" alt="" width="720" height="659" loading="lazy" decoding="async" data-parallax="0.3">
+          <img class="flotantes__item flotantes__item--baya-1" src="assets/img/decoracion/baya-acai-1.webp" alt="" width="260" height="263" loading="lazy" decoding="async" data-parallax="0.5">
+          <img class="flotantes__item flotantes__item--baya-2" src="assets/img/decoracion/baya-acai-2.webp" alt="" width="275" height="278" loading="lazy" decoding="async" data-parallax="0.2">
+          <img class="flotantes__item flotantes__item--fresa" src="assets/img/decoracion/fresa.webp" alt="" width="397" height="331" loading="lazy" decoding="async" data-parallax="0.4">
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--rosa bowls" aria-labelledby="bowls-titulo">
+      <div class="contenedor">
+        <h2 class="bowls__titulo" id="bowls-titulo">Nuestros bowls más fresh</h2>
+        <dl class="precios">
+          <div class="precios__fila"><dt class="precios__tamano">Mediano:</dt> <dd class="precios__valor">9,00 €</dd></div>
+          <div class="precios__fila"><dt class="precios__tamano">Grande:</dt> <dd class="precios__valor">12,00 €</dd></div>
+          <div class="precios__fila"><dt class="precios__tamano">Gigante:</dt> <dd class="precios__valor">15,00 €</dd></div>
+        </dl>
+        <p class="bowls__aclaracion">Son los precios de los bowls de la casa. «Crea tu bowl» es otro producto, con sus propios tamaños y precios.</p>
+        <ul class="bowls__lista">
+          <li class="card-bowl" id="bowl-vibra-club">
+            <img class="card-bowl__imagen" src="assets/img/vasos-vibra.webp" alt="Dos vasos de açaí para llevar con fruta y la pegatina de Vibra" width="584" height="753" loading="lazy" decoding="async">
+            <h3 class="card-bowl__nombre">Vibra Club</h3>
+            <p class="card-bowl__ingredientes">Açaí, granola, plátano, fresa, arándanos, crema de cacahuete y paçoca.</p>
+            <p class="card-bowl__nutrientes">Vitamina C, magnesio, hierro, zinc, vitamina E.</p>
+          </li>
+          <li class="card-bowl" id="bowl-tropical-soul">
+            <img class="card-bowl__imagen" src="assets/img/bowl-tropical-soul.webp" alt="Bowl Tropical Soul con mango, plátano y pepitas de chocolate, sostenido delante del mural de Vibra" width="952" height="768" loading="lazy" decoding="async">
+            <h3 class="card-bowl__nombre">Tropical Soul</h3>
+            <p class="card-bowl__ingredientes">Açaí, galleta crujiente, mango, fresa, plátano, crema de maracuyá y pepitas de chocolate.</p>
+            <p class="card-bowl__nutrientes">Vitamina C, magnesio, hierro, zinc, vitamina E.</p>
+          </li>
+          <li class="card-bowl" id="bowl-protein-boost">
+            <img class="card-bowl__imagen" src="assets/img/bowl-protein-boost.webp" alt="Bowl Protein Boost con plátano, pudin de chía y crema de cacahuete sobre una mesa de madera" width="952" height="768" loading="lazy" decoding="async">
+            <h3 class="card-bowl__nombre">Protein Boost</h3>
+            <p class="card-bowl__ingredientes">Açaí, granola, proteína vegetal, yogur griego, pudin de chía, plátano, kiwi y crema de cacahuete.</p>
+            <p class="card-bowl__nutrientes">Proteína, omega-3, calcio, probióticos, potasio.</p>
+          </li>
+          <li class="card-bowl" id="bowl-pistacho-lover">
+            <img class="card-bowl__imagen" src="assets/img/bowl-pistacho-lover.webp" alt="Bowl Pistacho Lover con crema de pistacho, kiwi, fresa y anacardo tostado" width="952" height="768" loading="lazy" decoding="async">
+            <h3 class="card-bowl__nombre">Pistacho Lover</h3>
+            <p class="card-bowl__ingredientes">Açaí, granola, plátano, kiwi, fresa, crema de pistacho y anacardo tostado.</p>
+            <p class="card-bowl__nutrientes">Grasas saludables, magnesio, vitamina C, potasio, vitamina B6.</p>
+          </li>
+          <li class="card-bowl" id="bowl-gocho-mood">
+            <img class="card-bowl__imagen" src="assets/img/bowl-gocho-mood.webp" alt="Bowl Gocho Mood con plátano, fresa, crema de chocolate y paçoca, sostenido en la mano" width="952" height="768" loading="lazy" decoding="async">
+            <h3 class="card-bowl__nombre">Gocho Mood</h3>
+            <p class="card-bowl__ingredientes">Açaí, granola, plátano, trocitos de oreo, fresa, leche condensada, crema de chocolate con avellanas y paçoca.</p>
+            <p class="card-bowl__nutrientes">Magnesio, potasio, antioxidantes, hierro, fósforo.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion seccion--azul beneficios" aria-labelledby="beneficios-titulo">
+      <div class="contenedor">
+        <h2 class="beneficios__titulo" id="beneficios-titulo">Vibra con los beneficios del açaí</h2>
+        <ul class="beneficios__lista">
+        <li class="beneficio">
+          <span class="icono-circulo"><img class="icono-circulo__icono" src="assets/icons/icon-corazon.svg" alt="" width="48" height="48" loading="lazy"></span>
+          <h3 class="beneficio__titulo">Mejora la salud del corazón</h3>
+          <p class="beneficio__texto">Rico en ácidos grasos esenciales que regulan el colesterol</p>
+        </li>
+        <li class="beneficio">
+          <span class="icono-circulo"><img class="icono-circulo__icono" src="assets/icons/icon-rayo.svg" alt="" width="48" height="48" loading="lazy"></span>
+          <h3 class="beneficio__titulo">Aumenta la energía y la vitalidad</h3>
+          <p class="beneficio__texto">Fuente natural de carbohidratos y grasas saludables</p>
+        </li>
+        <li class="beneficio">
+          <span class="icono-circulo"><img class="icono-circulo__icono" src="assets/icons/icon-escudo.svg" alt="" width="48" height="48" loading="lazy"></span>
+          <h3 class="beneficio__titulo">Fortalece el sistema inmune</h3>
+          <p class="beneficio__texto">Contiene vitaminas A, C y E, y minerales esenciales</p>
+        </li>
+        <li class="beneficio">
+          <span class="icono-circulo"><img class="icono-circulo__icono" src="assets/icons/icon-flor.svg" alt="" width="48" height="48" loading="lazy"></span>
+          <h3 class="beneficio__titulo">Mejora la función cognitiva</h3>
+          <p class="beneficio__texto">Rico en antocianinas que protegen las células cerebrales</p>
+        </li>
+        <li class="beneficio">
+          <span class="icono-circulo"><img class="icono-circulo__icono" src="assets/icons/icon-gota.svg" alt="" width="48" height="48" loading="lazy"></span>
+          <h3 class="beneficio__titulo">Mejora la salud de la piel</h3>
+          <p class="beneficio__texto">Rico en antioxidantes y vitaminas que protegen la piel</p>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion seccion--naranja cta-carta" aria-labelledby="cta-carta-titulo">
+      <div class="contenedor cta-carta__contenedor">
+        <div class="cta-carta__texto">
+          <h2 class="cta-carta__titulo" id="cta-carta-titulo">¿Quieres algo más en tu vibra?</h2>
+          <p class="cta-carta__intro">Échale un ojo a nuestra carta completa</p>
+          <a class="boton" href="carta.html">Nuestra carta</a>
+        </div>
+        <img class="cta-carta__ilustracion" src="assets/illustrations/bowls-apilados.svg" alt="" width="621" height="707" loading="lazy">
+      </div>
+    </section>
+
+    <section class="seccion seccion--crema donde-resumen" aria-labelledby="donde-resumen-titulo">
+      <div class="contenedor donde-resumen__contenedor">
+        <h2 class="donde-resumen__titulo" id="donde-resumen-titulo">Dónde estamos</h2>
+        <img class="donde-resumen__mapa" src="assets/illustrations/mapa-locales.svg" alt="Mapa ilustrado con los dos locales: 1, Açaí Club · San Andrés, y 2, Take Away · La Marina" width="680" height="500" loading="lazy">
+        <div class="donde-resumen__info">
+          <ul class="donde-resumen__lista">
+          <li class="local-resumen">
+            <h3 class="local-resumen__nombre"><span class="pin-numero pin-numero--1" aria-hidden="true">1</span> Açaí Club · San Andrés</h3>
+            <p class="local-resumen__direccion">R. San Andrés, 126, 15003 A Coruña</p>
+            <p class="local-resumen__horario">Todos los días de 10:00 a 21:00. En el local y para llevar.</p>
+          </li>
+          <li class="local-resumen">
+            <h3 class="local-resumen__nombre"><span class="pin-numero pin-numero--2" aria-hidden="true">2</span> Take Away · La Marina</h3>
+            <p class="local-resumen__direccion">Av. Montoto, 5, bajo izquierda, 15001 A Coruña</p>
+            <p class="local-resumen__horario">Todos los días de 15:30 a 22:00. Solo para llevar.</p>
+          </li>
+          </ul>
+          <div class="donde-resumen__siguenos">
+            <h3 class="local-resumen__nombre">Síguenos</h3>
+            <p><a href="https://www.instagram.com/vibracaiclub/" target="_blank" rel="noopener">@vibracaiclub<span class="visually-hidden"> en Instagram</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--rosa buena-vibra" aria-labelledby="buena-vibra-titulo">
+      <div class="contenedor buena-vibra__contenedor">
+        <img class="buena-vibra__imagen" src="assets/img/local-interior.webp" alt="Interior del local de San Andrés: mesa larga de madera con taburetes y estantería circular en la pared naranja" width="1125" height="753" loading="lazy" decoding="async">
+        <div class="buena-vibra__texto">
+          <h2 class="buena-vibra__titulo" id="buena-vibra-titulo">Nuestra buena vibra</h2>
+          <p>En Vibra no damos instrucciones. Te ofrecemos un espacio, un sabor, una buena vibra… ¡y tú eliges qué hacer con ella! Nuestro açaí, fresco y natural, es solo el inicio de una experiencia que puede ser pausa o impulso, encuentro o silencio, energía o calma.</p>
+          <p>Tenemos lo esencial: buen producto, buena gente y muy buena energía. Lo demás fluye contigo, porque en nuestro local no hay una sola forma de estar, solo la tuya. Vibra. Como tú quieras.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--crema galeria" aria-labelledby="galeria-titulo">
+      <div class="contenedor">
+        <h2 class="galeria__titulo" id="galeria-titulo">Buen producto, buena gente, buena vibra</h2>
+        <ul class="galeria__lista">
+        <li class="galeria__item"><img class="galeria__imagen" src="assets/img/vasos-vibra.webp" alt="Dos vasos de açaí para llevar con fruta, en una terraza al sol" width="584" height="753" loading="lazy" decoding="async"></li>
+        <li class="galeria__item"><img class="galeria__imagen" src="assets/img/lattes-vibra.webp" alt="Tres lattes de Vibra en lata sobre fondo verde" width="860" height="892" loading="lazy" decoding="async"></li>
+        <li class="galeria__item"><img class="galeria__imagen" src="assets/img/brioche-vibra.webp" alt="Dos manos sostienen un brioche relleno con el envoltorio de Vibra" width="960" height="878" loading="lazy" decoding="async"></li>
+        <li class="galeria__item"><img class="galeria__imagen" src="assets/img/local-interior.webp" alt="Interior del local con mesa larga de madera, taburetes y estantería circular" width="1125" height="753" loading="lazy" decoding="async"></li>
+        </ul>
+        <a class="boton galeria__boton" href="https://www.instagram.com/vibracaiclub/" target="_blank" rel="noopener">@vibracaiclub<span class="visually-hidden"> en Instagram</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+      </div>
+    </section>
+
+    <div class="franja" data-franja>
+      <div class="franja__pista">
+        <p class="franja__texto">Cuando tú quieras · Vibra · Cuando tú quieras · Vibra ·</p>
+        <p class="franja__texto" aria-hidden="true">Cuando tú quieras · Vibra · Cuando tú quieras · Vibra ·</p>
+      </div>
+    </div>
+
+    <section class="seccion seccion--rosa newsletter" aria-labelledby="newsletter-titulo">
+      <div class="contenedor newsletter__contenedor">
+      <div class="newsletter__texto">
+        <h2 class="newsletter__titulo" id="newsletter-titulo">Únete al Club Vibra</h2>
+        <p class="newsletter__intro">Suscríbete a nuestra newsletter y recibe premios y descuentos exclusivos.</p>
+      </div>
+      <!-- Campos sin "name" a propósito: sin JS el formulario no envía ningún dato (ni a la URL); forms.js los lee por id en la Fase 6 -->
+      <form class="formulario newsletter__formulario" action="#" data-formulario="newsletter" aria-labelledby="newsletter-titulo">
+        <div class="formulario__campo">
+          <label class="formulario__etiqueta visually-hidden" for="inicio-newsletter-email">Email</label>
+          <input class="formulario__input" id="inicio-newsletter-email" type="email" autocomplete="email" placeholder="Email" required>
+        </div>
+        <div class="formulario__campo formulario__campo--check">
+          <input class="formulario__check" id="inicio-newsletter-terminos" type="checkbox" required>
+          <label class="formulario__etiqueta" for="inicio-newsletter-terminos">Acepto los <a href="legal.html#privacidad">términos y condiciones legales</a></label>
+        </div>
+        <button class="boton boton--acento" type="submit">Enviar</button>
+        <p class="formulario__estado" role="status"></p>
+      </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__contenedor contenedor">
+      <img class="pie__logo" src="assets/logo/logo-vibra.svg" alt="" width="138" height="127" loading="lazy">
+      <div class="pie__columnas">
+        <nav class="pie__columna" aria-labelledby="pie-info">
+          <h2 class="pie__titulo" id="pie-info">Info</h2>
+          <ul class="pie__lista">
+            <li><a class="pie__enlace" href="carta.html">Carta</a></li>
+            <li><a class="pie__enlace" href="donde-estamos.html#escribenos">Contacto</a></li>
+          </ul>
+        </nav>
+        <div class="pie__columna">
+          <h2 class="pie__titulo" id="pie-siguenos">Síguenos</h2>
+          <ul class="pie__lista" aria-labelledby="pie-siguenos">
+            <li><a class="pie__enlace" href="https://www.instagram.com/vibracaiclub/" target="_blank" rel="noopener">@vibracaiclub<span class="visually-hidden"> en Instagram</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
+          </ul>
+        </div>
+        <nav class="pie__columna" aria-labelledby="pie-legal">
+          <h2 class="pie__titulo" id="pie-legal">Legal</h2>
+          <ul class="pie__lista">
+            <li><a class="pie__enlace" href="legal.html#aviso-legal">Aviso legal</a></li>
+            <li><a class="pie__enlace" href="legal.html#privacidad">Privacidad</a></li>
+            <li><a class="pie__enlace" href="legal.html#cookies">Cookies</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="pie__marca" aria-hidden="true">Vibra Açaí Club</p>
+      <div class="pie__creditos">
+        <p>©2026 Vibra Açaí Club</p>
+        <p>Design by Laura Lustres</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

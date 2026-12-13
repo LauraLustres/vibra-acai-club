@@ -28,13 +28,13 @@ El inventario completo, con el uso de cada archivo, está en `docs/RECURSOS.md`,
 | `#c1d080` | `#C6D38B` |
 | `#83c8ef` (celeste) | Se elimina: en `arandanos.svg` pasa a verde `#C6D38B` (tallo) y en `forma-naranja.svg` a azul `#5B6DB0` (punto) |
 
-- **Ids repetidos:** varios archivos usan `id="clip-path"`. Se insertan con `<img>`; si alguno tiene que ir en línea (por ejemplo, el logo de la pantalla de carga para animar sus letras), sus ids se renombran con un prefijo único (`carga-…`).
+- **Ids únicos:** todos los ids referenciados llevan el nombre del archivo como prefijo (`logo-vibra-clip-path`, `arandanos-clip-path`…), y los nuevos usan `carga-…` y `mapa-…`. Cualquier SVG se puede insertar en línea sin choques.
 - Los recursos se procesan **al principio de la Fase 3**, en commits separados del HTML.
 - Antes de usarlos se limpian los metadatos y atributos de editor (`data-name`…), a mano o con una herramienta que no quede en el proyecto.
 
 ## 3. Logo
-- `assets/logo/logo-vibra.svg` (naranja y azul) para el header y el footer.
-- `assets/logo/logo-vibra-carga.svg` (**por crear**): "¡VIBRA!" en rosa `#DFB2CF`, sin el texto "AÇAÍ CLUB", con cada letra como trazo independiente para animarla en la pantalla de carga.
+- `assets/logo/logo-vibra.svg` (naranja `#DE593E` y azul `#5B6DB0`) para el header y el footer.
+- `assets/logo/logo-vibra-carga.svg`: "¡VIBRA!" en rosa `#DFB2CF`, sin el texto "AÇAÍ CLUB", con cada letra como trazo independiente para animarla en la pantalla de carga.
 
 ## 4. Iconos que dibuja la IA (`assets/icons/`)
 Mismo estilo que los existentes: formas planas, trazo redondeado, `viewBox` cuadrado, solo colores de la paleta y sin ids repetidos.
@@ -43,23 +43,22 @@ Mismo estilo que los existentes: formas planas, trazo redondeado, `viewBox` cuad
 |---|---|
 | `icon-corazon.svg` | Beneficio "Mejora la salud del corazón" y ventaja "Novedades" |
 | `icon-rayo.svg` | "Aumenta la energía" y "Descuentos" |
-| `icon-escudo.svg` | "Fortalece el sistema inmune" y aviso general de alérgenos de Carta |
+| `icon-escudo.svg` | "Fortalece el sistema inmune" y aviso general de alérgenos de Carta (no hay iconos de alérgenos por bowl: decisión de la Fase 3) |
 | `icon-flor.svg` | "Mejora la función cognitiva" |
 | `icon-gota.svg` | "Mejora la salud de la piel" |
 | `icon-estrella.svg` | Ventaja "Premios" |
-| `icon-alergeno-*.svg` | Iconos de alérgenos por bowl: **solo si Laura acepta los datos** de la web real (ver `docs/RECURSOS.md` → Alérgenos). Si no, no se dibujan y Carta muestra solo el aviso general de Figma |
-| Pin del mapa | Se dibuja dentro del SVG del mapa (`assets/illustrations/mapa-locales.svg`, por crear), con 2 pins |
+| Pin del mapa | Dentro de `assets/illustrations/mapa-locales.svg`: pin **1** naranja (San Andrés) y pin **2** azul (La Marina). La leyenda del HTML usa los mismos números |
 
 Todos los iconos nuevos se documentan como **generados con IA** en `docs/RECURSOS.md` y en el README.
 
 ## 5. Vídeo del hero
 - Original: `assets/video/hero.mp4`, de 58 s, 1280 × 720 y 6,5 MB.
 - **Objetivo:** recortado a 15–20 s, **menos de 3 MB**, H.264, sin audio, con `+faststart`. El recorte se procesa con ffmpeg en la fase de recursos y se elige el fragmento con Laura.
-- `poster="assets/video/hero-poster.jpg"`, `preload="metadata"`, `muted loop playsinline` y `autoplay` (salvo con movimiento reducido, que JS pone en pausa).
+- `poster="assets/video/hero-poster.jpg"`, `preload="metadata"` y `muted loop playsinline`, **sin `autoplay`** (decisión de Laura en la Fase 3): `video.js` llama a `play()` solo si no hay movimiento reducido. Sin JS se ve el poster.
 
 ## 6. Fuentes (alojadas en el proyecto)
 - Anton 400 y Red Hat Display 400, 500, 700 y 400 cursiva, en **woff2**, solo con los caracteres latinos (incluidos á é í ó ú ñ ç ü ¿ ¡ € ·).
-- En `assets/fonts/`, con su licencia `OFL.txt`. Se obtienen del repositorio oficial de cada fuente.
+- En `assets/fonts/` (`anton-400.woff2`, `red-hat-display-400.woff2`, `-500`, `-700` y `-400-italic`), con sus licencias `OFL-Anton.txt` y `OFL-RedHatDisplay.txt`. Origen: `google/fonts`.
 - `@font-face` en `tokens.css` con `font-display: swap`, y `<link rel="preload" as="font" type="font/woff2" crossorigin>` solo para Anton y Red Hat Display 500.
 - **Motivo:** no se envían datos a Google (RGPD), no hay dependencia de terceros en GitHub Pages y se pueden precargar.
 
@@ -74,6 +73,6 @@ Todos los iconos nuevos se documentan como **generados con IA** en `docs/RECURSO
 - [ ] Los SVG solo contienen colores de la paleta; no queda `#83c8ef`.
 - [ ] No hay ids duplicados en el DOM (comprobar los SVG en línea).
 - [ ] El vídeo dura 15–20 s, pesa menos de 3 MB y tiene poster.
-- [ ] Las fuentes son woff2 locales, con `OFL.txt` y `font-display: swap`, sin peticiones a Google Fonts.
+- [ ] Las fuentes son woff2 locales, con `OFL-*.txt` y `font-display: swap`, sin peticiones a Google Fonts.
 - [ ] Los iconos nuevos están anotados como "generados con IA".
 - [ ] Lighthouse en móvil da ≥ 90 en Rendimiento, Accesibilidad y Buenas prácticas.

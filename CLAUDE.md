@@ -14,6 +14,10 @@ La IA genera y propone; **Laura Lustres revisa, corrige y decide**.
 6. **Registrar todo en `PLAN.md`**: prompt literal de cada fase, lo que hizo la IA, lo que revisó o corrigió Laura, decisiones y errores de la IA. Cualquier cambio respecto a Figma va a la sección "Desviaciones de Figma".
 7. **Flujo de Git:** una rama por fase (`fase-N-nombre`) creada desde `main` actualizado, commits pequeños en español, y un pull request a `main` al terminar la fase. **La IA nunca fusiona**: Laura revisa y fusiona. Si Laura avisa de cambios hechos a mano, actualizar la copia local antes de seguir.
 
+## Al empezar una sesión
+
+Lee primero en `PLAN.md` la sección **"Estado actual y cómo continuar"**: dice en qué fase está el proyecto, qué decisiones quedan pendientes, cuáles son los próximos pasos y qué notas técnicas hay sobre el entorno (validación y pull requests).
+
 ## Resumen de decisiones de la Fase 1
 
 Los detalles y valores concretos están en las skills; aquí solo el resumen.
