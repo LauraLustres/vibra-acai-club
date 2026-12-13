@@ -55,6 +55,14 @@
   object-fit: cover;
 }
 
+/* Botón de pausa/reproducir (video.js, Fase 6): esquina inferior derecha.
+   El aspecto está en components.css (botón de pausa compartido). */
+.hero__pausa:not([hidden]) {
+  position: absolute;
+  inset-inline-end: var(--espacio-s);
+  inset-block-end: var(--espacio-s);
+}
+
 @media (min-width: 64em) {
   .hero__video {
     height: var(--alto-hero-video);
