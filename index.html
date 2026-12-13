@@ -56,9 +56,8 @@
     <section class="hero" aria-labelledby="hero-titulo">
       <h1 class="hero__titulo" id="hero-titulo">Vibra Açaí Club</h1>
       <div class="hero__media">
-        <!-- autoplay pedido por Laura: vídeo silenciado y decorativo, con botón de pausa en la Fase 6 (WCAG 2.2.2) -->
-        <!-- [html-validate-disable-next no-autoplay] -->
-        <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg" width="1280" height="720" aria-hidden="true">
+        <!-- Sin autoplay (decisión de Laura en la Fase 3): video.js lo arranca en la Fase 6 solo si no hay movimiento reducido. Sin JS se ve el poster -->
+        <video class="hero__video" muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg" width="1280" height="720" aria-hidden="true">
           <source src="assets/video/hero.mp4" type="video/mp4">
         </video>
         <!-- Botón de pausa: oculto hasta que video.js lo active (Fase 6) -->

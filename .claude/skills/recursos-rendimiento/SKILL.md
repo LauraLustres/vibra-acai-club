@@ -54,7 +54,7 @@ Todos los iconos nuevos se documentan como **generados con IA** en `docs/RECURSO
 ## 5. Vídeo del hero
 - Original: `assets/video/hero.mp4`, de 58 s, 1280 × 720 y 6,5 MB.
 - **Objetivo:** recortado a 15–20 s, **menos de 3 MB**, H.264, sin audio, con `+faststart`. El recorte se procesa con ffmpeg en la fase de recursos y se elige el fragmento con Laura.
-- `poster="assets/video/hero-poster.jpg"`, `preload="metadata"`, `muted loop playsinline` y `autoplay` (salvo con movimiento reducido, que JS pone en pausa).
+- `poster="assets/video/hero-poster.jpg"`, `preload="metadata"` y `muted loop playsinline`, **sin `autoplay`** (decisión de Laura en la Fase 3): `video.js` llama a `play()` solo si no hay movimiento reducido. Sin JS se ve el poster.
 
 ## 6. Fuentes (alojadas en el proyecto)
 - Anton 400 y Red Hat Display 400, 500, 700 y 400 cursiva, en **woff2**, solo con los caracteres latinos (incluidos á é í ó ú ñ ç ü ¿ ¡ € ·).
