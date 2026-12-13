@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- Flor de cuatro pétalos. Generado con IA (Claude Code, Fase 3) con el estilo de los iconos existentes: forma plana, esquinas redondeadas, color de la paleta. -->
+  <g fill="#DE593E">
+    <circle cx="17" cy="17" r="9.5"/>
+    <circle cx="31" cy="17" r="9.5"/>
+    <circle cx="17" cy="31" r="9.5"/>
+    <circle cx="31" cy="31" r="9.5"/>
+    <circle cx="24" cy="24" r="5"/>
+  </g>
+</svg>
