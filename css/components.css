@@ -6,9 +6,11 @@
    (.franja) y pie (.pie).
    Parte B, con Inicio: .boton--compacto, .card-bowl, .precios, .icono-circulo,
    .formulario, .newsletter, .galeria y .pin-numero (bloques 5 a 11).
-   PENDIENTE (parte B, con las demás páginas): .card-bowl grande, .paso,
-   .fila-precio, .icono-circulo--crema, .formulario__input--area,
-   .newsletter--tarjeta, .faq, .opcion-check y .opcion-tamano.
+   Parte B, con Carta: .icono-circulo--crema, casillas compartidas (bloque 8),
+   .bowls y .bowls--carta, .paso, .opcion-tamano, .opcion-check y
+   .fila-precio (bloques 12 a 16).
+   PENDIENTE (Club y Dónde): .formulario__input--area, .newsletter--tarjeta
+   y .faq.
    ========================================================================== */
 
 
@@ -438,7 +440,7 @@
    interlínea y ≈ 165 px de ancho; nutrientes en cursiva.
    Todo el texto en --color-azul-texto: sirve sobre rosa (4,62:1) y crema
    (6,92:1). El nombre no usa --color-azul porque sobre rosa da 2,68:1.
-   La variante grande de Carta se añadirá con Carta.
+   La versión grande de Carta se ajusta desde .bowls--carta (bloque 12).
    ========================================================================== */
 
 .card-bowl {
@@ -518,7 +520,7 @@
    7. ICONO EN CÍRCULO (.icono-circulo) — Inicio, Club y Carta
    Círculo rosa de 72 px con el icono SVG naranja (≈ 34 px) centrado.
    El icono es decorativo (alt=""), así que el par rosa/naranja no es texto.
-   La variante .icono-circulo--crema de Carta se añadirá con Carta.
+   .icono-circulo--crema (Carta): círculo crema.
    ========================================================================== */
 
 .icono-circulo {
@@ -536,13 +538,18 @@
   height: var(--tamano-icono);
 }
 
+/* Crema (alérgenos de Carta, sobre rosa) */
+.icono-circulo--crema {
+  background-color: var(--color-crema);
+}
+
 
 /* ==========================================================================
    8. FORMULARIO (.formulario) — Inicio, Club y Dónde
    - Campo: 66 px de alto, fondo crema, borde 2 px azul texto (≥ 3:1 sobre
      crema y rosa, WCAG 1.4.11; en Figma era azul), radio 12 px.
    - Casilla propia de 24 px (appearance: none) con borde azul texto; marcada,
-     fondo azul texto y check crema.
+     fondo azul texto y check crema. La comparten las casillas de Carta.
    - Hover: el borde se engrosa (sombra de 1 px). Foco: el global de base.css.
    - Separaciones con márgenes (no gap) para que el aviso vacío
      (.formulario__estado, role="status") no ocupe sitio.
@@ -582,7 +589,7 @@
 }
 
 .formulario__input:hover,
-.formulario__check:hover {
+:is(.formulario__check, .opcion-check__input, .fila-precio__input, .opcion-tamano__radio):hover {
   box-shadow: 0 0 0 1px var(--color-azul-texto);
 }
 
@@ -593,7 +600,10 @@
   gap: var(--espacio-xs);
 }
 
-.formulario__check {
+/* Casilla compartida: newsletter y contacto (.formulario__check) y las
+   casillas de toppings y extras de Carta (.opcion-check__input y
+   .fila-precio__input). Es el input real con appearance: none. */
+:is(.formulario__check, .opcion-check__input, .fila-precio__input) {
   display: inline-grid;
   place-content: center;
   flex: none;
@@ -608,27 +618,27 @@
 }
 
 /* Check dibujado con clip-path (sin imágenes) */
-.formulario__check::before {
+:is(.formulario__check, .opcion-check__input, .fila-precio__input)::before {
   content: "";
-  width: 0.75rem;
-  height: 0.75rem;
+  width: var(--tamano-marca);
+  height: var(--tamano-marca);
   background-color: var(--color-crema);
   clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
   transform: scale(0);
   transition: transform var(--dur-rapida) var(--curva-rebote);
 }
 
-.formulario__check:checked {
+:is(.formulario__check, .opcion-check__input, .fila-precio__input):checked {
   background-color: var(--color-azul-texto);
 }
 
-.formulario__check:checked::before {
+:is(.formulario__check, .opcion-check__input, .fila-precio__input):checked::before {
   transform: scale(1);
 }
 
 /* Modo de alto contraste: el check usa el color del sistema */
 @media (forced-colors: active) {
-  .formulario__check::before {
+  :is(.formulario__check, .opcion-check__input, .fila-precio__input)::before {
     background-color: CanvasText;
   }
 }
@@ -765,4 +775,366 @@
 .pin-numero--2 {
   background-color: var(--color-azul);
   color: var(--color-blanco);
+}
+
+
+/* ==========================================================================
+   12. NUESTROS BOWLS (.bowls y .bowls--carta) — Inicio y Carta
+   Titular naranja, fila de precios (.precios), aclaración discreta (no está
+   en Figma, desviación 27) y lista de cards (.card-bowl).
+   - Inicio (rosa): titular de 84 px (excepción consciente naranja/rosa,
+     2,04:1) y 5 columnas de ≈ 205 px con 24 px de hueco.
+   - .bowls--carta (crema): titular de 76 px (3,05:1, texto grande), 3
+     columnas de 352 px con 32 px de hueco (5 cards → 3 + 2), imagen de
+     352 × 282 px, nombre en --color-azul (sobre crema, texto grande, 4,01:1)
+     y textos de ≈ 270 px de ancho.
+   ========================================================================== */
+
+.bowls__titulo {
+  color: var(--color-naranja);
+}
+
+.bowls .precios {
+  margin-block-start: var(--espacio-m);
+}
+
+.bowls__aclaracion {
+  margin-block-start: var(--espacio-3xs);
+  font-weight: 400;
+  font-size: var(--fs-detalle);
+  line-height: var(--lh-detalle);
+}
+
+.bowls__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--espacio-l) var(--espacio-m);
+  margin-block-start: var(--espacio-m);
+}
+
+/* --- Carta --- */
+.bowls--carta .bowls__titulo {
+  font-size: var(--fs-h2-mediano);
+}
+
+.bowls--carta .card-bowl__imagen {
+  aspect-ratio: 352 / 282;
+}
+
+.bowls--carta .card-bowl__nombre {
+  color: var(--color-azul);
+}
+
+.bowls--carta :is(.card-bowl__ingredientes, .card-bowl__nutrientes) {
+  max-width: 16.875rem;   /* 270 px */
+}
+
+@media (min-width: 64em) {
+  .bowls {
+    padding-block-end: var(--espacio-3xl);   /* Inicio: ≈ 90 px bajo el último texto */
+  }
+
+  .bowls__lista {
+    grid-template-columns: repeat(5, minmax(0, 1fr));   /* ≈ 205 px por columna */
+    margin-block-start: var(--espacio-s);                /* Cards a ≈ 290 px del borde */
+  }
+
+  /* Carta: sigue al formulario sobre el mismo crema; ≈ 100 px bajo el último texto */
+  .bowls--carta {
+    padding-block: var(--espacio-2xl) var(--espacio-seccion);
+  }
+
+  .bowls--carta .bowls__lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));   /* 352 px */
+    gap: var(--espacio-xl) var(--espacio-l);
+    margin-block-start: var(--espacio-l);
+  }
+}
+
+
+/* ==========================================================================
+   13. PASO NUMERADO (.paso) — Carta ("Crea tu bowl")
+   Cada paso es un <fieldset> cuya <legend> lleva la insignia y el título.
+   - Insignia (.paso__numero): forma orgánica azul de 60 × 48 px con el
+     número en crema, Red Hat 28 px (texto grande, 4,01:1; no baja de 24 px).
+   - Título (.paso__titulo): Anton 40 px naranja (sobre crema, 3,05:1, texto
+     grande), a 24 px de la insignia (Figma ≈ 26).
+   - .paso__ayuda: no está en Figma (aprobado); texto pequeño y discreto.
+   - Opciones: tamaños en 2 columnas, toppings en 3 y extras en 2.
+   (La variante naranja de Club se añadirá con Club.)
+   ========================================================================== */
+
+.paso {
+  min-inline-size: 0;   /* El fieldset no se ensancha con su contenido */
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.paso + .paso {
+  margin-block-start: var(--espacio-3xl);
+}
+
+.paso__leyenda {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-m);
+  padding: 0;
+}
+
+.paso__numero {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--ancho-paso-numero);
+  height: var(--alto-paso-numero);
+  border-radius: var(--radius-organico);
+  background-color: var(--color-azul);
+  color: var(--color-crema);
+  font-weight: 500;
+  font-size: var(--fs-paso-numero);
+  line-height: 1;
+}
+
+.paso__titulo {
+  color: var(--color-naranja);
+  font-family: var(--font-titular);
+  font-weight: 400;
+  font-size: var(--fs-paso-titulo);
+  line-height: var(--lh-titular);
+  text-transform: uppercase;
+}
+
+.paso__ayuda {
+  margin-block-start: var(--espacio-s);
+  font-weight: 400;
+  font-size: var(--fs-detalle);
+  line-height: var(--lh-detalle);
+}
+
+.paso__opciones {
+  display: grid;
+  margin-block-start: var(--espacio-l);
+}
+
+.paso__opciones--toppings {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--espacio-m) var(--espacio-s);
+}
+
+.paso__opciones--extras {
+  gap: var(--espacio-s);
+}
+
+@media (min-width: 64em) {
+  /* Tamaños: columna 1 de 425 + 75 px (el hueco va dentro, para que la
+     línea punteada cruce las dos columnas) y columna 2 de 425 px */
+  .paso__opciones--tamano {
+    grid-template-columns:
+      minmax(0, calc(var(--ancho-columna-carta) + var(--hueco-columnas-carta)))
+      minmax(0, var(--ancho-columna-carta));
+  }
+
+  /* Toppings: 3 columnas a 330 px de paso, filas a ≈ 60 px */
+  .paso__opciones--toppings {
+    grid-template-columns: repeat(3, minmax(0, var(--ancho-columna-topping)));
+    gap: var(--espacio-l) 0;
+  }
+
+  /* Extras: 2 columnas de 425 px (Figma 420) con 75 px de hueco; filas a ≈ 70 px */
+  .paso__opciones--extras {
+    grid-template-columns: repeat(2, minmax(0, var(--ancho-columna-carta)));
+    gap: var(--espacio-s) var(--hueco-columnas-carta);
+  }
+}
+
+
+/* ==========================================================================
+   14. OPCIÓN DE TAMAÑO (.opcion-tamano) — Carta
+   Radio real con appearance: none (💡 propuesta de la sesión principal, en
+   Figma no había control visible): círculo de 24 px con borde azul texto y
+   punto naranja al marcarlo (3,05:1 sobre crema como contraste de no-texto).
+   La etiqueta ocupa toda la fila: nombre a la izquierda y precio a la
+   derecha (Red Hat 500 30 px, azul texto) y la nota en cursiva debajo.
+   Fila marcada: fondo rosa claro (azul texto sobre rosa claro, 6,23:1).
+   Hover: subrayado del nombre. Foco: el global de base.css en el radio.
+   El radio y la etiqueta comparten la celda de la rejilla: así el fondo de
+   la fila marcada también queda detrás del radio.
+   ========================================================================== */
+
+.opcion-tamano {
+  display: grid;
+}
+
+.opcion-tamano:not(:last-child) {
+  padding-block-end: var(--espacio-m);
+  border-bottom: var(--borde-punteado) dashed var(--color-azul);
+}
+
+.opcion-tamano + .opcion-tamano {
+  padding-block-start: var(--espacio-m);
+}
+
+.opcion-tamano__radio {
+  grid-area: 1 / 1;
+  z-index: 1;
+  align-self: start;
+  justify-self: start;
+  display: inline-grid;
+  place-content: center;
+  width: var(--tamano-radio);
+  height: var(--tamano-radio);
+  /* Centrado con la primera línea: 1em = tamaño del nombre */
+  margin: calc(var(--espacio-2xs) + (var(--lh-opcion) * 1em - var(--tamano-radio)) / 2) 0 0 var(--espacio-xs);
+  border: var(--borde-campo) solid var(--color-azul-texto);
+  border-radius: 50%;
+  background-color: var(--color-crema);
+  font-size: var(--fs-opcion-tamano);
+  appearance: none;
+  cursor: pointer;
+}
+
+.opcion-tamano__radio::before {
+  content: "";
+  width: var(--tamano-marca);
+  height: var(--tamano-marca);
+  border-radius: 50%;
+  background-color: var(--color-naranja);
+  transform: scale(0);
+  transition: transform var(--dur-rapida) var(--curva-rebote);
+}
+
+.opcion-tamano__radio:checked::before {
+  transform: scale(1);
+}
+
+@media (forced-colors: active) {
+  .opcion-tamano__radio::before {
+    background-color: CanvasText;
+  }
+}
+
+.opcion-tamano__etiqueta {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--espacio-s);
+  padding: var(--espacio-2xs) var(--espacio-xs) var(--espacio-2xs)
+    calc(2 * var(--espacio-xs) + var(--tamano-radio));
+  border-radius: var(--radius-campo);
+  color: var(--color-azul-texto);
+  cursor: pointer;
+  transition: background-color var(--dur-rapida) var(--curva-salida);
+}
+
+.opcion-tamano__radio:checked + .opcion-tamano__etiqueta {
+  background-color: var(--color-rosa-claro);
+}
+
+.opcion-tamano__nombre,
+.opcion-tamano__precio {
+  font-weight: 500;
+  font-size: var(--fs-opcion-tamano);
+  line-height: var(--lh-opcion);
+}
+
+.opcion-tamano__nota {
+  grid-column: 1 / -1;
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--fs-detalle);
+  line-height: var(--lh-detalle);
+}
+
+.opcion-tamano__etiqueta:hover .opcion-tamano__nombre {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+@media (min-width: 64em) {
+  /* Columna 1 con el hueco de 75 px dentro */
+  .opcion-tamano:nth-child(odd) {
+    padding-inline-end: var(--hueco-columnas-carta);
+  }
+
+  /* Fila 1 (1.º y 2.º) con la línea punteada debajo; fila 2 sin línea */
+  .opcion-tamano:nth-child(2) {
+    padding-block-start: 0;
+  }
+
+  .opcion-tamano:nth-child(n + 3) {
+    padding-block-end: 0;
+    border-bottom: 0;
+  }
+}
+
+
+/* ==========================================================================
+   15. OPCIÓN CON CASILLA (.opcion-check) — Carta (toppings)
+   Casilla de 24 px (la compartida del bloque 8; en Figma eran círculos, la
+   desviación 12 dice "casillas") y etiqueta Red Hat 500 20 px azul texto a
+   12 px (Figma ≈ 14). Hover: subrayado de la etiqueta.
+   ========================================================================== */
+
+.opcion-check {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+}
+
+.opcion-check__etiqueta {
+  color: var(--color-azul-texto);
+  font-weight: 500;
+  font-size: var(--fs-opcion);
+  cursor: pointer;
+}
+
+.opcion-check__etiqueta:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+
+/* ==========================================================================
+   16. FILA DE PRECIO (.fila-precio) — Carta (extras)
+   Casilla compartida (bloque 8), nombre a la izquierda y precio a la
+   derecha (Red Hat 500 24 px, azul texto) y línea punteada azul de 2 px
+   debajo (≈ 18 px bajo el texto).
+   .fila-precio--info ("Topping extra +0,90 €", desviación 28): informativa,
+   sin casilla; su nombre se alinea con los demás y va en cursiva para que
+   no parezca una opción.
+   ========================================================================== */
+
+.fila-precio {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  padding-block-end: var(--espacio-s);
+  border-bottom: var(--borde-punteado) dashed var(--color-azul);
+  color: var(--color-azul-texto);
+  font-weight: 500;
+  font-size: var(--fs-fila-precio);
+}
+
+.fila-precio__etiqueta {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--espacio-s);
+  cursor: pointer;
+}
+
+.fila-precio__etiqueta:hover .fila-precio__nombre {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+.fila-precio--info {
+  justify-content: space-between;
+  padding-inline-start: calc(var(--tamano-check) + var(--espacio-xs));
+  font-style: italic;
 }

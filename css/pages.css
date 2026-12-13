@@ -2,11 +2,12 @@
    Vibra Açaí Club · css/pages.css
    Secciones exclusivas de cada página, agrupadas por página con un
    comentario. Cada sección es su propio bloque BEM, sin prefijo de página.
-   - Inicio (parte B de la Fase 4): .hero, .ofrecemos, .flotantes, .bowls,
+   - Inicio (aprobado por Laura): .hero, .ofrecemos, .flotantes,
      .beneficios y .beneficio, .cta-carta, .donde-resumen y .local-resumen,
-     .buena-vibra.
-   - PENDIENTE (parte B, tras la revisión de Inicio): Carta, Club Vibra,
-     Dónde estamos y Legal.
+     .buena-vibra. (.bowls pasó a components.css: lo comparten Inicio y Carta.)
+   - Carta: .crea (titular, introducción, ilustración del paso 1 y resumen
+     con el total), .alergenos y .cta-club.
+   - PENDIENTE: Club Vibra, Dónde estamos y Legal.
    Mobile-first: la base solo evita desbordes (el diseño de móvil y tablet se
    propone en la Fase 5); las medidas de Figma a 1280 px van en
    @media (min-width: 64em).
@@ -203,47 +204,6 @@
     top: 19.0625rem;
     left: 75.39%;
     width: 6.25rem;        /* 100 px */
-  }
-}
-
-
-/* ==========================================================================
-   NUESTROS BOWLS (.bowls)
-   Rosa. Titular naranja de 84 px (excepción consciente, 2,04:1), fila de
-   precios (.precios, components.css), aclaración discreta (no está en Figma,
-   desviación 27) y 5 cards (.card-bowl, components.css) con 24 px de hueco.
-   ========================================================================== */
-
-.bowls__titulo {
-  color: var(--color-naranja);
-}
-
-.bowls .precios {
-  margin-block-start: var(--espacio-m);
-}
-
-.bowls__aclaracion {
-  margin-block-start: var(--espacio-3xs);
-  font-weight: 400;
-  font-size: var(--fs-detalle);
-  line-height: var(--lh-detalle);
-}
-
-.bowls__lista {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: var(--espacio-l) var(--espacio-m);
-  margin-block-start: var(--espacio-m);
-}
-
-@media (min-width: 64em) {
-  .bowls {
-    padding-block-end: var(--espacio-3xl);   /* ≈ 90 px bajo el último texto */
-  }
-
-  .bowls__lista {
-    grid-template-columns: repeat(5, minmax(0, 1fr));   /* ≈ 205 px por columna */
-    margin-block-start: var(--espacio-s);                /* Cards a ≈ 290 px del borde */
   }
 }
 
@@ -543,5 +503,166 @@
      otra variante. */
   .pagina-inicio .newsletter__titulo {
     white-space: nowrap;
+  }
+}
+
+
+/* ##########################################################################
+   CARTA (carta.html)
+   Fondos: rosa (header) → crema (crea y Nuestros bowls, fondo continuo) →
+   rosa (alérgenos) → naranja (CTA) → marrón (pie).
+   Los componentes del formulario (.paso, .opcion-tamano, .opcion-check,
+   .fila-precio) y .bowls--carta están en components.css.
+   ########################################################################## */
+
+
+/* ==========================================================================
+   CREA TU BOWL (.crea)
+   Crema. Titular naranja de 150 px en 2 líneas (sobre crema 3,05:1, texto
+   grande), con interlínea 1 (Figma: 150 px entre líneas; "Crea tu propio" no
+   tiene descendentes, así que la tilde de la Í no choca). Introducción
+   (no está en Figma, aprobada) en texto pequeño. Formulario de 3 pasos y
+   resumen con el total (no está en Figma, desviación 28).
+   ========================================================================== */
+
+.crea__titulo {
+  max-width: min(100%, 7em);   /* Corta tras "propio" (≈ 5,75 em de tinta; con "bowl", ≈ 7,65 em) */
+  color: var(--color-naranja);
+  font-size: var(--fs-hero-pagina);
+  line-height: var(--lh-ajustado);
+}
+
+/* 32 px: deja sitio a la cedilla de "açaí", que baja por debajo de la caja */
+.crea__intro {
+  max-width: 35rem;   /* 560 px */
+  margin-block-start: var(--espacio-l);
+}
+
+.crea__formulario {
+  margin-block-start: var(--espacio-xl);
+}
+
+/* Ilustración del paso 1 (decorativa): solo en escritorio por ahora (Fase 5) */
+.paso__ilustracion {
+  display: none;
+}
+
+/* --- Resumen con el total (sin JS, el output muestra "—") --- */
+.crea__resumen {
+  width: fit-content;
+  max-width: 100%;
+  margin-block-start: var(--espacio-2xl);
+  padding: var(--espacio-m) var(--espacio-l);
+  border-radius: var(--radius-card);
+  background-color: var(--color-rosa-claro);   /* Azul texto sobre rosa claro: 6,23:1 */
+  color: var(--color-azul-texto);
+}
+
+.crea__total {
+  font-weight: 700;
+  font-size: var(--fs-price);
+  line-height: var(--lh-opcion);
+}
+
+.crea__desglose {
+  margin-block-start: var(--espacio-2xs);
+  font-weight: 400;
+  font-size: var(--fs-detalle);
+  line-height: var(--lh-detalle);
+}
+
+@media (min-width: 64em) {
+  .crea {
+    padding-block-end: var(--espacio-2xl);
+  }
+
+  /* Tinta de "Crea tu propio" a ≈ 160 px del borde (Figma 164) */
+  .crea__titulo {
+    margin-block-start: var(--espacio-xl);
+  }
+
+  /* Paso 1: tamaños a la izquierda e ilustración a la derecha, centrada en
+     vertical con los tamaños. La <legend> no entra en la rejilla. */
+  .crea .paso:has(> .paso__ilustracion) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;   /* 1120 − ≈ 182 px de ilustración: caben los 925 px de tamaños */
+  }
+
+  .crea .paso:has(> .paso__ilustracion) > :is(.paso__ayuda, .paso__opciones) {
+    grid-column: 1;
+  }
+
+  .paso__ilustracion {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    width: auto;
+    height: var(--alto-ilustracion-paso);   /* Por alto: el SVG no tiene la composición de Figma */
+    margin-block-start: var(--espacio-l);    /* El mismo margen que la lista */
+  }
+}
+
+
+/* ==========================================================================
+   ALÉRGENOS (.alergenos)
+   Rosa, ≈ 360 px de alto con el contenido centrado en vertical: icono en
+   círculo crema (.icono-circulo--crema) y, a 32 px (Figma ≈ 35), el
+   titular naranja de 44 px (excepción consciente E1, 2,04:1) y el texto
+   en azul texto (4,62:1).
+   ========================================================================== */
+
+.alergenos__contenedor {
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-m);
+}
+
+.alergenos__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-alergenos-titulo);
+}
+
+.alergenos__texto p {
+  max-width: 29.375rem;   /* 470 px: 2 líneas como en Figma */
+  margin-block-start: var(--espacio-2xs);
+}
+
+@media (min-width: 64em) {
+  .alergenos {
+    display: grid;
+    align-content: center;
+    min-height: var(--alto-alergenos);
+  }
+
+  .alergenos__contenedor {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-l);
+  }
+}
+
+
+/* ==========================================================================
+   CTA CLUB (.cta-club)
+   Naranja, ≈ 420 px. "Únete al Club Vibra" crema centrado, 110 px (3,05:1,
+   texto grande), y el botón azul normal centrado a 16 px.
+   ========================================================================== */
+
+.cta-club__contenedor {
+  display: grid;
+  justify-items: center;
+  gap: var(--espacio-s);
+  text-align: center;
+}
+
+.cta-club__titulo {
+  font-size: var(--fs-cta);
+}
+
+@media (min-width: 64em) {
+  /* Tinta a ≈ 114 px del borde (con el relleno general) y 420 px de alto */
+  .cta-club {
+    min-height: var(--alto-cta-club);
   }
 }

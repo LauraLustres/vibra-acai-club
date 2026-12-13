@@ -127,7 +127,17 @@
   --fs-beneficio-titulo: 1rem;                            /*  16 px: Red Hat 700 */
   --fs-pin: 1.1875rem;                                    /*  19 px en negrita 700 = texto grande (≥ 18,66 px) */
 
-  --lh-ajustado: 1;          /* Titulares de varias líneas sin tildes (Te ofrecemos) */  --lh-titular-amplio: 1.5;    /* "Nuestra buena vibra": 127 px entre líneas con 84 px de letra */
+  /* Tamaños de Carta (y reutilizables), a 1280 px */
+  --fs-hero-pagina: clamp(3rem, 11.71875vw, 9.375rem);    /* 150 px: titular de Carta (y hero de Club) */
+  --fs-paso-titulo: clamp(1.75rem, 3.125vw, 2.5rem);      /*  40 px: "Elige el tamaño"… */
+  --fs-paso-numero: 1.75rem;                              /*  28 px; nunca < 24 px: crema sobre azul (4,01:1) */
+  --fs-opcion-tamano: clamp(1.25rem, 2.34375vw, 1.875rem);/*  30 px: "Pequeño … 4,50 €" (Red Hat 500) */
+  --fs-opcion: 1.25rem;                                   /*  20 px: toppings */
+  --fs-fila-precio: 1.5rem;                               /*  24 px: extras */
+  --fs-alergenos-titulo: clamp(1.75rem, 3.4375vw, 2.75rem); /* 44 px */
+
+  --lh-ajustado: 1;          /* Titulares de varias líneas sin tildes (Te ofrecemos) */
+  --lh-opcion: 1.2;          /* Nombre y precio de los tamaños */  --lh-titular-amplio: 1.5;    /* "Nuestra buena vibra": 127 px entre líneas con 84 px de letra */
   --lh-detalle: 1.4667;      /* 22 px de interlínea con 15 px */
 
   /* ------------------------------------------------------------------------
@@ -211,6 +221,19 @@
   --tamano-pin: 1.75rem;                  /* 28 px */
   --alto-hero-video: 40rem;               /* 640 px */
   --alto-ilustracion-cta: 26.25rem;       /* 420 px: alto de tinta de la ilustración del CTA de Inicio */
+
+  /* Carta */
+  --ancho-paso-numero: 3.75rem;           /* 60 px: insignia del paso */
+  --alto-paso-numero: 3rem;               /* 48 px */
+  --radius-organico: 50% 45% 55% 40% / 55% 50% 50% 45%;   /* Forma orgánica de la insignia */
+  --tamano-radio: 1.5rem;                 /* 24 px: radio propio de los tamaños */
+  --tamano-marca: 0.75rem;                /* 12 px: punto del radio y check de las casillas */
+  --ancho-columna-carta: 26.5625rem;      /* 425 px: columnas de tamaños y extras */
+  --hueco-columnas-carta: 4.6875rem;      /*  75 px entre esas dos columnas */
+  --ancho-columna-topping: 20.625rem;     /* 330 px: paso de las columnas de toppings */
+  --alto-ilustracion-paso: 12.9375rem;    /* 207 px: ilustración del paso 1 (por alto) */
+  --alto-alergenos: 22.5rem;              /* 360 px: sección de alérgenos */
+  --alto-cta-club: 26.25rem;              /* 420 px: CTA "Únete al Club Vibra" de Carta */
 
   /* ------------------------------------------------------------------------
      11. Franja animada y pie
