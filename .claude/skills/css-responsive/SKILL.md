@@ -10,17 +10,18 @@ description: Arquitectura del CSS (archivos, orden, nomenclatura BEM y variables
 | Archivo | Contenido |
 |---|---|
 | `tokens.css` | Solo variables `:root`: colores, fuentes, escala, espacios, radios, sombras, duraciones y `@font-face` |
-| `base.css` | Reset mínimo, `html`/`body`, tipografía base, enlaces, foco, `.skip-link`, `.visually-hidden` y `prefers-reduced-motion` global |
-| `layout.css` | `.container` (1120 px), secciones, rejillas y fondos (`.section--rosa`, `.section--crema`…) |
-| `components.css` | Un bloque comentado por componente: header, nav, menú móvil, footer, botón, card de bowl, paso, fila de precio, columnas con icono, formulario, galería, CTA, acordeón, franja, mapa y tarjeta de socio |
-| `pages.css` | Lo exclusivo de una página, con prefijo de página (`.inicio-…`, `.carta-…`, `.club-…`, `.donde-…`, `.legal-…`) |
+| `base.css` | Reset mínimo, `html`/`body`, tipografía base, enlaces, foco, `.skip-link`, `.visually-hidden`, pantalla de carga (`.carga`, oculta salvo con `html[data-carga="activa"]`) y `prefers-reduced-motion` global |
+| `layout.css` | `.contenedor` (1120 px), `.seccion` y sus fondos (`.seccion--rosa`, `.seccion--crema`, `.seccion--azul`, `.seccion--naranja`), y rejillas genéricas |
+| `components.css` | Un bloque comentado por componente, con los nombres de bloque del HTML: `.cabecera` y `.menu` (header, nav y menú móvil), `.pie` (footer), `.boton`, `.card-bowl`, `.paso`, `.precios` y `.fila-precio`, `.icono-circulo`, `.formulario`, `.newsletter`, `.galeria`, `.faq`, `.franja` y `.opcion-check` / `.opcion-tamano` |
+| `pages.css` | Las secciones exclusivas de una página, agrupadas por página con un comentario. Cada sección es su propio bloque BEM, sin prefijo de página (`.hero`, `.ofrecemos`, `.beneficios`, `.buena-vibra` en Inicio; `.crea`, `.alergenos`, `.cta-club` en Carta; `.hero-club`, `.tarjeta-socio`, `.ventajas`, `.como-funciona` en Club; `.hero-donde`, `.locales`, `.contacto` en Dónde; `.hero-legal`, `.legal` en Legal). Si una regla depende de la página, se usa la clase del `<body>` (`.pagina-inicio`, `.pagina-carta`, `.pagina-club`, `.pagina-donde`, `.pagina-legal`) |
 | `utilities.css` | Pocas utilidades, solo si se usan en más de una página |
 
 - No se usa `@import`, que encadena descargas: cada archivo se enlaza con su `<link>`.
 - Cada archivo empieza con un comentario que explica qué contiene.
 
 ## 2. Nomenclatura y estilo
-- **BEM:** `.bloque`, `.bloque__elemento` y `.bloque--modificador`, con nombres en español y sin tildes (`.card-bowl__precio`, `.boton--acento`, `.paso__numero`).
+- **BEM:** `.bloque`, `.bloque__elemento` y `.bloque--modificador`, con nombres en español y sin tildes (`.card-bowl__nombre`, `.boton--acento`, `.paso__numero`). Los nombres los fija el HTML de la Fase 3: el CSS los usa tal cual (`.contenedor`, `.seccion--rosa`, `.cabecera`, `.pie`…) y no inventa equivalentes en inglés.
+- **Excepciones fijadas por el HTML:** `.skip-link` y `.visually-hidden` (nombres estándar) y `.pin-numero`.
 - **Estados:** `.is-open`, `.is-visible`, `.is-active` (los pone JS) y `[aria-expanded="true"]`, `[aria-current="page"]` (los pone el HTML).
 - Sin `!important`, salvo en el bloque de movimiento reducido. Sin selectores de id para dar estilo. Especificidad baja (una o dos clases).
 - **Unidades:** `rem` para tipografía y espacios, `%`, `fr` o `min()`/`clamp()` para anchos y `px` solo para bordes y sombras.

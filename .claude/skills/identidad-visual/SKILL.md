@@ -41,7 +41,7 @@ Mínimos de AA: 4,5:1 para texto pequeño y 3:1 para texto grande.
 | Blanco / naranja | 3,75 | Solo texto grande |
 | Naranja / crema | 3,05 | Solo texto grande |
 | Crema / naranja | 3,05 | Solo texto grande |
-| Naranja / marrón | 3,00 | Solo texto grande (justo en el límite) |
+| Naranja / marrón | 2,996 | ✗ Ningún texto: no llega a 3:1 (antes se redondeaba a 3,00). Solo se usa en "VIBRA AÇAÍ CLUB" del footer (`.pie__marca`), que es un **logotipo** (excepción de WCAG 1.4.3) y lleva `aria-hidden` |
 | Azul / rosa | 2,68 | ✗ Ningún texto |
 | Naranja / rosa | 2,04 | ⚠️ **Pendiente: Fase 4** |
 | Azul / naranja | 1,32 | ✗ Ningún texto |
@@ -72,20 +72,23 @@ Alojadas en `assets/fonts/` (ver [recursos-rendimiento](../recursos-rendimiento/
 
 ## 3. Botones (píldora)
 
-| Variante | Fondo / texto | Alto |
-|---|---|---|
-| Primario | Azul `#5B6DB0` / crema | 48 px |
-| Acento | Naranja / crema | 48 px |
-| Secundario | Transparente con borde azul / azul | 48 px |
-| Pequeño ("CÓMO LLEGAR") | Azul texto `#3C4A7D` / crema | 40 px |
-| Sobre fondo oscuro | Crema / marrón | 48 px |
+Medidas tomadas de las **páginas** de Figma a 1280 px (decisión de Laura en la Fase 4). La guía de estilo dibuja botones más pequeños (48 / 40 px de alto y texto en Red Hat), pero mandan las páginas.
 
-- Texto en Anton mayúsculas, como en las páginas de Figma. La guía los muestra en Red Hat, pero manda la página.
+| Variante | Fondo / texto | Alto | Texto |
+|---|---|---|---|
+| Primario | Azul `#5B6DB0` / crema | ≈ 60 px (Figma: 56–62) | Anton ≥ 24 px (Figma: ≈ 24–28) → texto grande, 4,01:1 |
+| Acento | Naranja / crema | ≈ 60 px | Anton ≥ 24 px → texto grande, 3,05:1 |
+| Secundario | Transparente con borde azul / azul | ≈ 60 px | Anton ≥ 24 px; solo sobre crema (4,01:1) |
+| Pequeño ("CÓMO LLEGAR") | Azul texto `#3C4A7D` / crema | ≈ 47 px | Anton ≈ 20 px → texto pequeño, 6,92:1 |
+| Sobre fondo oscuro | Crema / marrón | ≈ 60 px | Anton ≥ 24 px, 9,13:1 |
+
+- Texto en Anton mayúsculas, como en las páginas de Figma.
+- El texto de los botones normales no baja nunca de 24 px: si bajara, crema sobre azul (4,01) y crema sobre naranja (3,05) dejarían de cumplir.
 - Radio `999px`.
 - Si el texto del botón mide menos de 24 px, el contraste crema sobre azul (4,01) no basta: el **botón pequeño** usa `--color-azul-texto` (`#3C4A7D`) de fondo (crema sobre `#3C4A7D`: 6,92:1).
 - **Hover:** fondo un 8 % más oscuro (`color-mix(in srgb, <color> 92%, black)`) y giro de −4° (`transform: rotate(-4deg)`, sin giro con movimiento reducido).
 - **Foco:** `outline: 3px solid` del color de texto de la sección, con `outline-offset: 4px`.
-- Altura mínima táctil de 40 px.
+- Altura mínima táctil de 40 px (todas las variantes la superan).
 
 ## 4. Navegación y estado activo
 

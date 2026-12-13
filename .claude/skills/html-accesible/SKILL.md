@@ -32,6 +32,7 @@ Cada página:
 | Carta | "Crea tu propio bowl de açaí" |
 | Club Vibra | "Únete al Club Vibra" |
 | Dónde estamos | "Dónde estamos" |
+| Legal | "Información legal" |
 
 - Cada sección es un `<section>` con `aria-labelledby` apuntando a su `<h2>`.
 - Menú: en Figma se ve Dónde estamos | logo | Club Vibra | Carta. **En el HTML el logo va primero** (`index.html`, `alt="Vibra Açaí Club, ir a inicio"`), después el botón del menú móvil y la lista `#menu-movil` con Dónde estamos (`donde-estamos.html`), Club Vibra (`club-vibra.html`) y Carta (`carta.html`) (decisión de Laura en la Fase 3: patrón habitual, orden de tabulación lógico y menú móvil más simple). Página actual con `aria-current="page"`; en Inicio, ninguna.
