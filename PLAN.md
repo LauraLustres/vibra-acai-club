@@ -13,7 +13,7 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 | 2 | Entorno, Git y documentación | `fase-2-entorno` | ✅ Completada | [LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1) |
 | 3 | Recursos y estructura HTML | `fase-3-html` | ✅ Completada | [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) |
 | 4 | CSS | `fase-4-css` | ✅ Completada | [LauraLustres/vibra-acai-club#3](https://github.com/LauraLustres/vibra-acai-club/pull/3) |
-| 5 | Responsive | `fase-5-responsive` | 🔄 En curso | — |
+| 5 | Responsive | `fase-5-responsive` | 👀 En revisión (PR abierto) | — |
 | 6 | JavaScript e interacciones | `fase-6-javascript` | ⏳ Pendiente | — |
 | 7 | Revisión | `fase-7-revision` | ⏳ Pendiente | — |
 | 8 | Documentación y entrega | `fase-8-entrega` | ⏳ Pendiente | — |
@@ -1069,6 +1069,13 @@ Por el modo de ahorro que pidió Laura, la sesión principal aplicó directament
 ### Registro
 - Laura aprobó el resto del PR de la Fase 4 (desviaciones 46 y 47, "Información legal" y el estilo de Legal) con un "ok" general y lo fusionó.
 - Flotantes: ya agrupados alrededor del titular en la Fase 4 (commit tras el prompt 5); en esta fase se revisa su visibilidad entre 1024 y 1279 px.
+
+- Laura aprobó la propuesta de responsive (prompt: "si").
+- Sesión principal (sin subagentes, por el modo ahorro): menú móvil maquetado en `components.css` (bloque 19; se activa cuando menu.js quite `hidden` al botón y cambie `aria-expanded`).
+- Sesión principal: bloque "Fase 5 — Responsive" al final de `pages.css` (botones a todo el ancho, vídeo 4:5, beneficios en 1 columna, toppings en 2 y footer en 1 columna en móvil; bowls en 2, beneficios 3 + 2, tamaños en 2, Club en 3 y locales en 2 en tablet).
+- Tokens: `--alto-cabecera-movil`, `--fs-menu-movil` y márgenes laterales de 20 / 40 / 80 px aprobados.
+- 🔍 Comprobado a 320, 375, 768, 1024 y 1280 px en las 5 páginas: sin scroll horizontal, sin titulares cortados y campos de al menos 44 px de alto. Menú simulado abierto y cerrado a 375 px.
+- Capturas a 375 px en `docs/revisiones/fase-5/`.
 
 ## Desviaciones de Figma
 

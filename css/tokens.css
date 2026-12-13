@@ -186,8 +186,8 @@
      7. Rejilla y márgenes laterales
      ------------------------------------------------------------------------ */
   --ancho-contenedor: 70rem;              /* 1120 px */
-  --gutter: 1.25rem;                      /* Provisional, se decide en la Fase 5 */
-  --gutter-cabecera: var(--gutter);       /* Provisional, se decide en la Fase 5 */
+  --gutter: 1.25rem;                      /* Aprobado en la Fase 5 */
+  --gutter-cabecera: var(--gutter);       /* Aprobado en la Fase 5 */
 
   /* ------------------------------------------------------------------------
      8. Radios, bordes y foco
@@ -209,7 +209,9 @@
   /* ------------------------------------------------------------------------
      9. Cabecera (medidas de Figma a 1280 px en los valores de escritorio)
      ------------------------------------------------------------------------ */
-  --alto-logo-cabecera: 4.5rem;           /* Provisional en móvil (Fase 5) */
+  --alto-logo-cabecera: 4.5rem;           /* 72 px en móvil y tablet (Fase 5) */
+  --alto-cabecera-movil: 6.25rem;         /* Alto del header con la hamburguesa: el panel del menú empieza debajo */
+  --fs-menu-movil: clamp(2.5rem, 10vw, 3.5rem); /* Enlaces del panel del menú móvil */
   --alto-cabecera: 12.5rem;               /* Provisional en móvil: logo + menú en 2 filas */
   --ancho-pildora-menu: 8.625rem;         /* 138 px: píldora "Carta" en escritorio */
   --alto-pildora-menu: 3.8125rem;         /*  61 px */
@@ -309,7 +311,7 @@
 /* Tablet: provisional hasta la Fase 5 */
 @media (min-width: 48em) {
   :root {
-    --gutter: 2.5rem;                     /* Provisional, se decide en la Fase 5 */
+    --gutter: 2.5rem;                     /* Aprobado en la Fase 5 */
     --alto-cabecera: 9.75rem;             /* Provisional: logo + menú en 1 fila */
   }
 }
