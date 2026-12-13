@@ -48,8 +48,6 @@ Los iconos 🤖 son solo la figura, en naranja `#DE593E`, en una caja de 48 × 4
 | `arco-verde.svg` | Enmascarar-grupo-16.svg | 459 × 189 (viewBox) | 1,7 KB | Decoración (arco) |
 | `circulo-verde.svg` | Trazado-50.svg | 95.603 × 91.95 (viewBox) | 3,5 KB | Decoración (círculo orgánico) |
 | `forma-verde-esquina.webp` | Grupo-234.png | 345 × 341 | 2,1 KB | Decoración de esquina |
-| `bowl-vegano-azul.webp` | Enmascarar-grupo-17.png | 632 × 802 | 16,0 KB | Sin uso previsto (no está en Figma; opcional) |
-| `bowl-vegano-naranja.webp` | Enmascarar-grupo-17-1.png | 632 × 802 | 18,1 KB | Sin uso previsto (no está en Figma; opcional) |
 
 ## Fotografías (`assets/img/`)
 | Archivo | Original | Tamaño (px) | Peso | Uso |
@@ -102,6 +100,14 @@ Origen: <https://github.com/google/fonts> (`ofl/anton` y `ofl/redhatdisplay`). S
 | `red-hat-display-400-italic.woff2` | RedHatDisplay-Italic[wght].ttf | — | 13,5 KB | Red Hat Display 400 cursiva: nutrientes |
 | `OFL-Anton.txt` | OFL.txt (ofl/anton) | — | 4,5 KB | Licencia SIL Open Font License de Anton |
 | `OFL-RedHatDisplay.txt` | OFL.txt (ofl/redhatdisplay) | — | 4,4 KB | Licencia SIL Open Font License de Red Hat Display |
+
+## Recursos eliminados
+| Archivo | Original | Motivo | Fase |
+|---|---|---|---|
+| `illustrations/bowl-vegano-azul.webp` | Enmascarar-grupo-17.png (632 × 802, 16,0 KB) | No tiene uso en el diseño de Figma. Eliminado por decisión de Laura tras revisar la parte A | 3 |
+| `illustrations/bowl-vegano-naranja.webp` | Enmascarar-grupo-17-1.png (632 × 802, 18,1 KB) | Ídem | 3 |
+
+Siguen disponibles en el zip original de recursos y en el historial de Git, por si hicieran falta.
 
 ## Recursos que no hay
 | Recurso | Situación |
