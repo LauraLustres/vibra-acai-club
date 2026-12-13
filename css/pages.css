@@ -10,7 +10,7 @@
    - Club Vibra: .hero-club y .tarjeta-socio, .ventajas y .ventaja,
      .como-funciona y .paso-club, y el relleno de .faq.
    - Dónde estamos: .hero-donde, .locales, .contacto y el relleno de .galeria.
-   - PENDIENTE: Legal.
+   - Legal: .hero-legal y .legal (sin frame en Figma: propuesta).
    Mobile-first: la base solo evita desbordes (el diseño de móvil y tablet se
    propone en la Fase 5); las medidas de Figma a 1280 px van en
    @media (min-width: 64em).
@@ -1089,5 +1089,108 @@
 @media (min-width: 64em) {
   .pagina-donde .galeria {
     padding-block: var(--espacio-2xl);
+  }
+}
+
+
+/* ##########################################################################
+   LEGAL (legal.html)
+   💡 Sin frame en Figma: propuesta de la sesión principal para Laura, con
+   los componentes y tokens de las demás páginas. Fondos: rosa (hero) →
+   crema (contenido) → marrón (pie).
+   ########################################################################## */
+
+
+/* ==========================================================================
+   HERO DE LEGAL (.hero-legal)
+   Rosa. Titular de 84 px centrado; intro de 20 px en azul texto (4,62:1)
+   de ≈ 640 px; índice de anclas en una fila centrada que envuelve.
+   ⚠️ Titular naranja sobre rosa (2,04:1): pendiente de que Laura lo incluya
+   en la excepción E1. El color está SOLO en la regla .hero-legal__titulo;
+   la alternativa es var(--color-azul-texto) (4,62:1).
+   ========================================================================== */
+
+.hero-legal {
+  text-align: center;
+}
+
+.hero-legal__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-h2);   /* Es un h1: base.css le daría --fs-display */
+}
+
+.hero-legal__intro {
+  max-width: var(--ancho-intro-legal);
+  margin: var(--espacio-m) auto 0;
+  font-size: var(--fs-intro-hero);
+}
+
+/* La lista del índice no tiene clase: se le quitan aquí viñetas y sangría */
+.hero-legal__indice ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-2xs) var(--espacio-l);
+  margin-block-start: var(--espacio-l);
+  padding: 0;
+  list-style: none;
+}
+
+/* Siempre subrayados (1.4.1); el hover solo engrosa el subrayado: el
+   naranja no llega a 4,5:1 sobre rosa */
+.hero-legal__indice a {
+  font-weight: 700;
+  font-size: var(--fs-intro-hero);
+}
+
+.hero-legal__indice a:hover {
+  text-decoration-thickness: var(--grosor-subrayado);
+}
+
+@media (min-width: 64em) {
+  .hero-legal {
+    padding-block-end: var(--espacio-seccion-medio);
+  }
+}
+
+
+/* ==========================================================================
+   CONTENIDO LEGAL (.legal y .legal__apartado)
+   Crema. Columna de lectura de 720 px centrada en el contenedor (💡 mía:
+   el hero y el índice van centrados, y así la columna queda en el mismo
+   eje; el texto se alinea a la izquierda). Títulos en Anton 44 px naranja
+   (sobre crema, 3,05:1, texto grande); párrafos en azul texto con
+   interlínea 1,6 y 16 px entre ellos. Entre apartados, línea discontinua
+   de 2 px en azul texto con 48 px de aire a cada lado (como el FAQ de Club).
+   Las anclas ya quedan bajo el header gracias a scroll-padding-top (base.css).
+   ========================================================================== */
+
+.legal {
+  max-width: var(--ancho-lectura);
+}
+
+.legal__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-alergenos-titulo);
+}
+
+.legal__apartado p {
+  margin-block-start: var(--espacio-s);
+  line-height: var(--lh-lectura);
+}
+
+.legal__titulo + p {
+  margin-block-start: var(--espacio-m);
+}
+
+.legal__apartado + .legal__apartado {
+  margin-block-start: var(--espacio-xl);
+  padding-block-start: var(--espacio-xl);
+  border-top: var(--borde-punteado) dashed var(--color-azul-texto);
+}
+
+@media (min-width: 64em) {
+  .pagina-legal .seccion--crema {
+    padding-block: var(--espacio-seccion-corto);
   }
 }

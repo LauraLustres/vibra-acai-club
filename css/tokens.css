@@ -91,6 +91,7 @@
 
   --lh-titular: 1.1;  /* ≥ 1 para que no se corten la Ç ni las tildes */
   --lh-texto: 1.5;
+  --lh-lectura: 1.6;   /* Textos largos de lectura (Legal) */
 
   /* ------------------------------------------------------------------------
      5. Escala tipográfica (Figma a 1280 px → clamp() fluido)
@@ -270,6 +271,10 @@
   --ancho-columna-local: 23.75rem;        /* 380 px */
   --alto-input-contacto: 3.625rem;        /*  58 px */
   --alto-textarea: 8.25rem;               /* 132 px */
+
+  /* Legal (sin frame en Figma: propuesta) */
+  --ancho-lectura: 45rem;                 /* 720 px: columna de lectura */
+  --ancho-intro-legal: 40rem;             /* 640 px */
 
   /* ------------------------------------------------------------------------
      11. Franja animada y pie
