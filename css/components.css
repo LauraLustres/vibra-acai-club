@@ -716,6 +716,33 @@
   margin: 0;
 }
 
+/* Errores y estado de forms.js (Fase 6). Mismo color que el texto del
+   formulario (azul texto, AA sobre crema y rosa); el error no depende solo
+   del color: lleva texto y el campo un borde más grueso. */
+.formulario__campo--check {
+  flex-wrap: wrap;
+}
+
+.formulario__error {
+  flex-basis: 100%;
+  margin-block-start: var(--espacio-2xs);
+  font-weight: 700;
+}
+
+.formulario__error::before {
+  content: "⚠ ";
+  content: "⚠ " / "";   /* Decorativo: no se lee */
+}
+
+.formulario__input[aria-invalid="true"],
+.formulario__check[aria-invalid="true"] {
+  box-shadow: 0 0 0 2px var(--color-azul-texto);
+}
+
+.formulario__estado:not(:empty) {
+  font-weight: 700;
+}
+
 /* El botón de envío va algo más separado (≈ 31 px en Figma) */
 .formulario .boton {
   margin-block-start: var(--espacio-l);
