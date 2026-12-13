@@ -68,19 +68,42 @@ Se completará en la Fase 8.
 
 ## Comparación con el proyecto manual
 
-Se completará en la Fase 8.
+Respuestas escritas por Laura Lustres. Se completará en la Fase 8.
 
-1. *Pregunta 1 de la PEC (pendiente de copiar el enunciado)*
-2. *Pregunta 2 de la PEC (pendiente de copiar el enunciado)*
-3. *Pregunta 3 de la PEC (pendiente de copiar el enunciado)*
-4. *Pregunta 4 de la PEC (pendiente de copiar el enunciado)*
-5. *Pregunta 5 de la PEC (pendiente de copiar el enunciado)*
+1. **¿Qué ha sido más rápido con IA?**
+   Se completará en la Fase 8.
+2. **¿Qué ha sido más difícil de controlar?**
+   Se completará en la Fase 8.
+3. **¿Qué partes del código has tenido que corregir?**
+   Se completará en la Fase 8.
+4. **¿Qué resultado visual es más fiel al diseño de la PEC 3?**
+   Se completará en la Fase 8.
+5. **¿Qué has aprendido al comparar ambos procesos?**
+   Se completará en la Fase 8.
+
+## Requisitos de la PEC
+
+Se marca cada requisito cuando está terminado y revisado.
+
+- [ ] 4 páginas navegables
+- [ ] Header y footer
+- [ ] Responsive
+- [ ] JavaScript
+- [ ] Código revisado
+- [ ] README
+- [ ] Comparación
+- [x] Git con .gitignore y .gitattributes (Fase 2)
+- [ ] PLAN.md (iniciado en la Fase 2; se completa en cada fase)
+- [x] Agentes (Fase 2, en `.claude/agents/`)
+- [x] Skills (Fase 2, en `.claude/skills/`)
+- [x] Enlace al Figma
 
 ## Créditos
 
 - **Diseño y dirección:** Laura Lustres. Design by Laura Lustres.
 - **Desarrollo con IA:** Claude Code (Anthropic).
 - **Marca, fotografías, vídeo e ilustraciones originales:** Vibra Açaí Club (vibracaiclub.com). Se usan con fines académicos.
+- **Proyecto académico sin ánimo de lucro** (PEC 6). **No es la web oficial de Vibra Açaí Club**; la web oficial es <https://vibracaiclub.com/>.
 - **Tipografías:** Anton y Red Hat Display (SIL Open Font License).
 
 > Se completará en la Fase 8.
