@@ -1478,3 +1478,23 @@
     font-size: var(--fs-menu-movil);
   }
 }
+
+
+/* ==========================================================================
+   20. PALABRAS ENMASCARADAS (Fase 6) — reveal.js y hero.js
+   Solo existen si JS parte el titular. Cada palabra recorta su interior,
+   que sube desde abajo. El pequeño relleno evita cortar tildes y rabos.
+   ========================================================================== */
+
+.palabra {
+  display: inline-block;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  overflow: hidden;   /* Respaldo para navegadores sin overflow: clip */
+  overflow: clip;
+  vertical-align: top;
+}
+
+.palabra__interior {
+  display: inline-block;
+}
