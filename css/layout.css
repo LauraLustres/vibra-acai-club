@@ -1,5 +1,58 @@
 /* ==========================================================================
    Vibra Açaí Club · css/layout.css
-   Contenedor (1120 px), secciones y fondos por sección, cabecera, menú, pie y rejillas.
-   Se escribe en la Fase 4 (estilista-css). Vacío en la Fase 3.
+   Contenedor (1120 px con margen lateral --gutter), secciones y sus fondos
+   (.seccion--rosa, --crema, --azul, --naranja) con el color de texto y de
+   foco que corresponde a cada fondo.
+   La cabecera, el menú y el pie están en components.css.
+   Fase 4 (estilista-css), parte A.
    ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Contenedor: 1120 px como máximo y margen lateral --gutter
+   (80 px en escritorio; en móvil y tablet, provisional hasta la Fase 5)
+   -------------------------------------------------------------------------- */
+.contenedor {
+  width: min(100% - 2 * var(--gutter), var(--ancho-contenedor));
+  margin-inline: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Secciones
+   -------------------------------------------------------------------------- */
+.seccion {
+  padding-block: var(--espacio-seccion);
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Fondos por sección
+   Rosa y crema: texto azul texto (4,62 y 6,92:1) y foco azul texto (heredados).
+   Azul: texto pequeño en blanco (4,93:1) y titulares h2 en crema (texto grande,
+   4,01:1). Naranja: crema (3,05:1, solo texto grande). En los fondos oscuros
+   el foco pasa a crema (≥ 3:1 como contraste de no-texto).
+   -------------------------------------------------------------------------- */
+.seccion--rosa {
+  background-color: var(--color-rosa);
+}
+
+.seccion--crema {
+  background-color: var(--color-crema);
+}
+
+.seccion--azul {
+  --color-foco: var(--color-crema);
+  background-color: var(--color-azul);
+  color: var(--color-blanco);
+}
+
+.seccion--azul :where(h2) {
+  color: var(--color-crema);
+}
+
+.seccion--naranja {
+  --color-foco: var(--color-crema);
+  background-color: var(--color-naranja);
+  color: var(--color-crema);
+}

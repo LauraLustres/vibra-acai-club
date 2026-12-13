@@ -6,7 +6,8 @@
   <title>Vibra Açaí Club · Bowls de açaí en A Coruña</title>
   <meta name="description" content="Vibra Açaí Club: bowls de açaí frescos en A Coruña. Conoce nuestros bowls, la carta, el Club Vibra y nuestros dos locales.">
   <link rel="icon" href="assets/logo/logo-vibra.svg" type="image/svg+xml">
-  <!-- Fase 4: precarga de las fuentes (Anton y Red Hat Display 500) junto con los @font-face de tokens.css -->
+  <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/red-hat-display-500.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Fase 6: script en línea mínimo que pone la clase "js" y data-carga="activa" en <html> (pantalla de carga) -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -223,13 +224,16 @@
         <li class="galeria__item"><img class="galeria__imagen" src="assets/img/brioche-vibra.webp" alt="Dos manos sostienen un brioche relleno con el envoltorio de Vibra" width="960" height="878" loading="lazy" decoding="async"></li>
         <li class="galeria__item"><img class="galeria__imagen" src="assets/img/local-interior.webp" alt="Interior del local con mesa larga de madera, taburetes y estantería circular" width="1125" height="753" loading="lazy" decoding="async"></li>
         </ul>
-        <a class="boton galeria__boton" href="https://www.instagram.com/vibracaiclub/" target="_blank" rel="noopener">@vibracaiclub<span class="visually-hidden"> en Instagram</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+        <a class="boton boton--compacto galeria__boton" href="https://www.instagram.com/vibracaiclub/" target="_blank" rel="noopener">@vibracaiclub<span class="visually-hidden"> en Instagram</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
       </div>
     </section>
 
+    <!-- Franja animada: 4 copias idénticas (2 + 2) para que el desplazamiento del −50 % no deje hueco en pantallas anchas. Solo la primera se lee; las otras 3 son decorativas (aria-hidden). -->
     <div class="franja" data-franja>
       <div class="franja__pista">
         <p class="franja__texto">Cuando tú quieras · Vibra · Cuando tú quieras · Vibra ·</p>
+        <p class="franja__texto" aria-hidden="true">Cuando tú quieras · Vibra · Cuando tú quieras · Vibra ·</p>
+        <p class="franja__texto" aria-hidden="true">Cuando tú quieras · Vibra · Cuando tú quieras · Vibra ·</p>
         <p class="franja__texto" aria-hidden="true">Cuando tú quieras · Vibra · Cuando tú quieras · Vibra ·</p>
       </div>
     </div>

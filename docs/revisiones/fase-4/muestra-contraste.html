@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Muestra de contraste · Fase 4 · Vibra Açaí Club</title>
+  <style>
+    /* ===== Fuentes del proyecto ===== */
+    @font-face {
+      font-family: "Anton";
+      src: url("../../../assets/fonts/anton-400.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Red Hat Display";
+      src: url("../../../assets/fonts/red-hat-display-400.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Red Hat Display";
+      src: url("../../../assets/fonts/red-hat-display-500.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Red Hat Display";
+      src: url("../../../assets/fonts/red-hat-display-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+
+    /* ===== Base (página de revisión interna: hex directos) ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: #EBE7E3; }
+    body {
+      margin: 0;
+      background: #EBE7E3;
+      color: #3C4A7D;
+      font-family: "Red Hat Display", system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .contenedor {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 80px;
+    }
+    h1, h2, h3 {
+      font-family: "Anton", Impact, sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin: 0;
+    }
+    h1 { font-size: 64px; margin: 64px 0 16px; }
+    h2 { font-size: 44px; margin: 0 0 12px; }
+    h3 { font-size: 24px; margin: 40px 0 8px; }
+    p { margin: 0 0 12px; }
+    .intro { max-width: 900px; }
+    .intro ul { margin: 0 0 12px; padding-left: 24px; }
+
+    .caso { padding: 64px 0 24px; border-top: 2px solid #3C4A7D; margin-top: 64px; }
+    .caso:first-of-type { margin-top: 48px; }
+    .ratios-caso {
+      display: flex; gap: 32px; flex-wrap: wrap;
+      font-size: 16px; margin: 8px 0 16px;
+    }
+    .nota { font-size: 16px; max-width: 900px; }
+
+    /* Etiquetas y líneas de ratio: siempre sobre crema */
+    .etiqueta {
+      font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      margin: 16px 0 6px;
+    }
+    .muestra-color {
+      display: inline-block; width: 14px; height: 14px;
+      border: 1px solid #3C4A7D; border-radius: 50%;
+      vertical-align: -1px; margin-right: 6px;
+    }
+    .ratio { font-size: 16px; margin: 6px 0 0; }
+    .ratio strong { font-weight: 700; }
+    .cumple::before { content: "✓ "; }
+    .no-cumple::before { content: "✗ "; }
+
+    /* ===== Caso 1: bandas rosas a todo el ancho ===== */
+    .banda-rosa {
+      background: #DFB2CF;
+      width: 100%;
+      padding: 32px 80px;
+    }
+    .banda-rosa .titular-wrap { max-width: 1120px; margin: 0 auto; }
+    .titular {
+      font-family: "Anton", Impact, sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin: 0;
+    }
+    .naranja-a { color: #DE593E; }
+    .naranja-b { color: #BC3A20; }
+    .t-172 { font-size: 172px; }
+    .t-84 { font-size: 84px; }
+    .t-76 { font-size: 76px; }
+    .t-150 { font-size: 150px; max-width: 700px; }
+    .t-192 { font-size: 192px; text-align: center; white-space: nowrap; margin-inline: -40px; }
+    .t-96 { font-size: 96px; }
+    .t-40 { font-size: 40px; }
+    .fila-ratio { max-width: 1280px; margin: 0 auto; padding: 0 80px; }
+
+    /* ===== Columnas lado a lado (casos 2 y 3) ===== */
+    .dos-columnas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    /* ===== Caso 2: barra de header rosa ===== */
+    .header-rosa {
+      background: #DFB2CF;
+      height: 120px;
+      display: flex; align-items: center; justify-content: center; gap: 40px;
+      padding: 0 24px;
+    }
+    .enlace-menu {
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 30px;
+      text-transform: uppercase;
+      line-height: 1.05;
+      text-decoration: none;
+    }
+    .azul-a { color: #5B6DB0; }
+    .azul-b { color: #3C4A7D; }
+
+    /* ===== Caso 3: texto pequeño sobre azul ===== */
+    .panel-azul {
+      background: #5B6DB0;
+      padding: 40px 32px;
+      display: flex; flex-direction: column; align-items: center; gap: 32px;
+    }
+    .texto-crema { color: #EBE7E3; }
+    .texto-blanco { color: #FFFFFF; }
+    .beneficio { width: 180px; text-align: center; }
+    .beneficio-titulo { font-weight: 700; font-size: 16px; line-height: 1.3; margin: 0 0 6px; }
+    .beneficio-texto { font-weight: 400; font-size: 14px; line-height: 1.4; margin: 0; }
+    .paso-texto { font-weight: 500; font-size: 16px; margin: 0; }
+
+    /* ===== Caso 4: pasos de Club sobre azul ===== */
+    .banda-azul {
+      background: #5B6DB0;
+      padding: 40px 48px;
+      display: flex; justify-content: space-between; gap: 32px;
+    }
+    .paso { display: flex; align-items: center; gap: 16px; }
+    .insignia {
+      flex: none;
+      width: 56px; height: 44px;
+      background: #DE593E;
+      color: #EBE7E3;
+      border-radius: 50% 45% 55% 40% / 55% 40% 60% 45%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 500; font-size: 20px; line-height: 1;
+    }
+    .paso-titulo {
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 34px;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin: 0;
+    }
+    .rosa-a { color: #DFB2CF; }
+    .rosa-b { color: #F0D5E6; }
+
+    /* ===== Tabla resumen ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+      margin: 16px 0 96px;
+    }
+    caption { text-align: left; font-weight: 700; margin-bottom: 8px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #3C4A7D; vertical-align: top; }
+    thead th { border-bottom-width: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="contenedor intro">
+      <h1>Muestra de contraste · Fase 4</h1>
+      <p>Página de revisión interna (no forma parte de la web). Cada ejemplo aparece sobre su fondo real y a su tamaño real de Figma, medido en los frames a 1280 px. En cada caso, la <strong>A · Original (Figma)</strong> va arriba o a la izquierda y la <strong>B · Propuesta</strong> debajo o a la derecha.</p>
+      <p>Debajo de cada ejemplo figuran el ratio de contraste WCAG 2.x y el mínimo AA que le corresponde:</p>
+      <ul>
+        <li>Texto grande (24 px o más, o 18,66 px o más en negrita): mínimo 3:1.</li>
+        <li>Texto pequeño: mínimo 4,5:1.</li>
+      </ul>
+      <p>Cada caso se puede elegir por separado.</p>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- Caso 1 · Titulares naranjas sobre rosa                 -->
+    <!-- ===================================================== -->
+    <section class="caso" aria-labelledby="caso-1">
+      <div class="contenedor">
+        <h2 id="caso-1">Caso 1 · Titulares naranjas sobre rosa</h2>
+        <div class="ratios-caso">
+          <p><span class="muestra-color" style="background:#DE593E"></span><strong>A · Original (Figma) #DE593E</strong> sobre #DFB2CF: 2,04:1 · mínimo 3:1 · <span class="no-cumple">No cumple AA</span></p>
+          <p><span class="muestra-color" style="background:#BC3A20"></span><strong>B · Propuesta #BC3A20</strong> sobre #DFB2CF: 3,03:1 · mínimo 3:1 · <span class="cumple">Cumple AA (por poco)</span></p>
+        </div>
+      </div>
+
+      <!-- 1.1 -->
+      <div class="contenedor"><h3>1.1 · Hero de Inicio · 172 px</h3></div>
+      <div class="fila-ratio"><p class="etiqueta">A · Original (Figma) · #DE593E</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-172 naranja-a">Vibra açaí club</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>2,04:1</strong> · mínimo AA 3:1 (texto grande) · <span class="no-cumple">No cumple AA</span></p></div>
+      <div class="fila-ratio"><p class="etiqueta">B · Propuesta · #BC3A20</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-172 naranja-b">Vibra açaí club</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>3,03:1</strong> · mínimo AA 3:1 (texto grande) · <span class="cumple">Cumple AA</span></p></div>
+
+      <!-- 1.2 -->
+      <div class="contenedor"><h3>1.2 · Inicio, sección de bowls · 84 px</h3></div>
+      <div class="fila-ratio"><p class="etiqueta">A · Original (Figma) · #DE593E</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-84 naranja-a">Nuestros bowls más fresh</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>2,04:1</strong> · mínimo AA 3:1 (texto grande) · <span class="no-cumple">No cumple AA</span></p></div>
+      <div class="fila-ratio"><p class="etiqueta">B · Propuesta · #BC3A20</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-84 naranja-b">Nuestros bowls más fresh</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>3,03:1</strong> · mínimo AA 3:1 (texto grande) · <span class="cumple">Cumple AA</span></p></div>
+
+      <!-- 1.3 -->
+      <div class="contenedor"><h3>1.3 · Inicio, nuestra vibra · 84 px</h3></div>
+      <div class="contenedor"><p class="nota">En Figma ocupa dos líneas en una columna de unos 520 px; aquí va en una línea para ahorrar altura.</p></div>
+      <div class="fila-ratio"><p class="etiqueta">A · Original (Figma) · #DE593E</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-84 naranja-a">Nuestra buena vibra</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>2,04:1</strong> · mínimo AA 3:1 (texto grande) · <span class="no-cumple">No cumple AA</span></p></div>
+      <div class="fila-ratio"><p class="etiqueta">B · Propuesta · #BC3A20</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-84 naranja-b">Nuestra buena vibra</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>3,03:1</strong> · mínimo AA 3:1 (texto grande) · <span class="cumple">Cumple AA</span></p></div>
+
+      <!-- 1.4 -->
+      <div class="contenedor"><h3>1.4 · Newsletter de Inicio · 76 px</h3></div>
+      <div class="fila-ratio"><p class="etiqueta">A · Original (Figma) · #DE593E</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-76 naranja-a">Únete al club vibra</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>2,04:1</strong> · mínimo AA 3:1 (texto grande) · <span class="no-cumple">No cumple AA</span></p></div>
+      <div class="fila-ratio"><p class="etiqueta">B · Propuesta · #BC3A20</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-76 naranja-b">Únete al club vibra</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>3,03:1</strong> · mínimo AA 3:1 (texto grande) · <span class="cumple">Cumple AA</span></p></div>
+
+      <!-- 1.5 -->
+      <div class="contenedor"><h3>1.5 · Hero de Club Vibra · 150 px</h3></div>
+      <div class="contenedor"><p class="nota">Dos líneas, como en Figma (columna de unos 640 px).</p></div>
+      <div class="fila-ratio"><p class="etiqueta">A · Original (Figma) · #DE593E</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-150 naranja-a">Únete al<br>club vibra</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>2,04:1</strong> · mínimo AA 3:1 (texto grande) · <span class="no-cumple">No cumple AA</span></p></div>
+      <div class="fila-ratio"><p class="etiqueta">B · Propuesta · #BC3A20</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-150 naranja-b">Únete al<br>club vibra</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>3,03:1</strong> · mínimo AA 3:1 (texto grande) · <span class="cumple">Cumple AA</span></p></div>
+
+      <!-- 1.6 -->
+      <div class="contenedor"><h3>1.6 · Hero de Dónde estamos · 192 px, centrado</h3></div>
+      <div class="fila-ratio"><p class="etiqueta">A · Original (Figma) · #DE593E</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-192 naranja-a">Dónde estamos</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>2,04:1</strong> · mínimo AA 3:1 (texto grande) · <span class="no-cumple">No cumple AA</span></p></div>
+      <div class="fila-ratio"><p class="etiqueta">B · Propuesta · #BC3A20</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-192 naranja-b">Dónde estamos</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>3,03:1</strong> · mínimo AA 3:1 (texto grande) · <span class="cumple">Cumple AA</span></p></div>
+
+      <!-- 1.7 -->
+      <div class="contenedor"><h3>1.7 · Dónde estamos, contacto · 96 px</h3></div>
+      <div class="fila-ratio"><p class="etiqueta">A · Original (Figma) · #DE593E</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-96 naranja-a">Escríbenos</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>2,04:1</strong> · mínimo AA 3:1 (texto grande) · <span class="no-cumple">No cumple AA</span></p></div>
+      <div class="fila-ratio"><p class="etiqueta">B · Propuesta · #BC3A20</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-96 naranja-b">Escríbenos</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>3,03:1</strong> · mínimo AA 3:1 (texto grande) · <span class="cumple">Cumple AA</span></p></div>
+
+      <!-- 1.8 -->
+      <div class="contenedor"><h3>1.8 · Carta, alérgenos · 40 px</h3></div>
+      <div class="fila-ratio"><p class="etiqueta">A · Original (Figma) · #DE593E</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-40 naranja-a">Alérgenos e información nutricional</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>2,04:1</strong> · mínimo AA 3:1 (texto grande) · <span class="no-cumple">No cumple AA</span></p></div>
+      <div class="fila-ratio"><p class="etiqueta">B · Propuesta · #BC3A20</p></div>
+      <div class="banda-rosa"><div class="titular-wrap"><p class="titular t-40 naranja-b">Alérgenos e información nutricional</p></div></div>
+      <div class="fila-ratio"><p class="ratio"><strong>3,03:1</strong> · mínimo AA 3:1 (texto grande) · <span class="cumple">Cumple AA</span></p></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- Caso 2 · Enlaces del menú sobre rosa                   -->
+    <!-- ===================================================== -->
+    <section class="caso" aria-labelledby="caso-2">
+      <div class="contenedor">
+        <h2 id="caso-2">Caso 2 · Enlaces del menú sobre rosa</h2>
+        <p class="nota">Barra de header rosa #DFB2CF de 120 px de alto. Enlaces en Anton 30 px en mayúsculas (texto grande). Los enlaces son una muestra y no llevan a ninguna parte.</p>
+        <div class="dos-columnas">
+          <div>
+            <p class="etiqueta"><span class="muestra-color" style="background:#5B6DB0"></span>A · Original (Figma) · #5B6DB0</p>
+            <div class="header-rosa">
+              <span class="enlace-menu azul-a">Club vibra</span>
+              <span class="enlace-menu azul-a">Dónde estamos</span>
+            </div>
+            <p class="ratio"><strong>2,68:1</strong> · mínimo AA 3:1 (texto grande) · <span class="no-cumple">No cumple AA</span></p>
+          </div>
+          <div>
+            <p class="etiqueta"><span class="muestra-color" style="background:#3C4A7D"></span>B · Propuesta · #3C4A7D</p>
+            <div class="header-rosa">
+              <span class="enlace-menu azul-b">Club vibra</span>
+              <span class="enlace-menu azul-b">Dónde estamos</span>
+            </div>
+            <p class="ratio"><strong>4,62:1</strong> · mínimo AA 3:1 (texto grande) · <span class="cumple">Cumple AA</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- Caso 3 · Texto pequeño sobre azul                      -->
+    <!-- ===================================================== -->
+    <section class="caso" aria-labelledby="caso-3">
+      <div class="contenedor">
+        <h2 id="caso-3">Caso 3 · Texto pequeño sobre azul</h2>
+        <p class="nota">Fondo azul #5B6DB0. Beneficio de Inicio (título en Red Hat Display 700, 16 px, y texto en 400, 14 px, en una columna de unos 180 px) y paso de Club (Red Hat Display 500, 16 px). Todo es texto pequeño.</p>
+        <div class="dos-columnas">
+          <div>
+            <p class="etiqueta"><span class="muestra-color" style="background:#EBE7E3"></span>A · Original (Figma) · #EBE7E3</p>
+            <div class="panel-azul texto-crema">
+              <div class="beneficio">
+                <p class="beneficio-titulo">Mejora la salud del corazón</p>
+                <p class="beneficio-texto">Rico en ácidos grasos esenciales que regulan el colesterol</p>
+              </div>
+              <p class="paso-texto">Déjanos tu email en un minuto.</p>
+            </div>
+            <p class="ratio"><strong>4,01:1</strong> · mínimo AA 4,5:1 (texto pequeño) · <span class="no-cumple">No cumple AA</span></p>
+          </div>
+          <div>
+            <p class="etiqueta"><span class="muestra-color" style="background:#FFFFFF"></span>B · Propuesta · #FFFFFF</p>
+            <div class="panel-azul texto-blanco">
+              <div class="beneficio">
+                <p class="beneficio-titulo">Mejora la salud del corazón</p>
+                <p class="beneficio-texto">Rico en ácidos grasos esenciales que regulan el colesterol</p>
+              </div>
+              <p class="paso-texto">Déjanos tu email en un minuto.</p>
+            </div>
+            <p class="ratio"><strong>4,93:1</strong> · mínimo AA 4,5:1 (texto pequeño) · <span class="cumple">Cumple AA</span></p>
+          </div>
+        </div>
+        <p class="nota" style="margin-top:16px"><strong>Nota:</strong> en Figma, el texto de los beneficios parece crema con transparencia (alrededor del 90 %). Eso bajaría aún más el contraste, hasta unos 3,6:1. La muestra A usa crema opaco.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- Caso 4 · Títulos de los pasos de Club sobre azul       -->
+    <!-- ===================================================== -->
+    <section class="caso" aria-labelledby="caso-4">
+      <div class="contenedor">
+        <h2 id="caso-4">Caso 4 · Títulos de los pasos de Club sobre azul</h2>
+        <p class="nota">Fondo azul #5B6DB0. Títulos en Anton 34 px en mayúsculas (texto grande), con la insignia naranja numerada de Figma. Solo se compara el color de los títulos; la insignia es igual en A y en B.</p>
+
+        <p class="etiqueta"><span class="muestra-color" style="background:#DFB2CF"></span>A · Original (Figma) · #DFB2CF</p>
+        <div class="banda-azul">
+          <div class="paso"><span class="insignia">1</span><p class="paso-titulo rosa-a">Suscríbete</p></div>
+          <div class="paso"><span class="insignia">2</span><p class="paso-titulo rosa-a">Recibe tu email</p></div>
+          <div class="paso"><span class="insignia">3</span><p class="paso-titulo rosa-a">Disfruta</p></div>
+        </div>
+        <p class="ratio"><strong>2,68:1</strong> · mínimo AA 3:1 (texto grande) · <span class="no-cumple">No cumple AA</span></p>
+
+        <p class="etiqueta"><span class="muestra-color" style="background:#F0D5E6"></span>B · Propuesta · #F0D5E6</p>
+        <div class="banda-azul">
+          <div class="paso"><span class="insignia">1</span><p class="paso-titulo rosa-b">Suscríbete</p></div>
+          <div class="paso"><span class="insignia">2</span><p class="paso-titulo rosa-b">Recibe tu email</p></div>
+          <div class="paso"><span class="insignia">3</span><p class="paso-titulo rosa-b">Disfruta</p></div>
+        </div>
+        <p class="ratio"><strong>3,61:1</strong> · mínimo AA 3:1 (texto grande) · <span class="cumple">Cumple AA</span></p>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- Resumen                                                -->
+    <!-- ===================================================== -->
+    <section class="caso" aria-labelledby="resumen">
+      <div class="contenedor">
+        <h2 id="resumen">Resumen</h2>
+        <table>
+          <caption>Ratios de contraste WCAG de cada caso</caption>
+          <thead>
+            <tr>
+              <th scope="col">Caso</th>
+              <th scope="col">A · Original (Figma)</th>
+              <th scope="col">B · Propuesta</th>
+              <th scope="col">Mínimo AA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1 · Titulares sobre rosa #DFB2CF</th>
+              <td>#DE593E · 2,04:1 · No cumple AA</td>
+              <td>#BC3A20 · 3,03:1 · Cumple AA</td>
+              <td>3:1 (texto grande)</td>
+            </tr>
+            <tr>
+              <th scope="row">2 · Enlaces del menú sobre rosa #DFB2CF</th>
+              <td>#5B6DB0 · 2,68:1 · No cumple AA</td>
+              <td>#3C4A7D · 4,62:1 · Cumple AA</td>
+              <td>3:1 (texto grande)</td>
+            </tr>
+            <tr>
+              <th scope="row">3 · Texto pequeño sobre azul #5B6DB0</th>
+              <td>#EBE7E3 · 4,01:1 (≈3,6:1 con transparencia) · No cumple AA</td>
+              <td>#FFFFFF · 4,93:1 · Cumple AA</td>
+              <td>4,5:1 (texto pequeño)</td>
+            </tr>
+            <tr>
+              <th scope="row">4 · Títulos de los pasos sobre azul #5B6DB0</th>
+              <td>#DFB2CF · 2,68:1 · No cumple AA</td>
+              <td>#F0D5E6 · 3,61:1 · Cumple AA</td>
+              <td>3:1 (texto grande)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

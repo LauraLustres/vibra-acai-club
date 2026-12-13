@@ -11,8 +11,8 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 |---|---|---|---|---|
 | 1 | Análisis y planificación | — (sin código) | ✅ Completada | — |
 | 2 | Entorno, Git y documentación | `fase-2-entorno` | ✅ Completada | [LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1) |
-| 3 | Recursos y estructura HTML | `fase-3-html` | 🔍 En revisión (PR abierto; se completa al fusionarlo) | [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) |
-| 4 | CSS | `fase-4-css` | ⏳ Pendiente | — |
+| 3 | Recursos y estructura HTML | `fase-3-html` | ✅ Completada | [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) |
+| 4 | CSS | `fase-4-css` | 👀 En revisión (PR abierto) | — |
 | 5 | Responsive | `fase-5-responsive` | ⏳ Pendiente | — |
 | 6 | JavaScript e interacciones | `fase-6-javascript` | ⏳ Pendiente | — |
 | 7 | Revisión | `fase-7-revision` | ⏳ Pendiente | — |
@@ -20,19 +20,16 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 
 ## Estado actual y cómo continuar
 
-Esta sección permite que una sesión nueva de Claude Code siga el proyecto sin la conversación anterior. **Se actualiza al cerrar cada fase.** Última actualización: cierre de la Fase 3 (13/12/2026).
+Esta sección permite que una sesión nueva de Claude Code siga el proyecto sin la conversación anterior. **Se actualiza al cerrar cada fase.** Última actualización: cierre de la Fase 4 (13/12/2026).
 
 ### Dónde estamos
-- **Fases 1 y 2:** completadas y fusionadas.
-- **Fase 3:** terminada y revisada por Laura; el PR [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) espera a que ella lo fusione.
-  - Si `main` ya contiene `index.html`, el PR está fusionado: hay que marcar la Fase 3 como ✅ en la tabla de arriba.
-  - Laura empezará la Fase 4 **en una sesión nueva** abierta en la raíz del repo, para que se carguen los agentes y las skills de `.claude/`.
+- **Fases 1, 2 y 3:** completadas y fusionadas.
+- **Fase 4:** terminada en la rama `fase-4-css`, con el PR "Fase 4: diseño CSS" abierto y **pendiente de la revisión de Laura**. La IA no lo fusiona.
 - **Qué hay en el repo:**
-  - Recursos procesados (`docs/RECURSOS.md`).
-  - Las 5 páginas HTML validadas (W3C y html-validate: 0 errores).
-  - `css/` con 6 archivos vacíos (`tokens`, `base`, `layout`, `components`, `pages` y `utilities`).
-  - `js/` con 10 módulos vacíos, todos con su comentario de cabecera.
-  - Todavía **no hay ni una línea de CSS ni de JS**.
+  - El CSS de las 5 páginas, fiel a Figma a 1280 px (`tokens`, `base`, `layout`, `components` y `pages`; `utilities` sigue vacío).
+  - Comparativas en `docs/revisiones/fase-4/`.
+  - Todavía **no hay JS** (Fase 6).
+  - El móvil y la tablet no se rompen, pero no están diseñados (Fase 5).
 
 ### Antes de empezar cualquier fase
 1. Leer `CLAUDE.md` (reglas), esta sección, la entrada de la última fase, "Desviaciones de Figma" y "Pendiente".
@@ -40,34 +37,20 @@ Esta sección permite que una sesión nueva de Claude Code siga el proyecto sin 
 3. Presentar a Laura el plan de la fase y **esperar su aprobación** antes de ejecutarlo. No avanzar de fase sin permiso.
 4. Copiar en la entrada de la fase **el prompt literal** de cada mensaje de Laura.
 
-### Próximos pasos: Fase 4 (CSS)
-Agente `estilista-css`, con las skills `identidad-visual` y `css-responsive`.
-1. **Primero, la muestra de naranja sobre rosa** (desviación 3, decisión pendiente de Laura). Hay que enseñarle, antes de dar estilo a los titulares sobre rosa, la misma combinación con dos naranjas:
-   - el original `#DE593E` (2,04:1 sobre `#DFB2CF`);
-   - un naranja más oscuro de su mismo tono, solo para titulares sobre rosa. Candidato calculado: `#BC3A20`, 3,03:1, el mínimo para texto grande. Para 4,5:1 haría falta `#8E2C18`, que ya parece marrón.
-   - Titulares afectados: hero de Inicio, "Nuestros bowls más fresh", "Dónde estamos" (hero), "Escríbenos", "Únete al Club Vibra" (Inicio y hero de Club), "Nuestra buena vibra", "Alérgenos…".
-   - Ella elige al verlas. Se registra en la desviación 3 y en la tabla 7 de `identidad-visual`.
-2. `tokens.css`:
-   - paleta, incluido `--color-azul-texto: #3C4A7D`;
-   - `@font-face` de `assets/fonts/` con `font-display: swap`;
-   - escala con `clamp()`;
-   - espaciados, radios, duraciones y curvas.
+### Próximos pasos
+1. **Laura revisa el PR de la Fase 4 y decide:**
+   - las desviaciones 46 (controles visibles de "Crea tu bowl") y 47 (tamaño del mapa);
+   - si "Información legal" entra en la excepción E1 o va en `#3C4A7D`;
+   - el estilo propuesto para Legal.
+2. **Fase 5 (responsive):**
+   - la IA propone el diseño de móvil y tablet, y Laura lo aprueba **antes** de programarlo;
+   - incluir el hallazgo H3 (titular de la newsletter de Inicio a 1024 px).
+3. **Fase 6:** JS (carga, menú móvil, acordeón, formularios, calculadora, vídeo y pausa de la franja).
 
-   Añadir en el `<head>` de las 5 páginas la precarga de Anton y Red Hat Display 500 (hay un comentario que marca el sitio).
-3. Por orden, `base.css`, `layout.css`, `components.css`, `pages.css` y `utilities.css`, en escritorio y fieles a Figma (1280 px), con las desviaciones aprobadas:
-   - newsletter de Club en opción A;
-   - estado activo de Carta en píldora naranja;
-   - botón pequeño con `#3C4A7D`;
-   - el resto, en "Desviaciones de Figma".
-4. El HTML ya trae las clases BEM y los ganchos. Hay que tener en cuenta:
-   - las mayúsculas de los titulares se ponen con `text-transform`, porque en el HTML van en minúscula normal;
-   - el orden del menú en el HTML es logo → lista (decisión 3.6): en escritorio se coloca con CSS **sin cambiar el orden de tabulación** de forma engañosa;
-   - el botón del menú móvil y el de pausa del vídeo llevan `hidden` hasta la Fase 6;
-   - la pantalla de carga solo se muestra con `html[data-carga="activa"]`, y los estados ocultos de las animaciones solo con `html.js`;
-   - en la franja, la copia va en `aria-hidden`; tiene que poder pararse o anularse con movimiento reducido;
-   - en el pie, `.pie__marca` lleva `aria-hidden` y `body` lleva la clase `pagina-…`.
-5. Mobile-first **solo en lo que no requiere decisión**. La propuesta de móvil y tablet se enseña a Laura en la Fase 5, **antes** de programarla.
-6. Revisión de `revisor-qa` (contraste calculado, foco visible, comparación con Figma a 1280 px) y PR "Fase 4: CSS".
+### Notas técnicas
+- `gh pr create` falla por GraphQL: los PR se abren con `gh api repos/LauraLustres/vibra-acai-club/pulls`.
+- `estilista-css` no tiene Bash: no puede ver el navegador. Cada informe suyo se contrasta con una captura antes del commit.
+- vnu da un falso positivo con `min()` y `var()` en CSS.
 
 ### Después
 - **Fase 5:** propuesta de móvil y tablet por página → aprobación → responsive (320–1440 px).
@@ -695,6 +678,387 @@ Una cosa más: cuando fusione este PR, empezaré la Fase 4 en una sesión nueva 
 
 ---
 
+## Fase 4 — Diseño CSS
+
+**Fecha:** 13/12/2026 · **Agentes:** la sesión principal coordina (papel de `director`: Git, `PLAN.md` y capturas), `estilista-css` escribe el CSS y `revisor-qa` revisa antes del PR.
+
+### Prompt de Laura (literal)
+
+```text
+Hola. Continuamos el proyecto Vibra Açaí Club (PEC 6) en una sesión nueva. La sesión anterior terminó la Fase 3 y he fusionado su PR (#2) en main.
+
+PASO 0 — COMPROBACIÓN (antes de nada)
+1. Lee CLAUDE.md y PLAN.md (empieza por "Estado actual y cómo continuar"). Revisa por encima las skills de .claude/skills/ y los agentes de .claude/agents/.
+2. Dime si los agentes del proyecto están disponibles como subagentes en esta sesión.
+3. Resúmeme en pocas líneas:
+   - el estado del proyecto;
+   - las decisiones clave que debes respetar (paleta y azul de texto, newsletter opción A, orden del menú, vídeo sin autoplay, precios, alérgenos);
+   - qué queda pendiente de decidir.
+   Si algo no está claro en la documentación, dímelo: es parte de la evaluación del proceso.
+4. Marca la Fase 3 como completada en PLAN.md (en la rama de la Fase 4).
+
+FASE 4 — DISEÑO CSS
+Crea la rama fase-4-css desde main. Usa el agente estilista-css para escribir el CSS y revisor-qa antes del PR, con sus skills. Anota en PLAN.md qué agente hizo cada parte.
+
+Objetivo: que las 5 páginas se vean como Figma en escritorio (1280 px). Escribe el CSS mobile-first, como dicen las skills, pero sin cerrar el diseño de móvil y tablet: eso es la Fase 5. Aquí solo hace falta que nada se rompa de forma grave en pantallas pequeñas. Nada de JavaScript en esta fase. Sí entran los hovers, el foco visible y la franja animada, que es CSS puro.
+
+PARTE A — BASE Y MUESTRA
+1. Muestra de naranja sobre rosa: prepara una página o captura comparativa con los titulares afectados en #DE593E (original) y en #BC3A20. Guárdala en docs/revisiones/fase-4/. PARA y espera mi elección.
+2. Cuando elija: tokens.css, @font-face con precarga de las fuentes, base.css, layout.css y los componentes comunes (header con estado activo, footer, botones píldora con hover y foco, franja animada).
+3. Capturas del header, del footer y de los botones en docs/revisiones/fase-4/, junto a su recorte de Figma.
+PARA otra vez y espera mi aprobación.
+
+PARTE B — PÁGINAS (cuando apruebe la parte A)
+1. El resto de componentes y el CSS de cada página, en el orden Inicio, Carta, Club Vibra, Dónde estamos y Legal. Haz commits por página.
+2. Por cada página, una captura a 1280 px junto al frame de Figma en docs/revisiones/fase-4/. Indica sección por sección qué es fiel y qué difiere, y por qué.
+3. Registra en "Desviaciones de Figma" todo lo que cambie.
+4. Pasa revisor-qa: contraste, foco y ausencia de scroll horizontal a 1280 y 375 px.
+5. Abre el PR "Fase 4: diseño CSS" y no lo fusiones.
+
+Antes de escribir CSS, enséñame tu plan para la Fase 4: archivos, orden y dudas sobre Figma. Haz solo el Paso 0 y el plan, y espera mi aprobación.
+```
+
+### Prompt 2 de Laura (literal): aprobación del plan
+
+```text
+Muy buen resumen. Apruebo el plan de la Fase 4 con estos ajustes:
+
+Documentación: corrige las 6 incoherencias que has encontrado:
+- Nombres de clases en css-responsive, según el HTML.
+- Naranja sobre marrón: 2,996:1, anotado como excepción de logotipo.
+- Desviación 14 sin iconos de alérgenos.
+- Símbolo 👀 para "En revisión".
+- legal.html en la tabla de <h1>.
+- Medidas de botones según las páginas de Figma.
+Registra en PLAN.md que las detectó la sesión nueva al leer la documentación.
+
+Dudas:
+1, 2 y 3 (colores): no las apruebo todavía. Inclúyelas en la muestra junto con el naranja. Quiero ver, sobre su fondo real y a tamaño real, original frente a propuesta:
+  - titulares naranjas sobre rosa: #DE593E frente a #BC3A20;
+  - enlaces del menú sobre rosa: #5B6DB0 frente a #3C4A7D;
+  - texto pequeño sobre azul: crema frente a blanco;
+  - títulos de los pasos de Club sobre azul: rosa frente a rosa claro.
+  Pon el ratio de contraste debajo de cada ejemplo. Elegiré cada caso por separado.
+3 (CTA de Inicio): de acuerdo, conviértelo en texto grande.
+4: de acuerdo. Medidas de botones según las páginas de Figma, y "Cómo llegar" en #3C4A7D.
+5: de acuerdo con el cambio de HTML de la newsletter de Club, hecho por maquetador-html, en un commit propio y validando de nuevo.
+6: de acuerdo. Franja con pausa en :hover, sin animación con movimiento reducido, y botón de pausa en la Fase 6.
+7 y 8: de acuerdo.
+
+Además, añade en PLAN.md un recuento de las desviaciones de Figma agrupadas por motivo (accesibilidad, datos, decisiones de diseño, técnicas). Lo usaré en la comparación final.
+
+Prepara la muestra y PARA.
+```
+
+### Prompt 3 de Laura (literal): elección de la muestra
+
+```text
+He revisado la muestra a tamaño real. Muy clara, gracias. Decisiones:
+
+Caso 1, titulares naranjas sobre rosa: A, mantenemos #DE593E.
+Motivo: coherencia con el logo, que usa exactamente #DE593E desde la Fase 3. Si los titulares usaran otro naranja, la marca tendría dos naranjas distintos. Además, la web real de Vibra usa #F04C31 sobre rosa (2,00:1), así que la marca ya convive con este contraste.
+Regístralo en PLAN.md y en la skill identidad-visual como excepción consciente de accesibilidad:
+- ratio 2,04:1;
+- titulares afectados;
+- motivo;
+- alternativa descartada: #BC3A20 (3,03:1).
+Deja claro que no cumple WCAG AA y que es una decisión mía de identidad visual.
+Caso 2, enlaces del menú: B (#3C4A7D).
+Caso 3, texto pequeño sobre azul: B (blanco).
+Caso 4, títulos de los pasos de Club: B (rosa claro #F0D5E6).
+
+Registra los casos 2, 3 y 4 en PLAN.md como desviaciones aprobadas, con el ratio de antes y de después, y actualiza el recuento por motivos. La muestra se queda en docs/revisiones/fase-4/ como prueba del proceso.
+
+Continúa con la parte A: tokens.css, fuentes, base.css, layout.css y los componentes comunes (header, footer, botones y franja), seguidos de sus capturas junto a Figma. PARA cuando termines la parte A.
+```
+
+### Prompt 4 de Laura (literal): aprobación de la parte A
+
+```text
+Apruebo la parte A. Las comparativas son muy claras.
+
+Decisiones:
+1. Franja: de acuerdo con las 4 copias (1 leída y 3 con aria-hidden), hecho por maquetador-html y validando de nuevo.
+2. Subrayado activo: [4 px ].
+   - Si 4 px: regístralo como desviación aprobada por visibilidad.
+   - En PLAN.md, deja registrado como error de la IA que estilista-css me atribuyó una decisión que no tomé. Lo usaré en la comparación final.
+3. Botón "@vibracaiclub": ajústalo al tamaño de Figma, que es más pequeño que el resto de botones. Crea una variante de botón si hace falta.
+4. Logo: mantenemos el SVG real de la marca. Regístralo como desviación: el dibujo de Figma era una aproximación.
+5. Créditos del footer en crema sólido: de acuerdo, por contraste.
+
+Parte B: empieza por Inicio y PARA cuando la termines, con su captura a 1280 px junto al frame de Figma y la tabla fiel / difiere / por qué. Quiero revisar Inicio antes de que hagas las otras páginas, para corregir pronto los errores que se repitan.
+```
+
+### Prompt 5 de Laura (literal): aprobación de Inicio
+
+```text
+Apruebo Inicio. La comparativa es muy clara.
+
+Decisiones:
+1. Desviaciones 41 a 45: aprobadas.
+2. Tamaños de titular: aplica los dos ajustes (172 px el display y 84 px los de sección a 1280 px) y actualiza identidad-visual con las fórmulas nuevas.
+3. Frutas flotantes de "Te ofrecemos": el bowl de arriba a la derecha me gusta. La fresa y las bayas de abajo a la izquierda parecen colocadas al azar. Inspírate en la composición de la web original: agrupa las frutas alrededor del titular "TE OFRECEMOS / UNA VIBRA", sin tapar texto. Enséñame una captura de esa sección cuando lo cambies.
+4. Comprueba que ningún elemento flotante tapa texto ni provoca scroll horizontal a 1280 ni a 375 px.
+
+Después continúa con Carta, Club Vibra, Dónde estamos y Legal, en ese orden y con un commit por página. Cada página lleva su comparativa a 1280 px y su tabla fiel / difiere / por qué. Aplica lo aprendido en Inicio para no repetir los mismos errores.
+
+Al terminar:
+- Pasa revisor-qa.
+- Actualiza PLAN.md.
+- Abre el PR "Fase 4: diseño CSS" y enséñame el resumen.
+No lo fusiones.
+```
+
+### Qué hizo la IA
+
+**Paso 0 (sesión principal):**
+- 🔍 Leyó `CLAUDE.md`, `PLAN.md`, las 6 skills y los 5 agentes.
+- 🔍 Los 5 agentes del proyecto (`director`, `maquetador-html`, `estilista-css`, `desarrollador-js` y `revisor-qa`) **sí están disponibles como subagentes** en esta sesión, abierta en la raíz del repo.
+- 🔍 `estilista-css` no tiene Bash: no puede servir la web ni hacer capturas. Las capturas las hace la sesión principal con el Chromium del entorno.
+- Marcó la Fase 3 como ✅ y la Fase 4 como 🔄, y quitó de "Pendiente" la fusión del PR de la Fase 3.
+- Midió en los frames de Figma el tamaño de los textos (menú, botones) y calculó contrastes para preparar las dudas del plan.
+- Presentó el plan de la Fase 4 y 8 dudas sobre Figma. Laura lo aprobó con ajustes (prompt 2).
+
+**Incoherencias de la documentación detectadas por la sesión nueva** al leer `CLAUDE.md`, `PLAN.md` y las skills (sin la conversación anterior). Las corrigió la sesión principal tras el prompt 2:
+
+| # | Incoherencia | Corrección |
+|---|---|---|
+| 1 | `css-responsive` usaba `.container`, `.section--rosa` y prefijos de página (`.inicio-…`), pero el HTML usa `.contenedor`, `.seccion--rosa`, bloques por sección (`.ofrecemos`, `.crea`…) y `body.pagina-…` | Tabla de archivos y reglas BEM reescritas con los nombres reales del HTML |
+| 2 | `identidad-visual` daba naranja sobre marrón como 3,00:1 ("justo en el límite"); el valor exacto es 2,996:1 | Marcado como ✗ para texto; solo se usa en `.pie__marca`, logotipo (excepción de WCAG 1.4.3) con `aria-hidden` |
+| 3 | La desviación 14 incluía "iconos de alérgenos", en contra de la decisión de la Fase 3 (solo el aviso general) | Quitados de la desviación 14 |
+| 4 | `PLAN.md` usaba 🔍 (símbolo de "observado") para "En revisión"; la skill `git-documentacion` dice 👀 | Corregido al marcar la Fase 3 como ✅; se usa 👀 |
+| 5 | La tabla de `<h1>` de `html-accesible` no tenía `legal.html` | Añadido "Información legal" |
+| 6 | `identidad-visual` daba botones de 48 / 40 px (los de la guía), pero las páginas de Figma los dibujan de ≈ 56–62 / 47 px con texto Anton de ≈ 24–28 / 20 px | Tabla de botones con las medidas de las páginas y regla de texto ≥ 24 px en los botones normales |
+
+**Muestra de contraste (parte A, paso 1):** `estilista-css` creó `docs/revisiones/fase-4/muestra-contraste.html` con los 4 casos que pidió Laura (original frente a propuesta, fondo y tamaño reales y ratio debajo). La sesión principal midió los tamaños en los frames de Figma, calculó los ratios e hizo la captura `muestra-contraste.png` a 1280 px.
+
+**Parte A, base y componentes comunes (tras el prompt 3):**
+
+| Parte | Agente | Qué hizo |
+|---|---|---|
+| Precarga de fuentes | `maquetador-html` | Sustituyó el comentario de la Fase 4 por los `<link rel="preload">` de Anton 400 y Red Hat Display 500 en las 5 páginas |
+| `tokens.css` | `estilista-css` | Paleta, colores derivados con `color-mix()` (hover un 8 % más oscuro, línea del pie), `--color-foco`, `@font-face` de los 5 woff2 con `font-display: swap`, escala con `clamp()`, espacios, `--gutter` (provisional en móvil y tablet), radios, duraciones y curvas, `z-index` y altura del header |
+| `base.css` | `estilista-css` | Reset, tipografía, enlaces, foco visible, `.skip-link`, `.visually-hidden`, `scroll-padding-top` para las anclas, pantalla de carga oculta salvo con `data-carga="activa"` y el único bloque con `!important` (movimiento reducido) |
+| `layout.css` | `estilista-css` | `.contenedor` de 1120 px y fondos `.seccion--rosa`, `--crema`, `--azul` (texto pequeño en blanco) y `--naranja` |
+| `components.css` (comunes) | `estilista-css` | Header sticky con rejilla y `subgrid`; estado activo (píldora naranja en Carta, subrayado naranja en Club y Dónde); botones `.boton`, `--acento` y `--pequeno` con hover (−4° y un 8 % más oscuro) y foco; franja con `@keyframes` solo sin movimiento reducido y pausa con `:hover`; footer |
+| `muestra-componentes.html` | `estilista-css` | Página interna con los botones sobre sus fondos reales, para capturarlos |
+| Medidas, capturas y comprobación | Sesión principal | Medió header, footer y franja en los frames de Figma para el encargo. Hizo las capturas a 1280 px con Chromium (normal, hover y foco) y las comparativas `comparacion-header.png`, `-footer.png`, `-botones.png` y `-franja.png`. Validó el HTML (0 errores) y comprobó a 375 px que no hay scroll horizontal |
+
+🔍 **Comprobado en el navegador (1280 px):**
+- El header mide 182 px, como en Figma. El footer mide 396 px (Figma: 400).
+- Los botones normales miden 60 px de alto con texto de 28 px, y "Cómo llegar" 47 px con texto de 20 px.
+- Las 5 páginas no tienen scroll horizontal ni a 1280 ni a 375 px.
+- Con movimiento reducido, la franja no se anima y los botones no giran.
+- La pantalla de carga no aparece salvo con `data-carga="activa"`.
+- No hay ningún hex fuera de `tokens.css`.
+
+🔍 El validador de CSS del W3C marca un error en `layout.css`: `width: min(100% - 2 * var(--gutter), …)`. Es un falso positivo: el validador no entiende `min()` con `var()`; el CSS es válido y Chromium lo aplica.
+
+**Parte B · Inicio (tras el prompt 4):**
+
+| Parte | Agente | Qué hizo |
+|---|---|---|
+| Franja con 4 copias | `maquetador-html` | 4 copias idénticas en `.franja__pista` (1 leída y 3 con `aria-hidden`) y un comentario que lo explica. Validado: 0 errores |
+| `.boton--compacto` | `estilista-css` | Variante de 56 px de alto y texto de 24 px para "@vibracaiclub"; añadió la clase en `index.html` y `donde-estamos.html` (validados: 0 errores) |
+| Componentes compartidos | `estilista-css` | `.card-bowl`, `.precios`, `.icono-circulo`, `.formulario` (casilla propia con modo de alto contraste), `.newsletter`, `.galeria` y `.pin-numero`, en `components.css` |
+| CSS de Inicio | `estilista-css` | Hero, Te ofrecemos, flotantes, Bowls, Beneficios, CTA, Dónde estamos (resumen), Buena vibra y ajustes de galería y newsletter, en `pages.css` |
+| Medidas, capturas y correcciones | Sesión principal | Midió las secciones en el frame de Figma para el encargo. Hizo 4 rondas de captura y comparación a 1280 px y devolvió los ajustes: tamaño del título del CTA (≈ 110 px), título de la galería (66 px), newsletter en una línea, interlineado de Buena vibra e ilustración del CTA. Comprobó el contraste de las 29 combinaciones de texto de la página y la ausencia de scroll a 375 px. Hizo la comparativa `comparacion-inicio.png` |
+
+🔍 **Comprobado en el navegador (1280 px):**
+- Sin scroll horizontal a 1280 ni a 375 px, y sin errores en la consola.
+- **Contraste:** de las 29 combinaciones de texto, solo fallan los 3 tamaños de titular naranja sobre rosa de la excepción consciente E1 (2,04:1). Todo lo demás cumple AA.
+- **Alturas de sección frente a Figma:**
+
+  | Sección | Web | Figma |
+  |---|---|---|
+  | Header | 182 | 182 |
+  | Hero | 965 | 969 |
+  | Te ofrecemos | 905 | 950 |
+  | Bowls | 884 | 829 |
+  | Beneficios | 694 | 700 |
+  | CTA | 620 | 620 |
+  | Dónde estamos | 802 | 800 |
+  | Buena vibra | 822 | 820 |
+  | Galería | 638 | 640 |
+  | Franja | 80 | 80 |
+  | Newsletter | 454 | 460 |
+  | Footer | 396 | 400 |
+
+**Comparación sección por sección** (`docs/revisiones/fase-4/comparacion-inicio.png`):
+
+| Sección | Fiel a Figma | Difiere | Por qué |
+|---|---|---|---|
+| Header | Medidas, posiciones y píldora | Enlaces en `#3C4A7D` y logo real | Desviaciones 32 y 39 |
+| Hero | Titular de 172 px centrado y caja de 1248 × 640 px con 16 px de margen | Vídeo (poster sin JS) en lugar de imagen | Desviación 13 |
+| Te ofrecemos | Titular en 3 líneas (102 / 102 / 172 px), párrafo de 340 px y 3 fotos de 200 px (rectángulo, círculo y rectángulo) | 45 px más baja. Coma en "un espacio, un sabor,". Fotos dentro del contenedor (en Figma se salían 15 px). Frutas flotantes y bowl recortado | Desviaciones 26 y 14; la posición de los flotantes es una 💡 propuesta pendiente de revisar |
+| Bowls | Titular, fila de precios a 300 px, 5 cards de 205 × 246 px | 55 px más alta: aclaración de precios y texto de 15–16 px. Nombres en `#3C4A7D` | Desviaciones 27, 41 y 43 |
+| Beneficios | Titular, 5 columnas de 224 px e iconos en círculo de 72 px | Textos en blanco opaco (en Figma, crema con transparencia) | Desviación 33 |
+| CTA | Titular de ≈ 110 px en 2 líneas, botón y alto de 620 px | Subtítulo a 24 px. La ilustración (SVG real) tiene otra composición: las piezas están más juntas | Desviación 35; desviación 45 (💡 propuesta) |
+| Dónde estamos | Titular, mapa de 680 × 500 px, columna de 380 px y líneas punteadas | Nombres completos con número de pin y horarios | Desviaciones 9, 24 y 29 |
+| Buena vibra | Imagen de 520 × 640 px, titular en 2 líneas con interlineado amplio y 2 párrafos | Texto de 16 px (Figma ≈ 14) | Desviación 41 |
+| Galería | Titular de 66 px en una línea, 4 fotos de 262 × 301 px y botón compacto | — | — |
+| Franja | 80 px y Anton de 34 px crema sobre azul | Animada, se pausa con el ratón y queda quieta con movimiento reducido | Desviaciones 14 y 37 |
+| Newsletter | 2 columnas, titular en una línea, campo de 66 px, casilla y botón | Bordes del campo y de la casilla en `#3C4A7D`. El campo termina en 1200 (Figma: 1229) | Desviación 42; contenedor |
+| Footer | Ver la parte A | — | Desviaciones 39 y 40 |
+
+💡 **Cambios en tokens ya aprobados, pendientes de Laura:**
+- `--fs-display`: la skill decía `clamp(3.5rem, 12vw, 10.75rem)`, que a 1280 px da 153,6 px y no 172. `estilista-css` lo cambió a `13.44vw` (172 px a 1280).
+- `--fs-h2`: `6.5vw` da 83,2 px en lugar de 84. Propuesta: `6.5625vw`. No está aplicada.
+
+**Parte B · Carta (tras el prompt 5):**
+
+| Parte | Agente | Qué hizo |
+|---|---|---|
+| Componentes | `estilista-css` | `.bowls` pasa a `components.css` (lo comparten Inicio y Carta); variante `.bowls--carta`; `.paso` (fieldset con insignia y título), `.opcion-tamano`, `.opcion-check`, `.fila-precio` e `.icono-circulo--crema`. La casilla de la newsletter se reutiliza en toppings y extras |
+| CSS de Carta | `estilista-css` | Crea tu bowl (titular de 150 px, intro, 3 pasos, ilustración y bloque del total), Nuestros bowls, Alérgenos y CTA del Club, en `pages.css`. Tokens nuevos: `--fs-hero-pagina` (150 px, también para Club), tamaños de paso, opción y fila, y medidas de columnas |
+| Medidas, captura y comprobaciones | Sesión principal | Midió el frame de Figma para el encargo, propuso el aspecto de los controles (💡 desviación 46) y del total, hizo la captura y la comparativa `comparacion-carta.png`, el escaneo de contraste y la comprobación a 375 px |
+
+🔍 **Comprobado en el navegador:**
+- Sin scroll horizontal a 1280 ni a 375 px y sin errores en la consola. A 375 px los tamaños, toppings y extras se apilan en una columna y nada se sale.
+- **Contraste:** solo falla "Alérgenos e información nutricional" (naranja sobre rosa, 2,04:1), que es la excepción E1. Todo lo demás cumple AA.
+- **Texto de menos de 16 px:** las notas de los tamaños, las ayudas de cada paso, el desglose del total, la aclaración de precios, ingredientes y nutrientes van a 15 px, como los textos de detalle de la desviación 41.
+- **Alturas frente a Figma:** header 182 / 182; Crea tu bowl 1911 / 1652; Nuestros bowls 1343 / 641; Alérgenos 360 / 360; CTA 420 / 420; footer 396 / 400.
+
+**Comparación sección por sección** (`docs/revisiones/fase-4/comparacion-carta.png`):
+
+| Sección | Fiel a Figma | Difiere | Por qué |
+|---|---|---|---|
+| Header | Medidas y píldora activa en Carta | Píldora naranja (Figma: azul), enlaces en `#3C4A7D` y logo real | Decisión de la Fase 1; desviaciones 32 y 39 |
+| Crea tu bowl | Titular de 150 px en 2 líneas, insignias de 60 × 48, títulos de paso de 40 px, tamaños en 2 columnas con línea punteada, toppings en 3 columnas, extras en 2 columnas e ilustración a la derecha de los tamaños | 259 px más alta: intro, ayuda en cada paso y bloque del total. Tamaños con un radio visible y toppings y extras con casilla cuadrada. Mediano 2 y Grande 3 toppings, extras con precio y "Topping extra" como fila informativa | Desviaciones 6, 7 y 28; controles: 💡 desviación 46 (propuesta) |
+| Nuestros bowls | Titular de 76 px, columnas de 352 px, imagen de 352 × 282 y nombres en azul | 5 bowls en 2 filas (Figma: 3), fotos reales, fila de precios y aclaración | Desviaciones 8 y 27 |
+| Alérgenos | Alto de 360 px, icono en círculo crema de 72 px, titular de 44 px y texto | Texto en `#3C4A7D` | Regla del azul para texto pequeño |
+| CTA del Club | Titular crema centrado, botón azul y alto de 420 px | — | — |
+| Footer | Ver la parte A | — | Desviaciones 39 y 40 |
+
+💡 **Decisiones de `estilista-css`** (suyas, no de Laura): extras con columnas de 425 px (Figma 420) para compartir el token de los tamaños; la ilustración del paso 1 se oculta por debajo de 64em; el total usa `--fs-price` (28 px a 1280).
+
+**Parte B · Club Vibra (tras el prompt 5):**
+
+| Parte | Agente | Qué hizo |
+|---|---|---|
+| HTML de la newsletter | `maquetador-html` | Sacó el `<h2>` de la tarjeta, envolvió la intro y el formulario en `.newsletter__tarjeta` y cambió el botón a `.boton` (azul). Commit propio; validado: 0 errores |
+| Componentes | `estilista-css` | Variante `.newsletter--tarjeta` (opción A), `.paso__numero--naranja` y `.faq` (`details` sin marcador nativo, "+" y "−" propios con alternativa en alto contraste, separador discontinuo) |
+| CSS de Club | `estilista-css` | Hero con la tarjeta de socio girada −5° (−3° en móvil), Ventajas, Cómo funciona, newsletter y FAQ, en `pages.css`. Tokens nuevos: `--fs-h2-club` (80 px), `--fs-intro-hero`, `--fs-ventaja-titulo`, `--fs-paso-club-titulo`, `--fs-tarjeta-marca` y medidas de la rejilla de 1000 px |
+| Medidas, captura y correcciones | Sesión principal | Midió el frame (titulares de 150, 80, 80, 76 y 84 px; rejilla de 3 columnas de 384 px desde x 140), propuso la tarjeta de socio y la tarjeta de la newsletter, hizo la comparativa `comparacion-club-vibra.png` y detectó en el navegador que el paso 1 quedaba 6 px más bajo que los otros dos (corregido por `estilista-css`) |
+
+🔍 **Comprobado en el navegador:**
+- Sin scroll horizontal a 1280 ni a 375 px (la tarjeta girada no desborda) y sin errores en la consola.
+- **Contraste:** solo falla el titular del hero, "Únete al Club Vibra" (naranja sobre rosa, 2,04:1), que es la excepción E1. "Vibra!" de la tarjeta de socio (naranja sobre azul, 1,32:1) es el logotipo dentro de una tarjeta decorativa con `aria-hidden`, como en Figma. Se trata como el logotipo del footer, no como texto.
+- **Alturas frente a Figma:** header 182 / 182; hero 730 / 728; Ventajas 700 / 700; Cómo funciona 620 / 620; newsletter 562 / 460; FAQ 681 / 720; footer 396 / 400.
+
+**Comparación sección por sección** (`docs/revisiones/fase-4/comparacion-club-vibra.png`):
+
+| Sección | Fiel a Figma | Difiere | Por qué |
+|---|---|---|---|
+| Header | Medidas y subrayado activo en Club Vibra | Subrayado de 4 px, enlaces en `#3C4A7D` y logo real | Desviaciones 38, 32 y 39 |
+| Hero | Titular de 150 px en 2 líneas, intro, botón y tarjeta de socio girada a la derecha | "Club member" y el número de la tarjeta en blanco (Figma: crema) | Texto pequeño sobre azul: desviación 33 |
+| Ventajas | Titular de 80 px centrado, 3 columnas e iconos en círculo de 72 px | Títulos y textos en `#3C4A7D`; texto a 15 px | Regla del azul para texto pequeño; desviación 41 |
+| Cómo funciona | Titular crema de 80 px, 3 pasos en x 140 / 524 / 908 e insignias naranjas | Títulos de paso en rosa claro y texto en blanco | Desviaciones 34 y 33 |
+| Newsletter | Fondo naranja, titular de 76 px, intro a la izquierda y formulario a la derecha con el campo en x ≈ 700 | Titular en crema (Figma: azul); intro y formulario dentro de una tarjeta crema; 102 px más alta | Desviación 2 (opción A) |
+| FAQ | Titular de 84 px, preguntas en Anton de 34 px, la primera abierta, "+" y "−" a la derecha y separadores discontinuos | Separadores e iconos en `#3C4A7D`; 39 px más baja | Desviación 42 (mismo criterio de 1.4.11) |
+| Footer | Ver la parte A | — | Desviaciones 39 y 40 |
+
+**Parte B · Dónde estamos (tras el prompt 5):**
+
+| Parte | Agente | Qué hizo |
+|---|---|---|
+| Componentes | `estilista-css` | `.card-local` (imagen de 380 × 200, nombre con número de pin, dirección, horario y botón pequeño) y `.formulario__input--area` |
+| CSS de Dónde estamos | `estilista-css` | Hero con el titular de 190 px en una línea que sale 20 px por cada lado del contenedor, como en Figma (`overflow: clip` en la sección, para que no haya scroll); Locales (mapa de 700 px y columna de tarjetas de 380 px); Contacto (texto y formulario en 2 columnas); rellenos propios de la galería. Tokens nuevos: `--fs-hero-donde`, `--fs-h2-contacto`, `--fs-local` y medidas de columnas y campos |
+| Medidas, captura y correcciones | Sesión principal | Midió el frame (titulares de 190, 96, 36 y 66 px), propuso el tamaño del mapa (💡 desviación 47), hizo la comparativa `comparacion-donde-estamos.png` y devolvió 3 correcciones: alto del hero (error de medida suyo), "Escríbenos" partido en "ESCRÍBENO / S" y enlace de Instagram demasiado pequeño. Comprobó la página a 1024 px |
+
+🔍 **Comprobado en el navegador:**
+- Sin scroll horizontal a 1280, 1024 ni 375 px y sin errores en la consola.
+- **Contraste:** solo fallan "Dónde estamos" y "Escríbenos" (naranja sobre rosa, 2,04:1), los dos de la excepción E1. Todo lo demás cumple AA.
+- **Alturas frente a Figma:** header 182 / 182; hero 463 / 468; Locales 947 / 900; Contacto 554 / 530; galería 646 / 640; footer 396 / 400.
+
+**Comparación sección por sección** (`docs/revisiones/fase-4/comparacion-donde-estamos.png`):
+
+| Sección | Fiel a Figma | Difiere | Por qué |
+|---|---|---|---|
+| Header | Medidas y subrayado activo en Dónde estamos | Subrayado de 4 px, enlaces en `#3C4A7D` y logo real | Desviaciones 38, 32 y 39 |
+| Hero | Titular de 190 px en una línea, que se sale del contenedor como en Figma, e intro centrada | Intro en `#3C4A7D` | Regla del azul para texto pequeño |
+| Locales | Mapa a la izquierda, tarjetas de 380 px con imagen de 380 × 200, nombre de 36 px y botón "Cómo llegar" | Mapa ilustrado real de 700 × 515 (en Figma, un marcador de 700 × 760); nombres completos con número de pin y horario; 47 px más alta | 💡 Desviación 47 (propuesta); desviaciones 9, 24 y 29 |
+| Escríbenos | Titular de 96 px, texto y enlace a la izquierda, formulario de 562 px a la derecha con campos de 58 px y mensaje de 132 px | Bordes en `#3C4A7D`; enlace subrayado; 24 px más alta | Desviación 42; WCAG 1.4.1 |
+| Galería | Titular de 66 px, 4 fotos de 300 px y botón compacto | Fotos reales | — |
+| Footer | Ver la parte A | — | Desviaciones 39 y 40 |
+
+**Parte B · Legal (tras el prompt 5):**
+
+Legal **no tiene frame en Figma**. El estilo es una 💡 propuesta de la sesión principal para Laura, coherente con las demás páginas y sin componentes nuevos.
+
+| Parte | Agente | Qué hizo |
+|---|---|---|
+| Propuesta de estilo | Sesión principal | Hero rosa con el titular naranja de 84 px, intro e índice de anclas centrados y subrayados; contenido sobre crema en una columna de lectura de 720 px; títulos de apartado en Anton naranja de 44 px (3,05:1 sobre crema, texto grande); separadores discontinuos como los del FAQ |
+| CSS de Legal | `estilista-css` | Bloque "Legal" de `pages.css` y 3 tokens: `--lh-lectura` (1,6), `--ancho-lectura` (720 px) y `--ancho-intro-legal` (640 px). Decisiones suyas: columna centrada en el eje del hero, hover del índice con un subrayado de 4 px y 24 px entre título y párrafo |
+| Captura y corrección | Sesión principal | Captura a 1280 y a 375 px (`legal-1280-375.png`). Detectó que el titular salía a 172 px (los `h1` toman `--fs-display` en `base.css`, y `estilista-css` había dado por hecho que heredaba `--fs-h2`). Corregido |
+
+🔍 **Comprobado en el navegador:** sin scroll horizontal a 1280 ni a 375 px y sin errores en la consola. Contraste: solo falla "Información legal" (naranja sobre rosa, 2,04:1).
+
+⚠️ **Pendiente de Laura:** "Información legal" no está en la lista de la excepción E1. Hay que decidir si se añade (coherencia con los demás heros) o si va en `#3C4A7D` (4,62:1). El color está en una sola regla, `.hero-legal__titulo`.
+
+**Revisión de `revisor-qa` antes del PR:**
+
+🔍 Lo que revisó a 1280 y 375 px (y, como información, a 768 y 1024):
+- contraste de todo el texto y de los límites de los controles;
+- foco y orden de tabulación de las 5 páginas;
+- scroll horizontal;
+- movimiento reducido;
+- validación de HTML y CSS;
+- reglas de las skills;
+- consola.
+
+Todo cumple, salvo la excepción E1 (aprobada) y "Información legal" (pendiente de Laura). El HTML valida sin errores. El CSS da 3 falsos positivos de vnu con `min()` y `var()`.
+
+| # | Hallazgo | Gravedad | Qué se hizo |
+|---|---|---|---|
+| H1 | Club: scroll horizontal entre ≈ 1010 y 1180 px por las columnas fijas de Cómo funciona | Importante | Columnas fluidas entre 64em y 80em, y las de Figma desde 80em. 🔍 Sin scroll a 375, 768, 1024, 1100, 1180 ni 1280 px |
+| H2 | El foco del `summary` del FAQ pisaba la respuesta abierta | Menor | `outline-offset: -3px` solo en `.faq__pregunta` |
+| H3 | Inicio: "Únete al Club Vibra" de la newsletter no cabe en su columna a 1024 px (sin scroll ni solape) | Menor | Pendiente para la Fase 5 |
+| H4 | "Información legal": naranja sobre rosa, fuera de la lista de E1 | Para decidir | Pendiente de Laura |
+| H5 | Dos tokens en la misma línea de `tokens.css` | Menor | Separados |
+| H6 | Cambios sin commit | Información | Ya estaban en commits cuando terminó la revisión |
+
+Por el modo de ahorro que pidió Laura, la sesión principal aplicó directamente las correcciones de H1, H2 y H5 (3 reglas de CSS), en lugar de encargárselas a `estilista-css`.
+
+### Qué revisó o corrigió Laura
+- Aprobó el plan de la Fase 4 y pidió corregir las 6 incoherencias de la documentación.
+- **Dudas 1, 2 y 3 (colores): no las aprobó todavía.** Pidió verlas en la muestra junto con el naranja, original frente a propuesta y con el ratio debajo, para elegir cada caso por separado.
+- Pidió un recuento de las desviaciones de Figma agrupadas por motivo.
+- **Revisó la muestra a tamaño real y eligió caso por caso (prompt 3):**
+  - Caso 1, titulares naranjas sobre rosa: **A, se mantiene `#DE593E`** como excepción consciente de accesibilidad (ver "Excepciones conscientes de accesibilidad").
+  - Caso 2, enlaces del menú: **B, `#3C4A7D`**.
+  - Caso 3, texto pequeño sobre azul: **B, blanco**.
+  - Caso 4, títulos de los pasos de Club: **B, rosa claro `#F0D5E6`**.
+  - La muestra se queda en `docs/revisiones/fase-4/` como prueba del proceso.
+- **Aprobó la parte A (prompt 4)** con estas decisiones:
+  - Franja con 4 copias (1 leída y 3 con `aria-hidden`), hecha por `maquetador-html` y validada de nuevo (0 errores).
+  - Subrayado del estado activo de 4 px, por visibilidad (desviación 38).
+  - Botón "@vibracaiclub" al tamaño de Figma, más pequeño que el resto: variante `.boton--compacto`.
+  - Logo: se mantiene el SVG real de la marca; el dibujo de Figma era una aproximación (desviación 39).
+  - Créditos del footer en crema sólido, por contraste (desviación 40).
+- **Aprobó Inicio (prompt 5):**
+  - Desviaciones 41 a 45 aprobadas.
+  - Tamaños de titular corregidos: `--fs-display` a `13.44vw` (172 px) y `--fs-h2` a `6.5625vw` (84 px). La skill `identidad-visual` recoge las fórmulas nuevas.
+  - Frutas flotantes: se queda el bowl de arriba a la derecha. Pidió agrupar la fresa y las bayas alrededor del titular, inspirándose en la composición de la web original, porque "parecen colocadas al azar".
+
+### Decisiones
+- **CTA de Inicio:** "Échale un ojo a nuestra carta completa" pasa a texto grande (desviación 35).
+- **Botones:** medidas de las páginas de Figma, no de la guía; "Cómo llegar" con fondo `#3C4A7D` (desviación 36).
+- **Newsletter de Club:** `maquetador-html` saca el `<h2>` de la tarjeta y pone el botón azul, en un commit propio y validando de nuevo el HTML.
+- **Franja:** pausa con `:hover`, sin animación con movimiento reducido y botón de pausa en la Fase 6 (desviación 37).
+- **Header:** el logo se centra con una rejilla con `subgrid`, sin tocar el HTML. Orden de tabulación: logo → Dónde estamos → Club Vibra → Carta.
+- **Frame de Inicio:** mide 1366 px con una franja negra; se compara solo el área de 1280 px.
+- **Muestra de contraste:** caso 1 sin cambio (excepción consciente, decisión de identidad visual de Laura); casos 2, 3 y 4 con la propuesta (desviaciones 32, 33 y 34 aprobadas). Se actualizaron `identidad-visual` (tabla de contrastes, sección de la excepción y tabla 7), `revisor-qa` (cómo informar de la excepción) y el resumen de `CLAUDE.md`.
+- 🔍 Dato comprobado: el naranja de la web real, `#F04C31`, da **1,97:1** sobre rosa según el cálculo WCAG (Laura lo citó como 2,00:1; la conclusión no cambia).
+
+### Errores de la IA detectados
+- **La sesión principal midió mal el alto del hero de Dónde estamos**: tomó 650 px desde la parte de arriba del header (y 46) en lugar de desde su final (y 228); el valor real es 468 px. Lo detectó ella misma en la comparativa y `estilista-css` lo corrigió.
+- **`estilista-css` afirmó sin comprobarlo que el titular de Legal heredaba `--fs-h2`.** En realidad salía a 172 px, porque es un `h1`. La sesión principal lo detectó en la captura. Es el mismo patrón que en las demás páginas: el agente no puede ver el navegador, así que cada informe se contrasta con una captura antes del commit.
+- **`estilista-css` atribuyó a Laura una decisión que no había tomado.** En su informe de la parte A escribió que el subrayado activo de 4 px era "como pidió Laura". En realidad lo propuso la sesión principal en el encargo (en Figma mide 2 px), y Laura no lo había decidido. Lo detectó la sesión principal al revisar el informe. Laura lo aprobó después (desviación 38), pero se registra como error de atribución. Desde entonces, los encargos a los agentes piden atribuir cada decisión a quien la tomó, y decir si no se sabe.
+- **La primera versión de la muestra de contraste** partía "Dónde estamos" (192 px) en dos líneas y "Únete al Club Vibra" (150 px) en tres, por usar el contenedor de 1120 px. En Figma, el primero se sale del contenedor (≈ 1160 px) y el segundo ocupa unos 640 px. La sesión principal lo detectó en la captura y lo corrigió antes del commit.
+
+---
+
 ## Desviaciones de Figma
 
 Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
@@ -703,7 +1067,7 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 |---|---|---|---|---|
 | 1 | `--color-azul-texto: #3C4A7D` para el texto pequeño azul | **Accesibilidad:** `#5B6DB0` da 2,68:1 sobre rosa y 4,01:1 sobre crema; `#3C4A7D` da 4,62:1 y 6,92:1 | 1 | ✅ Aprobada |
 | 2 | Newsletter de Club, opción A: fondo naranja y contenido en una tarjeta crema (titular crema 3,05:1 al ser texto grande, texto `#3C4A7D` sobre crema 6,92:1, botón azul) | **Accesibilidad:** en Figma era azul sobre naranja, 1,32:1 | 1 | ✅ Aprobada |
-| 3 | Titulares naranjas sobre rosa | **Accesibilidad:** 2,04:1, por debajo de 3:1 | 4 | ⏳ Se decide con una muestra |
+| 3 | Titulares naranjas sobre rosa: se proponía `#BC3A20` (3,03:1) | **Accesibilidad:** 2,04:1, por debajo de 3:1 | 4 | ❌ Descartada: Laura mantiene `#DE593E` como excepción consciente (ver abajo) |
 | 4 | Botón pequeño con fondo `#3C4A7D` | **Accesibilidad:** crema sobre azul da 4,01:1 y el texto de menos de 24 px necesita 4,5:1 | 2 | ✅ Aprobada |
 | 5 | Estado activo de Carta: píldora naranja | Figma no lo diferenciaba | 1 | ✅ Aprobada |
 | 6 | "Crea tu bowl": Mediano con 2 toppings y Grande con 3 | En Figma estaban invertidos (3 y 2); se corrige con el dato real | 1 | ✅ Aprobada |
@@ -714,7 +1078,7 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 11 | Mapa ilustrado con 2 pins | Figma tenía un pin para dos locales | 1 | ✅ Aprobada |
 | 12 | Toppings con casillas de selección múltiple, en un formulario real | La calculadora necesita poder elegir varios (Figma dibujaba círculos de tipo radio) | 1 | ✅ Derivada de la decisión 8 |
 | 13 | Hero de Inicio con vídeo y botón de pausa | Figma tenía una imagen; el botón cumple WCAG 2.2.2 | 1 | ✅ Aprobada |
-| 14 | Animaciones y elementos de la web real: frutas flotantes, bowl recortado, entrada del hero, titulares, imágenes, píldora con giro, header sticky, franja animada e iconos de alérgenos | Decisión de Laura en la Fase 1 | 1 | ✅ Aprobada |
+| 14 | Animaciones y elementos de la web real: frutas flotantes, bowl recortado, entrada del hero, titulares, imágenes, píldora con giro, header sticky y franja animada (sin iconos de alérgenos: en la Fase 3 se decidió usar solo el aviso general) | Decisión de Laura en la Fase 1 | 1 | ✅ Aprobada (corregida en la Fase 4) |
 | 15 | Pantalla de carga | Requisito de la PEC, inspirada en la original | 1 | ✅ Aprobada |
 | 16 | Colores de los SVG ajustados a la paleta y sin celeste | Coherencia con la guía | 1 | ✅ Aprobada |
 | 17 | Iconos nuevos dibujados por la IA | Faltaban recursos | 1 | ✅ Aprobada |
@@ -732,15 +1096,52 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 29 | Locales con su nombre completo, horario y tipo de servicio en Inicio y en Dónde estamos | Decisión de Laura en la Fase 1 | 3 | ✅ Aprobada |
 | 30 | Encabezado oculto "Nuestros locales" en Dónde estamos | **Accesibilidad:** la sección del mapa no tiene título visible en Figma | 3 | ✅ Aprobada |
 | 31 | Página `legal.html` con introducción de proyecto académico e índice de anclas | Requisito de Laura (Fase 1); Figma no la tiene | 3 | ✅ Aprobada |
+| 32 | Enlaces del menú sobre rosa en `#3C4A7D` en lugar de `#5B6DB0` | **Accesibilidad:** de 2,68:1 (no llega a 3:1, aunque es texto grande de ≈ 30 px) a 4,62:1 | 4 | ✅ Aprobada (caso 2 de la muestra) |
+| 33 | Texto pequeño sobre azul (Beneficios de Inicio y Cómo funciona de Club) en blanco en lugar de crema | **Accesibilidad:** de 4,01:1 (hace falta 4,5:1) a 4,93:1 | 4 | ✅ Aprobada (caso 3 de la muestra) |
+| 34 | Títulos de los pasos de Club sobre azul en rosa claro `#F0D5E6` en lugar de rosa | **Accesibilidad:** de 2,68:1 a 3,61:1 (texto grande, mínimo 3:1) | 4 | ✅ Aprobada (caso 4 de la muestra) |
+| 35 | Subtítulo del CTA de Inicio ("Échale un ojo…") como texto grande | **Accesibilidad:** crema pequeño sobre naranja da 3,05:1; como texto grande cumple | 4 | ✅ Aprobada |
+| 36 | Botones con las medidas de las páginas de Figma (≈ 60 px de alto, texto Anton ≥ 24 px) en lugar de las de la guía (48 / 40 px) | Las páginas mandan sobre la guía; con texto ≥ 24 px, crema sobre azul y sobre naranja cumplen como texto grande | 4 | ✅ Aprobada |
+| 37 | Franja animada que se pausa con el ratón, queda quieta con movimiento reducido y tendrá un botón de pausa (Fase 6) | **Accesibilidad:** WCAG 2.2.2 (el hover no sirve con teclado) | 4 | ✅ Aprobada |
+| 38 | Subrayado del estado activo (Club y Dónde) de 4 px en lugar de 2 px | **Accesibilidad:** visibilidad del indicador de página actual | 4 | ✅ Aprobada |
+| 39 | Logo con el SVG real de la marca (letras más juntas que en Figma) | El dibujo de Figma era una aproximación del logo | 4 | ✅ Aprobada |
+| 40 | Créditos del footer en crema sólido (en Figma, un crema más apagado) | **Accesibilidad:** más contraste para un texto de 12 px | 4 | ✅ Aprobada |
+| 41 | Texto corrido a 16 px como mínimo (Figma ≈ 14 px); ingredientes, nutrientes y textos de beneficios a 15 px | **Accesibilidad:** legibilidad | 4 | ✅ Aprobada |
+| 42 | Bordes del campo y de la casilla de los formularios en `#3C4A7D` (Figma: azul `#5B6DB0`) | **Accesibilidad:** WCAG 1.4.11, 3:1 para los límites de los controles sobre crema y rosa | 4 | ✅ Aprobada |
+| 43 | Nombres de los bowls (Anton 30 px, sobre rosa) en `#3C4A7D` | **Accesibilidad:** azul sobre rosa da 2,68:1 (mismo criterio que la desviación 32) | 4 | ✅ Aprobada |
+| 44 | Fotos de Te ofrecemos y campo de la newsletter dentro del contenedor de 1120 px (en Figma se salían 15 y 29 px) | Coherencia de la rejilla | 4 | ✅ Aprobada |
+| 45 | Ilustración del CTA con el SVG real `bowls-apilados.svg`, de composición más compacta que el dibujo de Figma; se dimensiona por alto (420 px) | Mismo criterio que la desviación 39: se usa el recurso real | 4 | ✅ Aprobada |
+| 46 | Controles visibles en "Crea tu bowl": radio redondo de 24 px con punto naranja y fila en rosa claro al marcarlo para los tamaños; casilla cuadrada para toppings y extras (Figma: tamaños sin control, toppings con círculo, extras sin control) | **Accesibilidad:** el usuario tiene que ver qué puede marcar y qué ha marcado (WCAG 1.4.11 y 3.3.2); un círculo indica elección única, así que las elecciones múltiples llevan casilla | 4 | 💡 Propuesta, pendiente de Laura |
+| 47 | Mapa de Dónde estamos con el SVG real (`mapa-locales.svg`, 680 × 500) a 700 px de ancho y su proporción (≈ 515 px de alto), arriba de la columna; en Figma el hueco era un marcador de 700 × 760 | Mismo criterio que las desviaciones 39 y 45: se usa el recurso real sin deformarlo | 4 | 💡 Propuesta, pendiente de Laura |
+
+### Recuento por motivo
+
+Para la comparación final. Cada desviación cuenta en su motivo principal. Se actualiza cada vez que se añade una.
+
+| Motivo | Nº | Desviaciones |
+|---|---|---|
+| **Accesibilidad** (contraste, WCAG, alternativas) | 16 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37, 38, 40, 41, 42, 43, 46 💡 |
+| **Datos y contenido** (datos reales, correcciones de Figma, textos nuevos) | 13 | 6, 7, 8, 9, 10, 11, 18, 19, 25, 26, 27, 29, 31 |
+| **Decisiones de diseño** (de Laura o de coherencia visual) | 11 | 5, 13, 14, 15, 16, 20, 22, 36, 39, 45, 47 💡 |
+| **Técnicas** (lo exige la implementación o faltan recursos) | 6 | 12, 17, 21, 23, 28, 44 |
+| **Total** | **46** | Aprobadas, salvo la 46 y la 47 (💡, pendientes de Laura). No cuenta la 3, descartada: es una excepción consciente (abajo) |
+
+
+### Excepciones conscientes de accesibilidad
+
+Lugares donde la web **no cumple WCAG AA a sabiendas**, por decisión de Laura. No son desviaciones de Figma (se mantiene Figma), pero se registran aparte para la comparación final y para la revisión de la Fase 7.
+
+| # | Qué | Ratio | Mínimo AA | Motivo (decisión de Laura) | Alternativa descartada | Fase |
+|---|---|---|---|---|---|---|
+| E1 | Titulares naranjas `#DE593E` sobre rosa `#DFB2CF`: "Vibra Açaí Club" (hero de Inicio), "Nuestros bowls más fresh", "Nuestra buena vibra", "Únete al Club Vibra" (newsletter de Inicio y hero de Club), "Dónde estamos" (hero), "Escríbenos" y "Alérgenos e información nutricional" | **2,04:1** · **no cumple WCAG AA** (1.4.3) | 3:1 (texto grande) | **Identidad visual:** coherencia con el logo, que usa exactamente `#DE593E` desde la Fase 3; otro naranja daría a la marca dos naranjas distintos. La web real ya usa `#F04C31` sobre rosa (1,97:1) | `#BC3A20` (3,03:1), vista en `docs/revisiones/fase-4/muestra-contraste.html` | 4 |
+
+No es excepción, porque WCAG la excluye: "VIBRA AÇAÍ CLUB" del footer, naranja sobre marrón (2,996:1). Es un logotipo y lleva `aria-hidden`.
 
 ## Pendiente
 
 | Tema | Fase |
 |---|---|
-| Fusionar el PR de la Fase 3 (Laura) y marcar la fase como ✅ | 3 |
-| **Muestra del naranja original `#DE593E` frente a un naranja oscuro (candidato `#BC3A20`, 3,03:1) para titulares sobre rosa; elige Laura** antes de dar estilo a esos titulares | 4 |
-| Precarga de las fuentes (`<link rel="preload">`) junto con los `@font-face` | 4 |
-| Franja animada: forma de pausarla o anularla con movimiento reducido (WCAG 2.2.2) | 4 y 6 |
+| Cambio de HTML de la newsletter de Club (`<h2>` fuera de la tarjeta y botón azul), por `maquetador-html`, en un commit propio y validado | 4 |
+| Franja animada: pausa con `:hover` y quieta con movimiento reducido (Fase 4); botón de pausa (Fase 6) | 4 y 6 |
 | Propuesta de móvil y tablet por página (márgenes y reorganización de bloques), aprobada **antes** de programarla | 5 |
 | `video.js`: arrancar el vídeo solo sin movimiento reducido y activar el botón de pausa | 6 |
 | Marcar la lista "Requisitos de la PEC" del README a medida que se cumpla | Cada fase |

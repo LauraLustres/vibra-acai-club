@@ -21,7 +21,7 @@ Comprueba de forma objetiva que lo entregado cumple Figma, las decisiones de `CL
   |---|---|---|
   | `#3C4A7D` sobre rosa `#DFB2CF` | 4,62:1 | Texto pequeño |
   | `#5B6DB0` sobre rosa | 2,68:1 | ✗ Nada de texto |
-  | Naranja sobre rosa | 2,04:1 | Pendiente de decidir (Fase 4) |
+  | Naranja sobre rosa | 2,04:1 | Solo titulares grandes: **excepción consciente** de Laura (Fase 4). Se informa como "excepción aprobada", no como fallo nuevo, y se vigila que no se use en otro texto |
   | Crema sobre azul | 4,01:1 | Solo texto grande |
   | Crema sobre marrón | 9,13:1 | Cualquier texto |
 

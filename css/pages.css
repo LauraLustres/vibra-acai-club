@@ -1,5 +1,1205 @@
 /* ==========================================================================
    Vibra Açaí Club · css/pages.css
-   Ajustes propios de cada página (Inicio, Carta, Club Vibra, Dónde estamos y Legal).
-   Se escribe en la Fase 4 (estilista-css). Vacío en la Fase 3.
+   Secciones exclusivas de cada página, agrupadas por página con un
+   comentario. Cada sección es su propio bloque BEM, sin prefijo de página.
+   - Inicio (aprobado por Laura): .hero, .ofrecemos, .flotantes,
+     .beneficios y .beneficio, .cta-carta, .donde-resumen y .local-resumen,
+     .buena-vibra. (.bowls pasó a components.css: lo comparten Inicio y Carta.)
+   - Carta: .crea (titular, introducción, ilustración del paso 1 y resumen
+     con el total), .alergenos y .cta-club.
+   - Club Vibra: .hero-club y .tarjeta-socio, .ventajas y .ventaja,
+     .como-funciona y .paso-club, y el relleno de .faq.
+   - Dónde estamos: .hero-donde, .locales, .contacto y el relleno de .galeria.
+   - Legal: .hero-legal y .legal (sin frame en Figma: propuesta).
+   Mobile-first: la base solo evita desbordes (el diseño de móvil y tablet se
+   propone en la Fase 5); las medidas de Figma a 1280 px van en
+   @media (min-width: 64em).
    ========================================================================== */
+
+
+/* ##########################################################################
+   INICIO (index.html)
+   Fondos (identidad-visual, tabla 6): rosa (hero) → crema → rosa → azul →
+   naranja → crema → rosa → crema → franja azul → rosa.
+   ########################################################################## */
+
+
+/* ==========================================================================
+   HERO (.hero)
+   Rosa, continúa el header. Titular naranja de 172 px centrado (excepción
+   consciente naranja/rosa, 2,04:1) y, debajo, el vídeo casi a sangre: 16 px
+   de margen a cada lado, 640 px de alto, esquinas rectas.
+   Sin JS (y en la Fase 4) se ve el poster. El botón .hero__pausa tiene
+   [hidden]: aquí no se le da display para no mostrarlo.
+   ========================================================================== */
+
+.hero {
+  padding-block: var(--espacio-m) var(--espacio-hero);   /* Tilde a ≈ 4 px y mayúsculas a ≈ 44 px del borde */
+  background-color: var(--color-rosa);
+}
+
+.hero__titulo {
+  padding-inline: var(--gutter);
+  color: var(--color-naranja);
+  text-align: center;
+}
+
+.hero__media {
+  position: relative;   /* Para el botón de pausa de la Fase 6 */
+  margin: var(--espacio-hero) var(--espacio-s) 0;
+}
+
+.hero__video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (min-width: 64em) {
+  .hero__video {
+    height: var(--alto-hero-video);
+    aspect-ratio: auto;
+  }
+}
+
+
+/* ==========================================================================
+   TE OFRECEMOS (.ofrecemos)
+   Crema. Titular en 3 líneas: dos azules de 102 px (azul sobre crema,
+   4,01:1, texto grande) y "una vibra" naranja de 172 px (3,05:1, texto
+   grande). Párrafo arriba a la izquierda (340 px) y 3 fotos abajo a la
+   derecha (200 px de ancho, 20 px de hueco, alineadas por abajo).
+   overflow: clip para que las frutas flotantes no creen scroll horizontal.
+   ========================================================================== */
+
+.ofrecemos {
+  position: relative;   /* Referencia de .flotantes */
+  overflow: hidden;     /* Respaldo para navegadores sin overflow: clip */
+  overflow: clip;
+}
+
+.ofrecemos__linea {
+  display: block;
+  color: var(--color-azul);
+  font-size: var(--fs-ofrecemos);
+  line-height: var(--lh-ajustado);   /* Interlínea ≈ 100 px en Figma; estas líneas no llevan tildes */
+}
+
+.ofrecemos__linea--grande {
+  margin-block-start: var(--espacio-s);
+  color: var(--color-naranja);
+  font-size: var(--fs-display);
+}
+
+.ofrecemos__texto {
+  max-width: 21.25rem;   /* 340 px */
+  margin-block-start: var(--espacio-l);
+}
+
+.ofrecemos__fotos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--espacio-2xs);
+  margin-block-start: var(--espacio-l);
+}
+
+.ofrecemos__foto img {
+  width: 100%;
+  aspect-ratio: 200 / 240;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+.ofrecemos__foto--circulo img {
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.ofrecemos__foto:last-child img {
+  aspect-ratio: 200 / 260;
+}
+
+@media (min-width: 64em) {
+  .ofrecemos > .contenedor {
+    display: grid;
+    grid-template-columns: minmax(0, 21.25rem) minmax(0, 1fr);
+  }
+
+  .ofrecemos__titulo {
+    grid-column: 1 / -1;
+  }
+
+  /* Párrafo a ≈ 538 px del borde de la sección */
+  .ofrecemos__texto {
+    grid-column: 1;
+    align-self: start;
+    margin-block-start: var(--espacio-titulo);
+  }
+
+  /* Fotos abajo a la derecha: base a ≈ 844 px del borde de la sección */
+  .ofrecemos__fotos {
+    grid-column: 2;
+    grid-template-columns: repeat(3, minmax(0, 12.5rem));   /* 200 px (menos entre 1024 y 1279 px, sin desbordar) */
+    justify-self: end;
+    align-self: end;
+    gap: var(--espacio-fotos);
+    margin-block-start: var(--espacio-xl);
+  }
+}
+
+
+/* ==========================================================================
+   FRUTAS FLOTANTES Y BOWL RECORTADO (.flotantes) — Inicio
+   No están en Figma (desviación 14 aprobada). Decoración (aria-hidden),
+   colocada sin tapar texto ni fotos. Composición pedida por Laura: el bowl
+   arriba a la derecha y la fruta agrupada alrededor del titular, inspirada
+   en la web original (una baya tras "Te ofrecemos", la fresa tras "un
+   espacio, un sabor," y la otra baya junto a "una vibra"). Posiciones en %
+   del ancho de la sección y top en rem. Sin animación: el parallax
+   (data-parallax) llega en la Fase 6.
+   Se muestran solo desde 1280 px (80em). Por debajo, ocultas: en móvil y
+   tablet no hay hueco libre, y entre 1024 y 1279 px se revisará en la Fase 5.
+   ========================================================================== */
+
+.flotantes {
+  display: none;
+}
+
+/* Solo desde 1280 px: a 1024 px el bowl y la baya 1 tapaban el titular */
+@media (min-width: 80em) {
+  .flotantes {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .flotantes__item {
+    position: absolute;
+  }
+
+  /* Bowl recortado: arriba a la derecha, a la altura de "Te ofrecemos" */
+  .flotantes__item--bowl {
+    top: 4rem;
+    right: 3%;
+    width: 15.5rem;        /* 248 px */
+  }
+
+  /* Baya 1: a la derecha de "Te ofrecemos" (x ≈ 670, y ≈ 100–173 a 1280 px;
+     no baja hasta la línea 2, que empieza en y ≈ 200) */
+  .flotantes__item--baya-1 {
+    top: 6.25rem;
+    left: 52.34%;
+    width: 4.5rem;         /* 72 px */
+  }
+
+  /* Baya 2: a la derecha de "una vibra" */
+  .flotantes__item--baya-2 {
+    top: 24rem;
+    left: 61%;
+    width: 5rem;           /* 80 px */
+  }
+
+  /* Fresa: bajo el bowl, a la derecha del final de "un espacio, un sabor,"
+     (x ≈ 965–1065, y ≈ 305–388 a 1280 px; la línea 2 acaba en x ≈ 948) */
+  .flotantes__item--fresa {
+    top: 19.0625rem;
+    left: 75.39%;
+    width: 6.25rem;        /* 100 px */
+  }
+}
+
+
+/* ==========================================================================
+   BENEFICIOS (.beneficios y .beneficio)
+   Azul. Titular crema centrado (texto grande, 4,01:1, lo pone layout.css) y
+   5 columnas de 224 px: icono en círculo (.icono-circulo), título Red Hat 700
+   de 16 px y texto de 15 px, ambos en blanco opaco (4,93:1) y de ≈ 150 px de
+   ancho. Figma usaba crema con transparencia: no se copia.
+   ========================================================================== */
+
+.beneficios__titulo {
+  text-align: center;
+}
+
+.beneficios__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--espacio-xl) 0;
+  margin-block-start: var(--espacio-xl);
+}
+
+.beneficio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--color-blanco);
+}
+
+.beneficio__titulo,
+.beneficio__texto {
+  max-width: 9.375rem;   /* 150 px */
+}
+
+.beneficio__titulo {
+  margin-block-start: var(--espacio-m);
+  font-family: var(--font-texto);
+  font-weight: 700;
+  font-size: var(--fs-beneficio-titulo);
+  line-height: var(--lh-texto);
+  text-transform: none;
+}
+
+.beneficio__texto {
+  margin-block-start: var(--espacio-s);
+  font-weight: 400;
+  font-size: var(--fs-detalle);
+  line-height: var(--lh-detalle);
+}
+
+@media (min-width: 64em) {
+  /* Titular (tilde) a ≈ 133 px del borde y ≈ 150 px de azul bajo los textos */
+  .beneficios {
+    padding-block: var(--espacio-seccion-amplio);
+  }
+
+  /* Iconos a ≈ 324 px del borde; columnas de 224 px (centros en x 180…1076) */
+  .beneficios__lista {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    margin-block-start: var(--espacio-seccion-corto);
+  }
+}
+
+
+/* ==========================================================================
+   CTA CARTA (.cta-carta)
+   Naranja. Titular crema de 110 px (3,05:1, texto grande), subtítulo de
+   24 px en Red Hat 500 (texto grande, desviación 16), botón azul y la
+   ilustración a la derecha, dimensionada por alto (≈ 420 px de tinta, de
+   ≈ 112 a ≈ 532 px del borde, terminando en x ≈ 1145). Su composición no es
+   la del dibujo de Figma, así que el ancho no coincide.
+   Escritorio: el texto y la ilustración comparten celda de la rejilla
+   (áreas superpuestas, sin position: absolute) para que el titular pueda
+   pasar por encima de la parte vacía del SVG y partirse como en Figma
+   ("¿Quieres algo más / en tu vibra?").
+   ========================================================================== */
+
+.cta-carta__contenedor {
+  display: grid;
+  gap: var(--espacio-l);
+}
+
+.cta-carta__titulo {
+  font-size: var(--fs-cta);
+}
+
+.cta-carta__intro {
+  margin-block: var(--espacio-s) var(--espacio-l);
+  font-weight: 500;
+  font-size: var(--fs-subtitulo);
+  line-height: var(--lh-texto);
+}
+
+.cta-carta__ilustracion {
+  width: min(100%, 26.5625rem);   /* 425 px */
+}
+
+@media (min-width: 64em) {
+  .cta-carta {
+    /* 88 + 24 + 420 (ilustración) + 88 = 620 px, como en Figma */
+    padding-block: var(--espacio-seccion-corto);
+  }
+
+  /* Columnas: texto (x 80–685) e ilustración de 425 px que acaba en x 1143 */
+  .cta-carta__contenedor {
+    /* La ilustración se dimensiona por alto: su columna toma el ancho que
+       salga de la proporción del SVG. Tinta hasta x ≈ 1145. */
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0;
+    padding-inline-end: 3.3125rem;   /* 53 px: caja hasta x ≈ 1147 */
+  }
+
+  .cta-carta__texto {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    position: relative;   /* Por encima de la ilustración */
+    z-index: 1;
+    margin-block-start: var(--espacio-m);   /* Mayúsculas a ≈ 115 px del borde */
+  }
+
+  /* 110 px con la interlínea general (1,1; Figma ≈ 124 px entre líneas):
+     "¿Quieres algo más" (≈ 7,44 em de tinta) cabe en 8 em y "en" ya no,
+     así que pasa a la 2.ª línea. Invade la zona de la ilustración, como en
+     Figma. Subtítulo ≈ 24 px bajo el titular y botón ≈ 32 px bajo el
+     subtítulo (margen base de .cta-carta__intro). */
+  .cta-carta__titulo {
+    max-width: 8em;
+  }
+
+  .cta-carta__intro {
+    margin-block-start: var(--espacio-m);
+  }
+
+  .cta-carta__ilustracion {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    width: auto;
+    height: var(--alto-ilustracion-cta);    /* El ancho sale de la proporción (≈ 369 px) */
+    margin-block-start: var(--espacio-m);   /* Tinta de ≈ 112 a ≈ 532 px del borde */
+  }
+}
+
+
+/* ==========================================================================
+   DÓNDE ESTAMOS, RESUMEN (.donde-resumen y .local-resumen)
+   Crema. Titular naranja de 84 px (3,05:1, texto grande). Mapa de 680 ×
+   500 px a la izquierda e información (380 px) a la derecha: dos locales y
+   "Síguenos", separados por líneas punteadas azules de 2 px. Nombres en
+   Anton 30 px naranja (3,05:1, texto grande); dirección y horario en azul
+   texto. El número del pin (.pin-numero) está en components.css.
+   ========================================================================== */
+
+.donde-resumen__contenedor {
+  display: grid;
+  gap: var(--espacio-l);
+}
+
+.donde-resumen__titulo {
+  color: var(--color-naranja);
+}
+
+.donde-resumen__mapa {
+  width: 100%;
+}
+
+.local-resumen,
+.donde-resumen__siguenos {
+  padding-block-end: var(--espacio-local);
+  border-bottom: var(--borde-punteado) dashed var(--color-azul);
+}
+
+.local-resumen + .local-resumen,
+.donde-resumen__siguenos {
+  padding-block-start: var(--espacio-m);
+}
+
+.local-resumen__nombre {
+  color: var(--color-naranja);
+  font-size: var(--fs-card-titulo);
+}
+
+.local-resumen__direccion,
+.local-resumen__horario,
+.donde-resumen__siguenos p {
+  margin-block-start: var(--espacio-3xs);
+  color: var(--color-azul-texto);
+}
+
+@media (min-width: 64em) {
+  .donde-resumen {
+    padding-block-start: var(--espacio-2xl);   /* Mayúsculas a ≈ 73 px del borde */
+  }
+
+  /* Mapa (x 80–759) e información (x 820–1199) */
+  .donde-resumen__contenedor {
+    grid-template-columns: minmax(0, 42.5rem) minmax(0, 23.75rem);
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .donde-resumen__titulo {
+    grid-column: 1 / -1;
+  }
+
+  .donde-resumen__mapa,
+  .donde-resumen__info {
+    margin-block-start: var(--espacio-titulo);   /* A ≈ 200 px del borde */
+  }
+
+  .donde-resumen__info {
+    align-self: start;
+  }
+
+  .local-resumen + .local-resumen,
+  .donde-resumen__siguenos {
+    padding-block-start: var(--espacio-titulo);   /* ≈ 46 px de la línea al siguiente nombre */
+  }
+}
+
+
+/* ==========================================================================
+   NUESTRA BUENA VIBRA (.buena-vibra)
+   Rosa. Imagen de 520 × 640 px con radio de card a la izquierda y, a la
+   derecha (≈ 484 px), el titular naranja de 84 px (excepción consciente,
+   2,04:1) y dos párrafos en azul texto (4,62:1).
+   ========================================================================== */
+
+.buena-vibra__contenedor {
+  display: grid;
+  gap: var(--espacio-l);
+}
+
+.buena-vibra__imagen {
+  width: 100%;
+  aspect-ratio: 520 / 640;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+.buena-vibra__titulo {
+  color: var(--color-naranja);
+}
+
+.buena-vibra__texto p {
+  margin-block-start: var(--espacio-l);
+}
+
+@media (min-width: 64em) {
+  .buena-vibra {
+    padding-block-start: var(--espacio-seccion-medio);   /* Imagen a 80 px del borde */
+  }
+
+  /* Imagen (x 80–599), hueco de 85 px y texto (x 684–1167) */
+  .buena-vibra__contenedor {
+    grid-template-columns: minmax(0, 32.5rem) minmax(0, 30.25rem);
+    gap: 0 5.3125rem;
+  }
+
+  /* Interlínea amplia de Figma (127 px entre líneas con 84 px de letra).
+     Con 1,5 la mayúscula queda ≈ 26 px por debajo del borde de la caja,
+     así que basta con 24 px de margen para llegar a ≈ 131 px. */
+  .buena-vibra__titulo {
+    margin-block-start: var(--espacio-m);
+    line-height: var(--lh-titular-amplio);
+  }
+
+  /* ≈ 60 px de tinta a tinta (la caja del titular ya deja ≈ 27 px bajo la
+     línea base) y ≈ 40 px entre párrafos (32 px de caja + el aire de línea) */
+  .buena-vibra__titulo + p {
+    margin-block-start: var(--espacio-l);
+  }
+}
+
+
+/* ==========================================================================
+   GALERÍA Y NEWSLETTER DE INICIO: rellenos de sección de Figma.
+   (Los componentes .galeria y .newsletter están en components.css.)
+   ========================================================================== */
+
+@media (min-width: 64em) {
+  /* Titular a ≈ 99 px del borde; botón a ≈ 35 px del final */
+  .pagina-inicio .galeria {
+    padding-block: var(--espacio-seccion-corto) var(--espacio-l);
+  }
+
+  /* Titular a ≈ 87 px del borde; ≈ 83 px de rosa bajo el botón */
+  .pagina-inicio .newsletter {
+    padding-block: var(--espacio-seccion-medio);
+  }
+
+  /* "Únete al Club Vibra" en una línea, como en Figma (≈ 588 px en una
+     columna de 592 px: no desborda). Solo en Inicio: la tarjeta de Club es
+     otra variante. */
+  .pagina-inicio .newsletter__titulo {
+    white-space: nowrap;
+  }
+}
+
+
+/* ##########################################################################
+   CARTA (carta.html)
+   Fondos: rosa (header) → crema (crea y Nuestros bowls, fondo continuo) →
+   rosa (alérgenos) → naranja (CTA) → marrón (pie).
+   Los componentes del formulario (.paso, .opcion-tamano, .opcion-check,
+   .fila-precio) y .bowls--carta están en components.css.
+   ########################################################################## */
+
+
+/* ==========================================================================
+   CREA TU BOWL (.crea)
+   Crema. Titular naranja de 150 px en 2 líneas (sobre crema 3,05:1, texto
+   grande), con interlínea 1 (Figma: 150 px entre líneas; "Crea tu propio" no
+   tiene descendentes, así que la tilde de la Í no choca). Introducción
+   (no está en Figma, aprobada) en texto pequeño. Formulario de 3 pasos y
+   resumen con el total (no está en Figma, desviación 28).
+   ========================================================================== */
+
+.crea__titulo {
+  max-width: min(100%, 7em);   /* Corta tras "propio" (≈ 5,75 em de tinta; con "bowl", ≈ 7,65 em) */
+  color: var(--color-naranja);
+  font-size: var(--fs-hero-pagina);
+  line-height: var(--lh-ajustado);
+}
+
+/* 32 px: deja sitio a la cedilla de "açaí", que baja por debajo de la caja */
+.crea__intro {
+  max-width: 35rem;   /* 560 px */
+  margin-block-start: var(--espacio-l);
+}
+
+.crea__formulario {
+  margin-block-start: var(--espacio-xl);
+}
+
+/* Ilustración del paso 1 (decorativa): solo en escritorio por ahora (Fase 5) */
+.paso__ilustracion {
+  display: none;
+}
+
+/* --- Resumen con el total (sin JS, el output muestra "—") --- */
+.crea__resumen {
+  width: fit-content;
+  max-width: 100%;
+  margin-block-start: var(--espacio-2xl);
+  padding: var(--espacio-m) var(--espacio-l);
+  border-radius: var(--radius-card);
+  background-color: var(--color-rosa-claro);   /* Azul texto sobre rosa claro: 6,23:1 */
+  color: var(--color-azul-texto);
+}
+
+.crea__total {
+  font-weight: 700;
+  font-size: var(--fs-price);
+  line-height: var(--lh-opcion);
+}
+
+.crea__desglose {
+  margin-block-start: var(--espacio-2xs);
+  font-weight: 400;
+  font-size: var(--fs-detalle);
+  line-height: var(--lh-detalle);
+}
+
+@media (min-width: 64em) {
+  .crea {
+    padding-block-end: var(--espacio-2xl);
+  }
+
+  /* Tinta de "Crea tu propio" a ≈ 160 px del borde (Figma 164) */
+  .crea__titulo {
+    margin-block-start: var(--espacio-xl);
+  }
+
+  /* Paso 1: tamaños a la izquierda e ilustración a la derecha, centrada en
+     vertical con los tamaños. La <legend> no entra en la rejilla. */
+  .crea .paso:has(> .paso__ilustracion) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;   /* 1120 − ≈ 182 px de ilustración: caben los 925 px de tamaños */
+  }
+
+  .crea .paso:has(> .paso__ilustracion) > :is(.paso__ayuda, .paso__opciones) {
+    grid-column: 1;
+  }
+
+  .paso__ilustracion {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    width: auto;
+    height: var(--alto-ilustracion-paso);   /* Por alto: el SVG no tiene la composición de Figma */
+    margin-block-start: var(--espacio-l);    /* El mismo margen que la lista */
+  }
+}
+
+
+/* ==========================================================================
+   ALÉRGENOS (.alergenos)
+   Rosa, ≈ 360 px de alto con el contenido centrado en vertical: icono en
+   círculo crema (.icono-circulo--crema) y, a 32 px (Figma ≈ 35), el
+   titular naranja de 44 px (excepción consciente E1, 2,04:1) y el texto
+   en azul texto (4,62:1).
+   ========================================================================== */
+
+.alergenos__contenedor {
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-m);
+}
+
+.alergenos__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-alergenos-titulo);
+}
+
+.alergenos__texto p {
+  max-width: 29.375rem;   /* 470 px: 2 líneas como en Figma */
+  margin-block-start: var(--espacio-2xs);
+}
+
+@media (min-width: 64em) {
+  .alergenos {
+    display: grid;
+    align-content: center;
+    min-height: var(--alto-alergenos);
+  }
+
+  .alergenos__contenedor {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-l);
+  }
+}
+
+
+/* ==========================================================================
+   CTA CLUB (.cta-club)
+   Naranja, ≈ 420 px. "Únete al Club Vibra" crema centrado, 110 px (3,05:1,
+   texto grande), y el botón azul normal centrado a 16 px.
+   ========================================================================== */
+
+.cta-club__contenedor {
+  display: grid;
+  justify-items: center;
+  gap: var(--espacio-s);
+  text-align: center;
+}
+
+.cta-club__titulo {
+  font-size: var(--fs-cta);
+}
+
+@media (min-width: 64em) {
+  /* Tinta a ≈ 114 px del borde (con el relleno general) y 420 px de alto */
+  .cta-club {
+    min-height: var(--alto-cta-club);
+  }
+}
+
+
+/* ##########################################################################
+   CLUB VIBRA (club-vibra.html)
+   Fondos: rosa (hero) → crema (ventajas) → azul (cómo funciona) → naranja
+   (newsletter con tarjeta crema, opción A) → crema (preguntas) → marrón.
+   La newsletter (.newsletter--tarjeta), la insignia naranja y .faq están en
+   components.css.
+   ########################################################################## */
+
+
+/* ==========================================================================
+   HERO DE CLUB (.hero-club y .tarjeta-socio)
+   Rosa, ≈ 728 px. A la izquierda (≈ 630 px): "Únete al / Club Vibra" naranja
+   de 150 px (excepción consciente E1, 2,04:1) con interlínea 1 (Figma: 143 px
+   entre líneas), la introducción de 20 px en azul texto (4,62:1, ≈ 400 px) y
+   el botón azul. A la derecha, la tarjeta de socio decorativa (aria-hidden),
+   girada −5° (estático), centrada en vertical con el texto.
+   overflow: clip para que la tarjeta girada no cree scroll horizontal.
+   ========================================================================== */
+
+.hero-club {
+  overflow: hidden;   /* Respaldo para navegadores sin overflow: clip */
+  overflow: clip;
+}
+
+.hero-club__contenedor {
+  display: grid;
+  gap: var(--espacio-xl);
+}
+
+.hero-club__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-hero-pagina);
+  line-height: var(--lh-ajustado);
+}
+
+.hero-club__intro {
+  max-width: 25rem;   /* 400 px: 2 líneas */
+  margin-block: var(--espacio-m) var(--espacio-l);
+  font-size: var(--fs-intro-hero);
+}
+
+/* --- Tarjeta de socio (💡 propuesta de la sesión principal) ---
+   Azul, 440 × 270 px, radio de card. "Vibra!" en Anton naranja: es decorativo
+   y lleva aria-hidden, pero se ve; naranja/azul da 1,32:1 (anotado como
+   diferencia). "Club member" y el número en blanco (texto pequeño sobre
+   azul, 4,93:1; en Figma eran crema, 4,01:1). */
+.tarjeta-socio {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  width: min(100%, var(--ancho-tarjeta-socio));
+  aspect-ratio: 440 / 270;
+  justify-self: center;
+  padding: var(--espacio-xl) var(--espacio-l) var(--espacio-l);
+  border-radius: var(--radius-card);
+  background-color: var(--color-azul);
+  color: var(--color-blanco);
+  transform: rotate(var(--giro-tarjeta-movil));
+}
+
+.tarjeta-socio__marca {
+  color: var(--color-naranja);
+  font-family: var(--font-titular);
+  font-size: var(--fs-tarjeta-marca);
+  line-height: var(--lh-titular);
+  text-transform: uppercase;
+}
+
+.tarjeta-socio__tipo {
+  font-weight: 500;
+  font-size: var(--fs-mini);
+  text-transform: uppercase;
+}
+
+.tarjeta-socio__numero {
+  align-self: end;
+  font-weight: 400;
+  font-size: var(--fs-beneficio-titulo);   /* 16 px */
+}
+
+@media (min-width: 64em) {
+  /* Termina a ≈ 144 px bajo el botón (alto total ≈ 728 px) */
+  .hero-club {
+    padding-block-end: var(--espacio-seccion-amplio);
+  }
+
+  .hero-club__contenedor {
+    grid-template-columns: minmax(0, 39.375rem) minmax(0, 1fr);   /* 630 px de texto */
+    align-items: center;
+    gap: 0;
+  }
+
+  /* Tinta de "Únete al" a ≈ 122 px del borde */
+  .hero-club__titulo {
+    margin-block-start: var(--espacio-2xs);
+  }
+
+  /* Caja girada de ≈ 462 × 307 px que termina en x ≈ 1206, como en Figma */
+  .tarjeta-socio {
+    justify-self: end;
+    transform: rotate(var(--giro-tarjeta));
+  }
+}
+
+
+/* ==========================================================================
+   VENTAJAS (.ventajas y .ventaja)
+   Crema, ≈ 700 px. Titular naranja de 80 px centrado (3,05:1, texto
+   grande). 3 columnas de 240 px en una rejilla centrada de 1000 px (centros
+   en x ≈ 260 / 640 / 1020; Figma 255 / 640 / 1024): icono en círculo rosa,
+   título Red Hat 700 de 18 px y texto de 15 px, todo en azul texto y
+   centrado.
+   ========================================================================== */
+
+.ventajas__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-h2-club);
+  text-align: center;
+}
+
+.ventajas__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ancho-columna-club)), 1fr));
+  gap: var(--espacio-xl) var(--espacio-l);
+  max-width: var(--ancho-rejilla-club);
+  margin: var(--espacio-xl) auto 0;
+}
+
+.ventaja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--color-azul-texto);
+}
+
+.ventaja__titulo {
+  margin-block-start: var(--espacio-m);
+  font-family: var(--font-texto);
+  font-weight: 700;
+  font-size: var(--fs-ventaja-titulo);
+  line-height: var(--lh-texto);
+  text-transform: none;
+}
+
+.ventaja__texto {
+  max-width: var(--ancho-columna-club);
+  margin-block-start: var(--espacio-l);
+  font-weight: 400;
+  font-size: var(--fs-detalle);
+  line-height: var(--lh-detalle);
+}
+
+@media (min-width: 64em) {
+  .ventajas {
+    min-height: var(--alto-ventajas);
+  }
+
+  /* Iconos a ≈ 290 px del borde */
+  .ventajas__lista {
+    grid-template-columns: repeat(3, var(--ancho-columna-club));
+    justify-content: space-between;
+    gap: 0;
+    margin-block-start: var(--espacio-3xl);
+  }
+}
+
+
+/* ==========================================================================
+   CÓMO FUNCIONA (.como-funciona y .paso-club)
+   Azul, ≈ 620 px, contenido centrado en vertical. Titular crema de 80 px
+   centrado (texto grande, 4,01:1, color de layout.css). 3 pasos que empiezan
+   en x 140 / 524 / 908 (384 px de paso): insignia naranja
+   (.paso__numero--naranja) y título Anton 38 px en rosa claro (desviación
+   34, 3,61:1, texto grande) en una fila, y el texto blanco (desviación 33,
+   4,93:1) de ≈ 240 px debajo, alineado a la izquierda.
+   ========================================================================== */
+
+.como-funciona__titulo {
+  font-size: var(--fs-h2-club);
+  text-align: center;
+}
+
+.como-funciona__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--espacio-xl) var(--espacio-l);
+  margin-block-start: var(--espacio-xl);
+}
+
+/* Insignia y título en una fila; el texto ocupa las 2 columnas */
+.paso-club {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;   /* La lista estira los 3 li: sin esto, el sobrante baja la insignia del paso más corto */
+  align-items: center;
+  column-gap: var(--espacio-m);   /* Figma ≈ 26 px */
+}
+
+.paso-club__titulo {
+  color: var(--color-rosa-claro);
+  font-size: var(--fs-paso-club-titulo);
+}
+
+.paso-club__texto {
+  grid-column: 1 / -1;
+  max-width: var(--ancho-columna-club);
+  margin-block-start: var(--espacio-titulo);   /* 44 px: ≈ 40 px de la insignia a la tinta, como en Figma */
+  color: var(--color-blanco);
+}
+
+@media (min-width: 64em) {
+  /* Contenido centrado en 620 px: titular (tilde) a ≈ 160 px del borde */
+  .como-funciona {
+    display: grid;
+    align-content: center;
+    min-height: var(--alto-como-funciona);
+  }
+
+  /* Fila de insignias a ≈ 80 px bajo el titular */
+  /* Columnas fluidas entre 64em y 80em (con las fijas había scroll a 1024 px, hallazgo H1 de revisor-qa) */
+  .como-funciona__lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 var(--espacio-l);
+    padding-inline-start: var(--sangria-rejilla-club);
+    margin-block-start: var(--espacio-seccion-medio);
+  }
+}
+
+@media (min-width: 80em) {
+  /* Desde 1280 px, las columnas de Figma: x 140 / 524 / 908 */
+  .como-funciona__lista {
+    grid-template-columns:
+      minmax(0, var(--paso-columna-club))
+      minmax(0, var(--paso-columna-club))
+      minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+
+/* ==========================================================================
+   PREGUNTAS FRECUENTES DE CLUB: relleno de sección de Figma.
+   (El componente .faq está en components.css.)
+   Titular naranja de 84 px a la izquierda (sobre crema, 3,05:1).
+   ========================================================================== */
+
+@media (min-width: 64em) {
+  /* Titular a ≈ 82–90 px del borde; 1.ª pregunta a ≈ 224 px (Figma 230) */
+  .pagina-club .faq {
+    padding-block-start: var(--espacio-seccion-medio);
+  }
+}
+
+
+/* ##########################################################################
+   DÓNDE ESTAMOS (donde-estamos.html)
+   Fondos: rosa (hero) → crema (locales) → rosa (contacto) → crema
+   (galería) → marrón. .card-local, .formulario y .galeria están en
+   components.css.
+   ########################################################################## */
+
+
+/* ==========================================================================
+   HERO DE DÓNDE (.hero-donde)
+   Rosa, ≈ 468 px (corregido: la sesión principal había medido 650 desde
+   la parte de arriba del header). "Dónde estamos" naranja de 190 px
+   (excepción consciente E1, 2,04:1), centrado y, desde 64em, en una línea
+   que sale ≈ 20 px por cada lado del contenedor, como en Figma. Intro de
+   20 px en azul texto (4,62:1), centrada.
+   overflow: clip evita el scroll horizontal; en el hero no hay nada
+   enfocable, así que no recorta ningún foco.
+   ========================================================================== */
+
+.hero-donde {
+  overflow: hidden;   /* Respaldo para navegadores sin overflow: clip */
+  overflow: clip;
+  text-align: center;
+}
+
+.hero-donde__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-hero-donde);
+}
+
+.hero-donde__intro {
+  margin-block-start: var(--espacio-m);
+  font-size: var(--fs-intro-hero);
+}
+
+@media (min-width: 64em) {
+  /* 120 + 209 (titular) + 24 + 30 (intro) + 80 = ≈ 463 px (Figma 468):
+     mayúsculas a ≈ 142 px del borde e intro a ≈ 360 px */
+  .hero-donde {
+    padding-block: var(--espacio-hero-donde) var(--espacio-seccion-medio);
+  }
+
+  /* Una línea, centrada aunque mida más que el contenedor */
+  .hero-donde__titulo {
+    margin-inline: calc(-1 * var(--desborde-hero-donde));
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+}
+
+
+/* ==========================================================================
+   LOCALES (.locales)
+   Crema. Mapa (SVG real de 680 × 500) a 700 px de ancho y alto automático
+   (≈ 515 px), arriba a la izquierda (💡 propuesta de la sesión principal:
+   en Figma el hueco era un marcador de 700 × 760). A la derecha (380 px),
+   las 2 tarjetas de local (.card-local) apiladas con 32 px de hueco.
+   ========================================================================== */
+
+.locales__contenedor {
+  display: grid;
+  gap: var(--espacio-xl);
+}
+
+.locales__mapa {
+  width: 100%;
+}
+
+.locales__lista {
+  display: grid;
+  gap: var(--espacio-l);
+}
+
+@media (min-width: 64em) {
+  /* Mapa e imagen de la 1.ª tarjeta a 70 px del borde */
+  .locales {
+    padding-block: var(--espacio-seccion-bajo) var(--espacio-2xl);
+  }
+
+  /* Mapa (x 80–779) y tarjetas (x 820–1199) */
+  .locales__contenedor {
+    grid-template-columns: minmax(0, var(--ancho-mapa)) minmax(0, var(--ancho-columna-local));
+    justify-content: space-between;
+    align-items: start;
+    gap: 0;
+  }
+}
+
+
+/* ==========================================================================
+   CONTACTO (.contacto)
+   Rosa. A la izquierda (≈ 526 px): "Escríbenos" naranja de 96 px en una
+   línea (excepción consciente E1), párrafo de ≈ 320 px y el enlace
+   @vibracaiclub en Red Hat 700 del tamaño del párrafo (siempre subrayado:
+   no depende solo del color, 1.4.1).
+   A la derecha (≈ 562 px, x 639–1200), el formulario: campos de 58 px con
+   12 px de hueco, mensaje de 132 px y botón azul a 16 px (Figma ≈ 20).
+   ========================================================================== */
+
+.contacto__contenedor {
+  display: grid;
+  gap: var(--espacio-xl);
+}
+
+.contacto__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-h2-contacto);
+}
+
+.contacto__texto p:not(.contacto__instagram) {
+  max-width: 20rem;   /* 320 px: 3 líneas */
+  margin-block-start: var(--espacio-xs);
+}
+
+/* ≈ 40 px de tinta bajo el párrafo (32 px de caja + el aire de línea) */
+.contacto__instagram {
+  margin-block-start: var(--espacio-l);
+  font-weight: 700;
+  font-size: var(--fs-body);
+}
+
+.contacto__formulario > * + * {
+  margin-block-start: var(--espacio-xs);
+}
+
+.contacto__formulario .formulario__input {
+  min-height: var(--alto-input-contacto);
+}
+
+.contacto__formulario .formulario__input--area {
+  min-height: var(--alto-textarea);
+}
+
+.contacto__formulario .boton {
+  margin-block-start: var(--espacio-s);
+}
+
+@media (min-width: 64em) {
+  /* Mayúsculas a ≈ 81 px del borde (Figma 83) y botón a ≈ 390 px */
+  .contacto {
+    padding-block: var(--espacio-seccion-bajo) var(--espacio-seccion-medio);
+  }
+
+  /* Texto en 1fr (≈ 526 px, x 80–606) y formulario de 562 px desde x ≈ 638.
+     min-content en la 1.ª columna: el titular sin partir nunca se monta
+     sobre el formulario; si falta sitio (≈ 1024 px), encoge el formulario. */
+  .contacto__contenedor {
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, 35.125rem);
+    column-gap: var(--espacio-l);
+  }
+
+  .contacto__titulo {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+
+  /* Primer campo a ≈ 102 px del borde (Figma ≈ 100) */
+  .contacto__formulario {
+    margin-block-start: var(--espacio-l);
+  }
+}
+
+
+/* ==========================================================================
+   GALERÍA DE DÓNDE: relleno de sección de Figma.
+   El componente (components.css) ya da el titular de 66 px, las fotos a
+   56 px y el botón a 32 px; Dónde solo cambia los rellenos: titular a
+   ≈ 73 px del borde y ≈ 57 px de crema bajo el botón (Inicio usa 88 y 32).
+   ========================================================================== */
+
+@media (min-width: 64em) {
+  .pagina-donde .galeria {
+    padding-block: var(--espacio-2xl);
+  }
+}
+
+
+/* ##########################################################################
+   LEGAL (legal.html)
+   💡 Sin frame en Figma: propuesta de la sesión principal para Laura, con
+   los componentes y tokens de las demás páginas. Fondos: rosa (hero) →
+   crema (contenido) → marrón (pie).
+   ########################################################################## */
+
+
+/* ==========================================================================
+   HERO DE LEGAL (.hero-legal)
+   Rosa. Titular de 84 px centrado; intro de 20 px en azul texto (4,62:1)
+   de ≈ 640 px; índice de anclas en una fila centrada que envuelve.
+   ⚠️ Titular naranja sobre rosa (2,04:1): pendiente de que Laura lo incluya
+   en la excepción E1. El color está SOLO en la regla .hero-legal__titulo;
+   la alternativa es var(--color-azul-texto) (4,62:1).
+   ========================================================================== */
+
+.hero-legal {
+  text-align: center;
+}
+
+.hero-legal__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-h2);   /* Es un h1: base.css le daría --fs-display */
+}
+
+.hero-legal__intro {
+  max-width: var(--ancho-intro-legal);
+  margin: var(--espacio-m) auto 0;
+  font-size: var(--fs-intro-hero);
+}
+
+/* La lista del índice no tiene clase: se le quitan aquí viñetas y sangría */
+.hero-legal__indice ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-2xs) var(--espacio-l);
+  margin-block-start: var(--espacio-l);
+  padding: 0;
+  list-style: none;
+}
+
+/* Siempre subrayados (1.4.1); el hover solo engrosa el subrayado: el
+   naranja no llega a 4,5:1 sobre rosa */
+.hero-legal__indice a {
+  font-weight: 700;
+  font-size: var(--fs-intro-hero);
+}
+
+.hero-legal__indice a:hover {
+  text-decoration-thickness: var(--grosor-subrayado);
+}
+
+@media (min-width: 64em) {
+  .hero-legal {
+    padding-block-end: var(--espacio-seccion-medio);
+  }
+}
+
+
+/* ==========================================================================
+   CONTENIDO LEGAL (.legal y .legal__apartado)
+   Crema. Columna de lectura de 720 px centrada en el contenedor (💡 mía:
+   el hero y el índice van centrados, y así la columna queda en el mismo
+   eje; el texto se alinea a la izquierda). Títulos en Anton 44 px naranja
+   (sobre crema, 3,05:1, texto grande); párrafos en azul texto con
+   interlínea 1,6 y 16 px entre ellos. Entre apartados, línea discontinua
+   de 2 px en azul texto con 48 px de aire a cada lado (como el FAQ de Club).
+   Las anclas ya quedan bajo el header gracias a scroll-padding-top (base.css).
+   ========================================================================== */
+
+.legal {
+  max-width: var(--ancho-lectura);
+}
+
+.legal__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-alergenos-titulo);
+}
+
+.legal__apartado p {
+  margin-block-start: var(--espacio-s);
+  line-height: var(--lh-lectura);
+}
+
+.legal__titulo + p {
+  margin-block-start: var(--espacio-m);
+}
+
+.legal__apartado + .legal__apartado {
+  margin-block-start: var(--espacio-xl);
+  padding-block-start: var(--espacio-xl);
+  border-top: var(--borde-punteado) dashed var(--color-azul-texto);
+}
+
+@media (min-width: 64em) {
+  .pagina-legal .seccion--crema {
+    padding-block: var(--espacio-seccion-corto);
+  }
+}

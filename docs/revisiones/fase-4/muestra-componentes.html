@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Muestra de componentes · Fase 4 (parte A) · Vibra Açaí Club</title>
+  <link rel="stylesheet" href="../../../css/tokens.css">
+  <link rel="stylesheet" href="../../../css/base.css">
+  <link rel="stylesheet" href="../../../css/layout.css">
+  <link rel="stylesheet" href="../../../css/components.css">
+  <link rel="stylesheet" href="../../../css/pages.css">
+  <link rel="stylesheet" href="../../../css/utilities.css">
+  <style>
+    /* Solo para esta página de revisión: títulos y bandas más compactos.
+       Usa las variables de tokens.css (ningún color escrito a mano). */
+    .muestra__cabecera { padding-block: var(--espacio-xl) var(--espacio-m); }
+    .muestra__h1 { font-size: var(--fs-h2); margin-block-end: var(--espacio-s); }
+    .muestra__intro { max-width: 50rem; }
+    .muestra__intro + .muestra__intro { margin-block-start: var(--espacio-xs); }
+    .muestra__caso { margin-block-start: var(--espacio-xl); }
+    .muestra__titulo { font-size: var(--fs-h3); }
+    .muestra__nota { margin-block: var(--espacio-3xs) var(--espacio-s); }
+    .muestra__banda { padding-block: var(--espacio-xl); }
+    .muestra__final { padding-block: var(--espacio-xl); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="contenedor muestra__cabecera">
+      <h1 class="muestra__h1">Muestra de componentes · Fase 4 (parte A)</h1>
+      <p class="muestra__intro">Página de revisión interna: no forma parte de la web y ninguna página la enlaza. Usa los 6 CSS reales del proyecto y muestra cada botón sobre su fondo real (clases <code>.seccion--…</code>) con el texto que lleva en la web.</p>
+      <p class="muestra__intro">Cada botón tiene un id (<code>demo-…</code>) para forzar <code>:hover</code> y <code>:focus-visible</code> en las capturas. Los enlaces no llevan a ninguna parte.</p>
+    </div>
+
+    <section class="muestra__caso" aria-labelledby="caso-primario-rosa">
+      <div class="contenedor">
+        <h2 class="muestra__titulo" id="caso-primario-rosa">1 · .boton (primario) sobre rosa</h2>
+        <p class="muestra__nota">Hero de Club Vibra. Crema sobre azul, 4,01:1 (texto grande). Foco azul texto.</p>
+      </div>
+      <div class="seccion seccion--rosa muestra__banda">
+        <div class="contenedor">
+          <a class="boton" id="demo-primario-rosa" href="#demo-primario-rosa">Quiero unirme</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="muestra__caso" aria-labelledby="caso-primario-crema">
+      <div class="contenedor">
+        <h2 class="muestra__titulo" id="caso-primario-crema">2 · .boton (primario) sobre crema</h2>
+        <p class="muestra__nota">Galería de Inicio y de Dónde estamos. Foco azul texto.</p>
+      </div>
+      <div class="seccion seccion--crema muestra__banda">
+        <div class="contenedor">
+          <a class="boton" id="demo-primario-crema" href="#demo-primario-crema">@vibracaiclub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="muestra__caso" aria-labelledby="caso-primario-naranja">
+      <div class="contenedor">
+        <h2 class="muestra__titulo" id="caso-primario-naranja">3 · .boton (primario) sobre naranja</h2>
+        <p class="muestra__nota">CTA de Inicio. Foco crema (crema sobre naranja, 3,05:1).</p>
+      </div>
+      <div class="seccion seccion--naranja muestra__banda">
+        <div class="contenedor">
+          <a class="boton" id="demo-primario-naranja" href="#demo-primario-naranja">Nuestra carta</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="muestra__caso" aria-labelledby="caso-acento-rosa">
+      <div class="contenedor">
+        <h2 class="muestra__titulo" id="caso-acento-rosa">4 · .boton.boton--acento sobre rosa</h2>
+        <p class="muestra__nota">Newsletter de Inicio. Crema sobre naranja, 3,05:1 (texto grande). Foco azul texto.</p>
+      </div>
+      <div class="seccion seccion--rosa muestra__banda">
+        <div class="contenedor">
+          <button class="boton boton--acento" id="demo-acento-rosa" type="button">Enviar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="muestra__caso" aria-labelledby="caso-pequeno-crema">
+      <div class="contenedor">
+        <h2 class="muestra__titulo" id="caso-pequeno-crema">5 · .boton.boton--pequeno sobre crema</h2>
+        <p class="muestra__nota">Locales de Dónde estamos. Crema sobre azul texto, 6,92:1 (texto de 20 px). Foco azul texto.</p>
+      </div>
+      <div class="seccion seccion--crema muestra__banda">
+        <div class="contenedor">
+          <a class="boton boton--pequeno" id="demo-pequeno-crema" href="#demo-pequeno-crema">Cómo llegar</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="contenedor muestra__final">
+      <p>Fin de la muestra.</p>
+    </div>
+  </main>
+</body>
+</html>

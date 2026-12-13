@@ -6,7 +6,8 @@
   <title>Club Vibra · Vibra Açaí Club</title>
   <meta name="description" content="Únete gratis al Club Vibra de Vibra Açaí Club y recibe premios, descuentos exclusivos y novedades en cada visita.">
   <link rel="icon" href="assets/logo/logo-vibra.svg" type="image/svg+xml">
-  <!-- Fase 4: precarga de las fuentes (Anton y Red Hat Display 500) junto con los @font-face de tokens.css -->
+  <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/red-hat-display-500.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Fase 6: script en línea mínimo que pone la clase "js" y data-carga="activa" en <html> (pantalla de carga) -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -117,23 +118,25 @@
 
     <section class="seccion seccion--naranja newsletter newsletter--tarjeta" id="unete" aria-label="Suscripción a la newsletter del Club Vibra">
       <div class="contenedor newsletter__contenedor">
-      <div class="newsletter__texto">
         <h2 class="newsletter__titulo" id="unete-titulo">Únete al Club Vibra</h2>
-        <p class="newsletter__intro">Suscríbete a nuestra newsletter y recibe premios y descuentos exclusivos.</p>
-      </div>
-      <!-- Campos sin "name" a propósito: sin JS el formulario no envía ningún dato (ni a la URL); forms.js los lee por id en la Fase 6 -->
-      <form class="formulario newsletter__formulario" action="#" data-formulario="newsletter" aria-labelledby="unete-titulo">
-        <div class="formulario__campo">
-          <label class="formulario__etiqueta visually-hidden" for="club-newsletter-email">Email</label>
-          <input class="formulario__input" id="club-newsletter-email" type="email" autocomplete="email" placeholder="Email" required>
+        <div class="newsletter__tarjeta">
+          <div class="newsletter__texto">
+            <p class="newsletter__intro">Suscríbete a nuestra newsletter y recibe premios y descuentos exclusivos.</p>
+          </div>
+          <!-- Campos sin "name" a propósito: sin JS el formulario no envía ningún dato (ni a la URL); forms.js los lee por id en la Fase 6 -->
+          <form class="formulario newsletter__formulario" action="#" data-formulario="newsletter" aria-labelledby="unete-titulo">
+            <div class="formulario__campo">
+              <label class="formulario__etiqueta visually-hidden" for="club-newsletter-email">Email</label>
+              <input class="formulario__input" id="club-newsletter-email" type="email" autocomplete="email" placeholder="Email" required>
+            </div>
+            <div class="formulario__campo formulario__campo--check">
+              <input class="formulario__check" id="club-newsletter-terminos" type="checkbox" required>
+              <label class="formulario__etiqueta" for="club-newsletter-terminos">Acepto los <a href="legal.html#privacidad">términos y condiciones legales</a></label>
+            </div>
+            <button class="boton" type="submit">Enviar</button>
+            <p class="formulario__estado" role="status"></p>
+          </form>
         </div>
-        <div class="formulario__campo formulario__campo--check">
-          <input class="formulario__check" id="club-newsletter-terminos" type="checkbox" required>
-          <label class="formulario__etiqueta" for="club-newsletter-terminos">Acepto los <a href="legal.html#privacidad">términos y condiciones legales</a></label>
-        </div>
-        <button class="boton boton--acento" type="submit">Enviar</button>
-        <p class="formulario__estado" role="status"></p>
-      </form>
       </div>
     </section>
 
