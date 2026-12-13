@@ -1,5 +1,193 @@
 /* ==========================================================================
    Vibra Açaí Club · css/base.css
-   Reset mínimo, html/body, tipografía base, enlaces, foco visible, .skip-link, .visually-hidden y bloque de prefers-reduced-motion.
-   Se escribe en la Fase 4 (estilista-css). Vacío en la Fase 3.
+   Reset mínimo, html/body, tipografía base (titulares en Anton, texto en
+   Red Hat Display), enlaces, foco visible, .skip-link, .visually-hidden,
+   pantalla de carga (.carga, oculta salvo con html[data-carga="activa"]) y
+   bloque global de prefers-reduced-motion.
+   Fase 4 (estilista-css), parte A.
    ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Reset mínimo
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Márgenes a cero con especificidad nula: el espaciado lo ponen los componentes */
+:where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, fieldset) {
+  margin: 0;
+}
+
+/* Listas con clase (menús, rejillas, cards): sin viñetas ni sangría.
+   Las listas de texto sin clase (p. ej. el índice de legal.html) conservan las suyas. */
+:where(ul[class], ol[class]) {
+  padding: 0;
+  list-style: none;
+}
+
+/* Medios fluidos: nunca más anchos que su contenedor */
+:where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Los controles de formulario heredan la tipografía */
+:where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Documento
+   scroll-padding-top: las anclas (#escribenos, #privacidad…) quedan por
+   debajo del header sticky.
+   -------------------------------------------------------------------------- */
+html {
+  scroll-padding-top: calc(var(--alto-cabecera) + var(--espacio-s));
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-crema);
+  color: var(--color-azul-texto);
+  font-family: var(--font-texto);
+  font-weight: 500;
+  font-size: var(--fs-body);
+  line-height: var(--lh-texto);
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Titulares: Anton 400 en mayúsculas
+   line-height ≥ 1 para no cortar Ç ni tildes; overflow-wrap: anywhere como
+   red de seguridad en los tamaños display (nada desborda a 320 px).
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-titular);
+  font-weight: 400;
+  line-height: var(--lh-titular);
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: var(--fs-display);
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  overflow-wrap: anywhere;
+}
+
+h3 {
+  font-size: var(--fs-h3);
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Enlaces
+   Subrayados por defecto; el hover engrosa el subrayado (no depende del color).
+   -------------------------------------------------------------------------- */
+a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Foco visible en todo lo interactivo
+   El color sale de --color-foco, que las secciones oscuras cambian a crema.
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: var(--borde-foco) solid var(--color-foco);
+  outline-offset: var(--separacion-foco);
+}
+
+
+/* --------------------------------------------------------------------------
+   6. "Saltar al contenido": fuera de la vista hasta que recibe el foco
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  top: var(--espacio-2xs);
+  left: var(--espacio-2xs);
+  z-index: var(--z-salto);
+  padding: var(--espacio-xs) var(--espacio-m);
+  border-radius: var(--radius-pildora);
+  background-color: var(--color-azul-texto);
+  color: var(--color-crema);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Texto solo para lectores de pantalla
+   -------------------------------------------------------------------------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Pantalla de carga
+   Oculta por defecto (sin JS y con movimiento reducido nunca aparece). Solo
+   se muestra si el script del <head> pone data-carga="activa" (Fase 6).
+   -------------------------------------------------------------------------- */
+.carga {
+  display: none;
+}
+
+html[data-carga="activa"] .carga {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-carga);
+  display: grid;
+  place-items: center;
+  background-color: var(--color-naranja);
+}
+
+.carga__logo {
+  width: clamp(8rem, 30vw, 15rem);
+}
+
+
+/* --------------------------------------------------------------------------
+   9. Movimiento reducido: anula toda animación y transición
+   Único sitio del proyecto donde se permite !important.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
