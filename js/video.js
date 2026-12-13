@@ -1,43 +1,33 @@
 /**
  * Vibra Açaí Club · js/video.js
- * Vídeo del hero: el HTML no lleva autoplay. Se arranca con play() solo si
- * no hay movimiento reducido (si no, queda en pausa con el poster). El botón
- * de pausa/reproducir se muestra y su aria-label sigue el estado real del vídeo.
+ * Vídeo del hero en reproducción continua (decisión de Laura en la Fase 6:
+ * sin botón de pausa y también con movimiento reducido; excepción E2).
+ * El HTML ya lleva autoplay, muted, loop y playsinline; este script solo
+ * insiste con play() por si el navegador no lo arrancó.
  */
-export function initVideo() {
-  const video = document.querySelector('.hero__video');
-  const boton = document.querySelector('.hero__pausa');
-  if (!video || !boton) {
-    return;
-  }
-
-  const actualizar = () => {
-    const pausado = video.paused;
-    boton.setAttribute('aria-label', pausado ? 'Reproducir vídeo' : 'Pausar vídeo');
-    boton.dataset.estado = pausado ? 'pausado' : 'reproduciendo';
-  };
-
-  const reproducir = () => {
-    const promesa = video.play();
-    if (promesa && typeof promesa.catch === 'function') {
-      promesa.catch(actualizar);   // Autoplay bloqueado: el botón pasa a "Reproducir"
+(() => {
+  function initVideo() {
+    const video = document.querySelector('.hero__video');
+    if (!video) {
+      return;
     }
-  };
-
-  boton.addEventListener('click', () => {
+    const reproducir = () => {
+      const promesa = video.play();
+      if (promesa && typeof promesa.catch === 'function') {
+        promesa.catch(() => {});
+      }
+    };
     if (video.paused) {
       reproducir();
-    } else {
-      video.pause();
     }
-  });
-  video.addEventListener('play', actualizar);
-  video.addEventListener('pause', actualizar);
-
-  actualizar();
-  boton.hidden = false;
-
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    reproducir();
+    // Si el navegador lo pausa al volver a la pestaña, se reanuda
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && video.paused) {
+        reproducir();
+      }
+    });
   }
-}
+
+  window.Vibra = window.Vibra || {};
+  window.Vibra.initVideo = initVideo;
+})();

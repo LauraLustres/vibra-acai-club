@@ -52,6 +52,16 @@ html {
   scroll-padding-top: calc(var(--alto-cabecera) + var(--espacio-s));
 }
 
+/* Pantallas grandes (Fase 6, petición de Laura): a partir de 1280 px todo el
+   diseño, medido en rem, crece en proporción al ancho (1rem = 1,25vw: 16 px a
+   1280, 24 px a 1920) para no dejar tanto margen a los lados. Tope de 1,5× y
+   nunca por debajo del tamaño de letra que elija el usuario (100 %). */
+@media (min-width: 80em) {
+  html {
+    font-size: max(100%, min(1.25vw, 1.5em));
+  }
+}
+
 body {
   margin: 0;
   background-color: var(--color-crema);
