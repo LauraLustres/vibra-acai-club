@@ -18,6 +18,8 @@ Las capturas de referencia están en `docs/referencias/figma/`.
 
 <https://lauralustres.github.io/vibra-acai-club/>
 
+Para verla en local, mejor servirla por HTTP (por ejemplo, `python3 -m http.server`): con doble clic (`file://`) el navegador bloquea las fuentes.
+
 ## Estructura de carpetas
 
 ```
