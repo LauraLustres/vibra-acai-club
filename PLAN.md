@@ -26,10 +26,10 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 
 ### Prompts de Laura (literales)
 
-**Prompt 1 — Encargo del análisis** (con el zip de recursos adjunto)
+**Prompt 1 — Encargo del análisis** (con el zip vibra-acai-club-recursos.zip adjunto)
 
 ```text
-@"/root/.claude/uploads/9a499f0e-2e23-5730-b626-24c36313c978/9546f839-vibra-acai-club-recursos.zip" FASE 1 — ANÁLISIS Y PLANIFICACIÓN DEL PROYECTO VIBRA AÇAÍ CLUB
+FASE 1 — ANÁLISIS Y PLANIFICACIÓN DEL PROYECTO VIBRA AÇAÍ CLUB
 Contexto
 Estoy haciendo la PEC 6 de una asignatura de diseño web: desarrollar una web completa de VIBRA AÇAÍ CLUB usando IA como apoyo. Tú generas y propones; yo reviso, corrijo y decido. El proyecto parte de cero (no reutilizamos código anterior), pero debe respetar el diseño de Figma que hice en la PEC 3.
 IMPORTANTE: en esta fase NO escribas código ni crees archivos. Solo analiza y planifica.
