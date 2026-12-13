@@ -7,7 +7,7 @@
 
 const {
   initLoader, initMenu, initAccordion, initForms, initBowlBuilder,
-  initVideo, initFranja, initReveal, initParallax, initHero,
+  initVideo, initFranja, initReveal, initParallax, initHero, initCabecera,
 } = window.Vibra || {};
 
 /** Ejecuta un init sin que un error detenga al resto. */
@@ -19,7 +19,7 @@ const arrancar = (init) => {
   }
 };
 
-[initMenu, initAccordion, initForms, initBowlBuilder, initVideo, initFranja, initReveal, initParallax].forEach(arrancar);
+[initCabecera, initMenu, initAccordion, initForms, initBowlBuilder, initVideo, initFranja, initReveal, initParallax].forEach(arrancar);
 
 // La entrada del hero espera a que termine la pantalla de carga (si la hay).
 Promise.resolve(arrancar(initLoader)).then(() => arrancar(initHero), () => arrancar(initHero));

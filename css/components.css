@@ -30,8 +30,14 @@
   position: sticky;
   top: 0;
   z-index: var(--z-cabecera);
+  transition: transform var(--dur-media) var(--curva-salida);
   border-top: var(--borde-barra) solid var(--color-rosa);   /* Antes marrón: Laura pidió en la Fase 6 que no se note (mismo rosa del header) */
   background-color: var(--color-rosa);
+}
+
+/* Oculto al bajar, visible al subir (js/cabecera.js) */
+.cabecera--oculta {
+  transform: translateY(-100%);
 }
 
 .cabecera__nav {
