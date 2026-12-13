@@ -7,7 +7,7 @@ description: Reglas de HTML semántico, accesibilidad y contenidos aprobados (te
 
 ## 1. Archivos y plantilla común
 
-| Archivo | Página | `<title>` (propuesta) |
+| Archivo | Página | `<title>` (aprobados; se enseñan a Laura en la Fase 3) |
 |---|---|---|
 | `index.html` | Inicio | `Vibra Açaí Club · Bowls de açaí en A Coruña` |
 | `carta.html` | Carta | `Carta · Vibra Açaí Club` |
@@ -40,7 +40,7 @@ Cada página:
   - SÍGUENOS: @vibracaiclub (`https://www.instagram.com/vibracaiclub/`, `rel="noopener"`).
   - LEGAL: Aviso legal, Privacidad y Cookies (`legal.html#…`).
   - "©2026 Vibra Açaí Club" y "Design by Laura Lustres".
-  - "Ajustes de cookies": **pendiente de decidir con Laura**. Propuesta: quitarlo, porque la web no usa cookies.
+  - Sin el enlace "Ajustes de cookies" de Figma: la web no usa cookies (desviación aprobada).
 
 ## 2. Contenidos aprobados (no cambiar sin permiso)
 - **Bowls de la casa** (los 5, en Inicio y en Carta): Vibra Club, Tropical Soul, Protein Boost, Pistacho Lover y Gocho Mood. Precios: Mediano 9,00 €, Grande 12,00 € y Gigante 15,00 €. Ingredientes y nutrientes, los de Figma.

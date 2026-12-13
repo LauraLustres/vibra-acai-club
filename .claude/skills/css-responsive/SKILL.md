@@ -28,7 +28,7 @@ description: Arquitectura del CSS (archivos, orden, nomenclatura BEM y variables
 - **Colores:** siempre con `var(--color-…)` (ver [identidad-visual](../identidad-visual/SKILL.md)).
 
 ## 3. Responsive (mobile-first)
-Los estilos base son para móvil y se amplían con `min-width`:
+Los estilos base son para móvil y se amplían con `min-width`. Puntos de corte aprobados por Laura en la Fase 2:
 
 | Punto de corte | Variable / consulta | Dispositivo |
 |---|---|---|

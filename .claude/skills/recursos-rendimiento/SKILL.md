@@ -14,7 +14,7 @@ El inventario completo, con el uso de cada archivo, está en `docs/RECURSOS.md`,
   - `bowl-mesa.webp` es el **Tropical Soul** visto desde arriba, **no** el Vibra Club.
   - `bowl-pared-vibra.webp` es el **Gocho Mood**.
   - `gift-card-*.webp` son la tarjeta regalo de la tienda, **no** la tarjeta de socio. No se usan; la tarjeta de socio de Club se maqueta con HTML y CSS.
-- No hay foto propia del Vibra Club ni de La Marina. Se usan sustitutas (ver `docs/RECURSOS.md`).
+- No hay foto propia del Vibra Club ni de La Marina. Sustitutas aprobadas: `vasos-vibra.webp` para la card Vibra Club y `lattes-vibra.webp` para la card Take Away · La Marina.
 - Peso objetivo: menos de 200 KB por foto. Si en la Fase 7 alguna lo supera, se generan versiones de 480/960 px con `srcset`.
 
 ## 2. SVG
@@ -26,9 +26,10 @@ El inventario completo, con el uso de cada archivo, está en `docs/RECURSOS.md`,
 | `#566eb5` | `#5B6DB0` |
 | `#e8b0d1` | `#DFB2CF` |
 | `#c1d080` | `#C6D38B` |
-| `#83c8ef` (celeste) | Se elimina. **Propuesta:** el tallo de `arandanos.svg` en verde `#C6D38B` y el punto de `forma-naranja.svg` en azul `#5B6DB0`, a validar al procesarlos |
+| `#83c8ef` (celeste) | Se elimina: en `arandanos.svg` pasa a verde `#C6D38B` (tallo) y en `forma-naranja.svg` a azul `#5B6DB0` (punto) |
 
 - **Ids repetidos:** varios archivos usan `id="clip-path"`. Se insertan con `<img>`; si alguno tiene que ir en línea (por ejemplo, el logo de la pantalla de carga para animar sus letras), sus ids se renombran con un prefijo único (`carga-…`).
+- Los recursos se procesan **al principio de la Fase 3**, en commits separados del HTML.
 - Antes de usarlos se limpian los metadatos y atributos de editor (`data-name`…), a mano o con una herramienta que no quede en el proyecto.
 
 ## 3. Logo
@@ -42,11 +43,11 @@ Mismo estilo que los existentes: formas planas, trazo redondeado, `viewBox` cuad
 |---|---|
 | `icon-corazon.svg` | Beneficio "Mejora la salud del corazón" y ventaja "Novedades" |
 | `icon-rayo.svg` | "Aumenta la energía" y "Descuentos" |
-| `icon-escudo.svg` | "Fortalece el sistema inmune" y alérgenos de Carta |
+| `icon-escudo.svg` | "Fortalece el sistema inmune" y aviso general de alérgenos de Carta |
 | `icon-flor.svg` | "Mejora la función cognitiva" |
 | `icon-gota.svg` | "Mejora la salud de la piel" |
 | `icon-estrella.svg` | Ventaja "Premios" |
-| `icon-alergeno-*.svg` | Alérgenos de la carta. Qué alérgenos lleva cada bowl está **pendiente de confirmar** con Laura antes de dibujarlos |
+| `icon-alergeno-*.svg` | Iconos de alérgenos por bowl: **solo si Laura acepta los datos** de la web real (ver `docs/RECURSOS.md` → Alérgenos). Si no, no se dibujan y Carta muestra solo el aviso general de Figma |
 | Pin del mapa | Se dibuja dentro del SVG del mapa (`assets/illustrations/mapa-locales.svg`, por crear), con 2 pins |
 
 Todos los iconos nuevos se documentan como **generados con IA** en `docs/RECURSOS.md` y en el README.

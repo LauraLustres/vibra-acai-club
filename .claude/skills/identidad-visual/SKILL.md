@@ -5,7 +5,7 @@ description: Paleta, tipografías, escala, botones, espaciados, fondos por secci
 
 # Identidad visual — Vibra Açaí Club
 
-Fuente: `docs/referencias/figma/00-guia-de-estilo.png` y las 4 páginas de Figma. Lo marcado como **(propuesta)** aún no está validado por Laura.
+Fuente: `docs/referencias/figma/00-guia-de-estilo.png` y las 4 páginas de Figma, más las decisiones validadas por Laura en las Fases 1 y 2.
 
 ## 1. Paleta (variables de `css/tokens.css`)
 
@@ -57,9 +57,9 @@ Mínimos de AA: 4,5:1 para texto pequeño y 3:1 para texto grande.
 
 Alojadas en `assets/fonts/` (ver [recursos-rendimiento](../recursos-rendimiento/SKILL.md)). Pila de respaldo: `Anton, "Arial Narrow", sans-serif` y `"Red Hat Display", system-ui, sans-serif`.
 
-### Escala de Figma (escritorio) y escalado fluido (propuesta)
+### Escala de Figma (escritorio) y escalado fluido
 
-| Estilo | Figma | Variable | `clamp()` (propuesta) |
+| Estilo | Figma | Variable | `clamp()` |
 |---|---|---|---|
 | Display | 172 px Anton | `--fs-display` | `clamp(3.5rem, 12vw, 10.75rem)` |
 | H2 | 84 px Anton | `--fs-h2` | `clamp(2.5rem, 6.5vw, 5.25rem)` |
@@ -77,12 +77,12 @@ Alojadas en `assets/fonts/` (ver [recursos-rendimiento](../recursos-rendimiento/
 | Primario | Azul `#5B6DB0` / crema | 48 px |
 | Acento | Naranja / crema | 48 px |
 | Secundario | Transparente con borde azul / azul | 48 px |
-| Pequeño ("CÓMO LLEGAR") | Azul / crema | 40 px |
+| Pequeño ("CÓMO LLEGAR") | Azul texto `#3C4A7D` / crema | 40 px |
 | Sobre fondo oscuro | Crema / marrón | 48 px |
 
 - Texto en Anton mayúsculas, como en las páginas de Figma. La guía los muestra en Red Hat, pero manda la página.
 - Radio `999px`.
-- Si el texto del botón mide menos de 24 px, el contraste crema sobre azul (4,01) no basta. **(Propuesta, a validar en la Fase 4)**: usar `--color-azul-texto` de fondo en el botón pequeño (6,92:1).
+- Si el texto del botón mide menos de 24 px, el contraste crema sobre azul (4,01) no basta: el **botón pequeño** usa `--color-azul-texto` (`#3C4A7D`) de fondo (crema sobre `#3C4A7D`: 6,92:1).
 - **Hover:** fondo un 8 % más oscuro (`color-mix(in srgb, <color> 92%, black)`) y giro de −4° (`transform: rotate(-4deg)`, sin giro con movimiento reducido).
 - **Foco:** `outline: 3px solid` del color de texto de la sección, con `outline-offset: 4px`.
 - Altura mínima táctil de 40 px.
@@ -118,14 +118,15 @@ Alojadas en `assets/fonts/` (ver [recursos-rendimiento](../recursos-rendimiento/
 | 1 | Nueva variable `--color-azul-texto: #3C4A7D` para el texto pequeño azul | El azul `#5B6DB0` da 2,68:1 sobre rosa y 4,01:1 sobre crema; con `#3C4A7D` se obtiene 4,62:1 y 6,92:1 (AA) | Aprobado |
 | 2 | Newsletter de Club: opción A, con el fondo naranja y el texto y el formulario dentro de una tarjeta crema | En Figma era azul sobre naranja (1,32:1), ilegible | Aprobado |
 | 3 | Titulares naranjas sobre rosa | 2,04:1, no llega a 3:1 | Pendiente (Fase 4) |
-| 4 | Botón pequeño con fondo `#3C4A7D` | El texto de menos de 24 px necesita 4,5:1 | Propuesta (Fase 4) |
+| 4 | Botón pequeño con fondo `#3C4A7D` | El texto de menos de 24 px necesita 4,5:1; crema sobre azul solo da 4,01:1 | Aprobado |
 | 5 | Estado activo de Carta: píldora naranja | Figma no lo definía | Aprobado |
 | 6 | Colores de los SVG ajustados a la paleta y sin el celeste `#83C8EF` | Los SVG traían tonos distintos (`#f04c31`, `#566eb5`, `#e8b0d1`, `#c1d080`) | Aprobado |
 | 7 | Mapa ilustrado con 2 pins | Hay dos locales y Figma tenía uno | Aprobado |
 | 8 | Iconos nuevos dibujados por la IA (beneficios, ventajas del club y alérgenos) | No había recursos para ellos | Aprobado |
 | 9 | Hero de Inicio con vídeo y botón de pausa | Figma tenía una imagen. El vídeo viene de la web real y el botón cumple WCAG 2.2.2 | Aprobado |
 | 10 | Animaciones inspiradas en la web real (frutas flotantes, bowl recortado, entrada del hero, titulares, imágenes y píldora con giro) | Decisión de Laura en la Fase 1 | Aprobado |
-| 11 | Diseño móvil y tablet | Figma solo tiene escritorio | Se propone en la Fase 5 |
+| 11 | Footer sin el enlace "Ajustes de cookies" | La web no usa cookies: no hay nada que ajustar | Aprobado |
+| 12 | Diseño móvil y tablet | Figma solo tiene escritorio | Se propone en la Fase 5 |
 
 El historial completo de desviaciones está en `PLAN.md` → "Desviaciones de Figma".
 
