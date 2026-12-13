@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="500" viewBox="0 0 680 500" role="img" aria-labelledby="mapa-titulo mapa-desc">
   <title id="mapa-titulo">Mapa de los locales de Vibra Açaí Club</title>
-  <desc id="mapa-desc">Mapa ilustrado y esquemático, sin escala, con dos marcadores: naranja para Açaí Club · San Andrés y azul para Take Away · La Marina.</desc>
-  <!-- Generado con IA (Claude Code, Fase 3) a partir de la composición de Figma (calles blancas, zona verde y pin en anillo). Ilustración esquemática: no reproduce el callejero real. -->
+  <desc id="mapa-desc">Mapa ilustrado y esquemático, sin escala, con dos marcadores numerados: 1, naranja, para Açaí Club · San Andrés y 2, azul, para Take Away · La Marina.</desc>
+  <!-- Generado con IA (Claude Code, Fase 3) a partir de la composición de Figma (calles blancas, zona verde y pin en anillo). Cada pin lleva un número (1 y 2) dibujado como trazo, para no depender solo del color ni de las fuentes. Ilustración esquemática: no reproduce el callejero real. -->
 
   <!-- Calles -->
   <g fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="butt">
@@ -18,10 +18,14 @@
   <!-- Pin 1: Açaí Club · San Andrés (naranja) -->
   <g id="mapa-pin-san-andres">
     <circle cx="300" cy="212" r="12" fill="#FFFFFF" stroke="#DE593E" stroke-width="9"/>
+    <circle cx="326" cy="186" r="18" fill="#DE593E" stroke="#FFFFFF" stroke-width="3"/>
+    <path d="M321.5 180 L327.5 175.5 V196.5" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <!-- Pin 2: Take Away · La Marina (azul) -->
   <g id="mapa-pin-la-marina">
     <circle cx="540" cy="392" r="12" fill="#FFFFFF" stroke="#5B6DB0" stroke-width="9"/>
+    <circle cx="566" cy="366" r="18" fill="#5B6DB0" stroke="#FFFFFF" stroke-width="3"/>
+    <path d="M559.5 361 C559.5 352.5 572.5 352.5 572.5 360.5 C572.5 366 559.5 370 559.5 376.5 H573" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

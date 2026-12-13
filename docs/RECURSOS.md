@@ -42,7 +42,7 @@ Los iconos 🤖 son solo la figura, en naranja `#DE593E`, en una caja de 48 × 4
 | Archivo | Original | Tamaño (px) | Peso | Uso |
 |---|---|---|---|---|
 | `bowls-apilados.svg` | Grupo-166.svg | 621.189 × 707.415 (viewBox) | 5,1 KB | CTA "¿Quieres algo más en tu vibra?" (Inicio) y paso 1 de Carta |
-| `mapa-locales.svg` | — (🤖 IA) | 680 × 500 (viewBox) | 1,4 KB | Mapa de Inicio y de Dónde estamos: pin naranja = San Andrés, pin azul = La Marina. Esquemático, sin escala |
+| `mapa-locales.svg` | — (🤖 IA) | 680 × 500 (viewBox) | 2,0 KB | Mapa de Inicio y de Dónde estamos: pin **1** naranja = San Andrés, pin **2** azul = La Marina (números dibujados como trazo, no solo color). La leyenda del HTML usa los mismos números. Esquemático, sin escala |
 | `arandanos.svg` | Enmascarar-grupo-3.svg | 543 × 360 (viewBox) | 7,9 KB | Decoración. Celeste → verde `#C6D38B` |
 | `forma-naranja.svg` | Grupo-34.svg | 245.839 × 359.9 (viewBox) | 7,7 KB | Decoración. Celeste → azul `#5B6DB0` |
 | `arco-verde.svg` | Enmascarar-grupo-16.svg | 459 × 189 (viewBox) | 1,7 KB | Decoración (arco) |
