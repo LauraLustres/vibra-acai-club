@@ -38,16 +38,18 @@ Los estilos base son para móvil y se amplían con `min-width`. Puntos de corte 
 | 64em | `@media (min-width: 64em)` → 1024 px | Escritorio: menú completo, sin hamburguesa |
 | 80em | `@media (min-width: 80em)` → 1280 px | Escritorio ancho: medidas exactas de Figma |
 
-- **Propuesta (a aprobar en la Fase 5):** margen lateral de 20 px en móvil, 40 px en tablet y 80 px desde 1024 px, con `--gutter: clamp(1.25rem, 5vw, 5rem)`.
-- **Propuesta de reorganización (a aprobar en la Fase 5):**
+- **Aprobado en la Fase 5:** margen lateral de 20 px en móvil, 40 px en tablet y 80 px desde 1024 px, con `--gutter: clamp(1.25rem, 5vw, 5rem)`.
+- **Reorganización aprobada en la Fase 5** (detalle por página en `PLAN.md`):
 
 | Bloque | Escritorio | Tablet | Móvil |
 |---|---|---|---|
-| Cards de bowl (Inicio) | 5 | 2 | 1 (o carrusel horizontal) |
+| Cards de bowl (Inicio y Carta) | 5 / 3 | 2 | 1 |
 | Beneficios | 5 | 3 + 2 | 1 |
 | Galería | 4 | 2 × 2 | 2 × 2 |
 | Bloques en 2 columnas | 2 | 2 | 1 |
-| Pasos de Club | 3 | 3 | 1 |
+| Pasos y ventajas de Club | 3 | 3 | 1 |
+| Footer | 3 columnas | 3 columnas | 1 columna |
+| Botones | Ancho propio | Ancho propio | A todo el ancho (salvo "Cómo llegar" y el compacto) |
 | Header | Completo | Hamburguesa | Logo + hamburguesa |
 
 - **Antes de programar el responsive** se enseña a Laura una propuesta por página (esquema o capturas) y se espera su aprobación.

@@ -1203,3 +1203,87 @@
     padding-block: var(--espacio-seccion-corto);
   }
 }
+
+
+/* ==========================================================================
+   FASE 5 — RESPONSIVE (móvil y tablet), propuesta aprobada por Laura
+   Va al final y con rangos (max-width / 48em–63.9375em) para no tocar el
+   escritorio de la Fase 4. Lo que ya se adaptaba bien con auto-fit no se
+   repite aquí.
+   ========================================================================== */
+
+/* --- Móvil (hasta 767 px) --- */
+@media (max-width: 47.9375em) {
+  /* Botones a todo el ancho, salvo "Cómo llegar" y el compacto */
+  main .boton:not(.boton--pequeno, .boton--compacto) {
+    display: flex;
+    width: 100%;
+  }
+
+  /* Hero de Inicio: vídeo a todo el ancho y más vertical */
+  .hero__media {
+    margin-inline: 0;
+  }
+
+  .hero__video {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* Beneficios en una columna */
+  .beneficios__lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Toppings en 2 columnas */
+  .paso__opciones--toppings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Footer en una columna */
+  .pie__columnas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Tablet (768 a 1023 px) --- */
+@media (min-width: 48em) and (max-width: 63.9375em) {
+  /* Bowls de Inicio y Carta: 2 por fila */
+  .bowls__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Beneficios: 3 arriba y 2 abajo, centrados */
+  .beneficios__lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .beneficio {
+    flex: 0 0 33.333%;
+  }
+
+  /* Tamaños de Carta en 2 columnas */
+  .paso__opciones--tamano {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--espacio-l);
+  }
+
+  /* Ventajas y pasos de Club en 3 columnas */
+  .ventajas__lista,
+  .como-funciona__lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Dónde estamos: las 2 tarjetas de local en fila bajo el mapa */
+  .locales__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio-l);
+  }
+
+  /* Footer: 3 columnas de enlaces en fila */
+  .pie__columnas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

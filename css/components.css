@@ -1339,3 +1339,55 @@
 .card-local .boton {
   margin-block-start: var(--espacio-s);
 }
+
+
+/* ==========================================================================
+   19. MENÚ MÓVIL (Fase 5, solo maquetado; menu.js lo activa en la Fase 6)
+   Por debajo de 1024 px, cuando menu.js quite [hidden] al botón: logo a la
+   izquierda y hamburguesa a la derecha; la lista se oculta y, con
+   aria-expanded="true", se abre como panel rosa a pantalla completa con los
+   enlaces en Anton grande. Sin JS el botón sigue oculto y el menú se ve en
+   una fila bajo el logo (base de este archivo).
+   Rango con max-width para no tocar el escritorio de Figma.
+   ========================================================================== */
+
+@media (max-width: 63.9375em) {
+  .cabecera__nav:has(.cabecera__menu-boton:not([hidden])) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .cabecera__menu-boton:not([hidden]) {
+    display: inline-flex;
+    min-width: 3rem;     /* Área táctil de 48 px como mínimo */
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cabecera__menu-icono {
+    width: 2.5rem;
+    height: auto;
+  }
+
+  .cabecera__nav:has(.cabecera__menu-boton[aria-expanded="false"]:not([hidden])) .menu {
+    display: none;
+  }
+
+  .cabecera__nav:has(.cabecera__menu-boton[aria-expanded="true"]) .menu {
+    position: fixed;
+    inset: var(--alto-cabecera-movil) 0 0;
+    z-index: var(--z-cabecera);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: var(--espacio-m);
+    padding: var(--espacio-xl) var(--gutter);
+    overflow-y: auto;
+    background-color: var(--color-rosa);
+  }
+
+  .cabecera__nav:has(.cabecera__menu-boton[aria-expanded="true"]) .menu__enlace {
+    font-size: var(--fs-menu-movil);
+  }
+}
