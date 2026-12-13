@@ -519,13 +519,26 @@ No fusiones.
 - **Alérgenos:** solo el aviso general de Figma, sin iconos por bowl. La tabla de pictogramas queda en `docs/RECURSOS.md` como consulta documentada y **no usada**.
 
 ### Qué hizo la IA
-*En curso.*
+
+**Parte A — Recursos** (agente `director`, skill `recursos-rendimiento`; un commit por tipo de recurso)
+1. **Vídeo:** `hero.mp4` recortado al tramo 0:00–0:18,32 (18,32 s; termina justo en un corte de plano), H.264 1280×720 a 25 fps, sin audio y con `faststart`. Pasa de 58 s y 6,5 MB a **2,08 MB**. `hero-poster.jpg` regenerado con el primer fotograma del tramo (el letrero), 1280×720 y 93 KB.
+2. **SVG:** 6 iconos y 5 ilustraciones con los colores exactos de la paleta; celeste sustituido por verde en `arandanos.svg` y por azul en `forma-naranja.svg`; ids internos con prefijo del archivo (`arandanos-clip-path`…); `data-name`, ids sin uso y `xmlns:xlink` eliminados. Comprobado comparando píxeles antes y después: el dibujo no cambia salvo el color. `logo-vibra.svg` **no se ha tocado**.
+3. **Logo de carga** 🤖: `assets/logo/logo-vibra-carga.svg`, en rosa, sin "AÇAÍ CLUB" y con 6 letras separadas (`carga-letra-v`, `-i`, `-b`, `-r`, `-a`, `-exclamacion`).
+4. **Iconos nuevos** 🤖: `icon-corazon`, `icon-rayo`, `icon-escudo`, `icon-flor`, `icon-gota` e `icon-estrella` (48×48, naranja). Club reutiliza estrella, rayo y corazón; el aviso de alérgenos usa el escudo. El círculo rosa se pondrá con CSS.
+5. **Mapa** 🤖: `mapa-locales.svg`, esquemático (no es el callejero real), con pin naranja para San Andrés y pin azul para La Marina.
+6. **Fuentes:** Anton 400 y Red Hat Display 400, 500, 700 y 400 cursiva en woff2 con subconjunto latino (unos 70 KB en total) y sus licencias OFL. Comprobado que no falta ningún carácter del español.
+7. **`docs/RECURSOS.md`** rehecho con tamaños, pesos y marcas 🤖.
+8. **Hoja de contacto** para la revisión visual: `docs/revisiones/fase-3-recursos.png`.
+
+**Parte B — HTML:** *pendiente de la aprobación de la parte A.*
 
 ### Decisiones
 - Alérgenos: aviso general de Figma, sin iconos por bowl; no se dibujan iconos `icon-alergeno-*`.
+- Tramo del vídeo: el inicio, porque abre con el letrero de Vibra y recorre el local, la barra y la preparación.
 
 ### Errores de la IA detectados
-*En curso.*
+- **Comparación de SVG no válida al principio:** el primer test cargaba las imágenes de forma que no se pintaban, así que daba "idénticas" sin comparar nada. El `director` lo detectó, rehízo la prueba comprobando que cada imagen se cargaba y añadió un control (con y sin celeste) que sí detecta diferencias.
+- **Icono de flor** con un agujero en el centro; corregido con un círculo central antes del commit.
 
 ---
 
