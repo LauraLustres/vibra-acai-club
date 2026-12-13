@@ -578,6 +578,7 @@ Haz un commit por cada punto y luego empieza la parte B (HTML) según las instru
   - El `<output>` decía "elige un tamaño" aunque ya se hubiera elegido. Ahora muestra "—" y su `for` incluye todos los controles.
   - Los añadidos que no estaban registrados pasan a "Desviaciones de Figma" (24–31).
   - Quedan para Laura: el autoplay sin JS y el orden del menú (ver "Pendiente").
+- **Pull request:** [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2), con el informe de `revisor-qa`, los `<title>` y el esquema de encabezados. Sin fusionar: lo revisa y lo fusiona Laura.
 
 ### Decisiones
 - Alérgenos: aviso general de Figma, sin iconos por bowl; no se dibujan iconos `icon-alergeno-*`.
