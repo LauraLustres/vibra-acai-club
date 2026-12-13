@@ -6,7 +6,7 @@ description: Flujo de Git (ramas, commits y pull requests) y formato de PLAN.md,
 # Git y documentación — Vibra Açaí Club
 
 Repositorio: `LauraLustres/vibra-acai-club` (público). Publicación: GitHub Pages desde `main`, en la raíz.
-Laura trabaja en local con GitHub Desktop y VSCodium.
+Laura trabaja en local con GitHub Desktop y Visual Studio Code.
 
 ## 1. Ramas
 - Una por fase, creada desde `main` **actualizado**, con el formato `fase-N-nombre`:
