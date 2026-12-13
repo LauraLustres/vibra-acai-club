@@ -1,5 +1,419 @@
 /* ==========================================================================
    Vibra Açaí Club · css/components.css
-   Componentes reutilizables: botón píldora, card de bowl, card de local, paso numerado, fila de precio con línea punteada, formularios, acordeón, galería, franja animada y pantalla de carga.
-   Se escribe en la Fase 4 (estilista-css). Vacío en la Fase 3.
+   Componentes reutilizables, un bloque comentado por componente.
+   Parte A de la Fase 4: cabecera y menú (.cabecera, .menu, con estado activo),
+   botón píldora (.boton, .boton--acento, .boton--pequeno), franja animada
+   (.franja) y pie (.pie).
+   PENDIENTE (parte B de la Fase 4): .card-bowl, .paso, .precios y .fila-precio,
+   .icono-circulo, .formulario, .newsletter, .galeria, .faq, .opcion-check y
+   .opcion-tamano.
    ========================================================================== */
+
+
+/* ==========================================================================
+   1. CABECERA (.cabecera) Y MENÚ (.menu)
+   Sticky, fondo rosa con la barra marrón de 4 px arriba.
+   Móvil (base): logo y enlaces apilados y centrados, sin desbordar (sin JS el
+   menú se ve completo). El diseño móvil definitivo y la hamburguesa llegan en
+   las Fases 5 y 6.
+   Escritorio (64em): como Figma, Dónde estamos | logo | Club Vibra · Carta,
+   con una rejilla de 3 columnas (1fr auto 1fr) y el menú en subgrid.
+   ========================================================================== */
+
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-cabecera);
+  border-top: var(--borde-barra) solid var(--color-marron);
+  background-color: var(--color-rosa);
+}
+
+.cabecera__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-2xs);
+  max-width: 80rem;              /* A más de 1280 px el header no se estira más que Figma */
+  margin-inline: auto;
+  padding: var(--espacio-2xs) var(--gutter-cabecera) var(--espacio-xs);
+}
+
+.cabecera__logo {
+  display: block;
+}
+
+.cabecera__logo img {
+  width: auto;
+  height: var(--alto-logo-cabecera);
+}
+
+/* Botón del menú móvil: lo muestra menu.js en la Fase 6 quitando [hidden].
+   No se le da display aquí para no anular el atributo hidden. */
+.cabecera__menu-boton:not([hidden]) {
+  padding: var(--espacio-2xs);
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* --- Lista de enlaces --- */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espacio-3xs) var(--espacio-s);
+}
+
+.menu__enlace {
+  display: inline-block;
+  padding-block: var(--espacio-2xs);
+  color: var(--color-azul-texto);   /* 4,62:1 sobre rosa (decisión de la Fase 4) */
+  font-family: var(--font-titular);
+  font-weight: 400;
+  font-size: var(--fs-nav);
+  line-height: var(--lh-titular);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Enlaces de texto: subrayado naranja al pasar el ratón y en la página actual
+   (Club Vibra y Dónde estamos). No depende solo del color. */
+.menu__enlace:not(.menu__enlace--pildora):hover,
+.menu__enlace:not(.menu__enlace--pildora)[aria-current="page"] {
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-naranja);
+  text-decoration-thickness: var(--grosor-subrayado);
+  text-underline-offset: var(--separacion-subrayado);
+}
+
+/* --- Píldora "Carta": azul con texto crema (4,01:1, texto ≥ 24 px) --- */
+.menu__enlace--pildora {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3rem;
+  padding: var(--espacio-3xs) var(--espacio-m);
+  border-radius: var(--radius-pildora);
+  background-color: var(--color-azul);
+  color: var(--color-crema);
+  /* Giro y oscurecido compartidos con .boton (ver el bloque 2) */
+}
+
+.menu__enlace--pildora:hover {
+  background-color: var(--color-azul-hover);
+}
+
+/* Estado activo de Carta: píldora naranja (crema sobre naranja, 3,05:1, texto grande) */
+.menu__enlace--pildora[aria-current="page"] {
+  background-color: var(--color-naranja);
+}
+
+.menu__enlace--pildora[aria-current="page"]:hover {
+  background-color: var(--color-naranja-hover);
+}
+
+/* --- Escritorio: disposición de Figma --- */
+@media (min-width: 64em) {
+  /* 4 px de barra + 11 px + logo de 135 px + 32 px = 182 px de alto */
+  .cabecera__nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: 0;
+    padding: 0.6875rem var(--gutter-cabecera) var(--espacio-l);
+  }
+
+  .cabecera__logo {
+    grid-column: 2;
+    grid-row: 1;
+    z-index: 1;   /* El menú ocupa toda la fila por debajo: el logo queda encima y se puede pulsar */
+  }
+
+  /* El menú ocupa la fila entera y hereda las 3 columnas (subgrid).
+     La primera declaración es el respaldo para navegadores sin subgrid.
+     Alto de 100 px con los enlaces centrados: quedan a ≈ 61 px bajo la barra. */
+  .menu {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: subgrid;
+    align-items: center;
+    gap: 0;
+    min-height: 6.25rem;
+  }
+
+  .menu__item--donde {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  /* Club y Carta comparten la columna 3, alineados a la derecha.
+     Club se aparta el ancho fijo de la píldora más el hueco de Figma (62 px). */
+  .menu__item--club {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    margin-inline-end: calc(var(--ancho-pildora-menu) + var(--hueco-menu));
+  }
+
+  .menu__item--carta {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  /* Píldora de Figma: 138 × 61 px */
+  .menu__enlace--pildora {
+    width: var(--ancho-pildora-menu);
+    min-height: var(--alto-pildora-menu);
+    padding-inline: 0;
+  }
+}
+
+
+/* ==========================================================================
+   2. BOTÓN PÍLDORA (.boton)
+   Medidas de las páginas de Figma (tabla 3 de identidad-visual):
+   - .boton (primario): azul, texto crema, ≈ 60 px de alto, Anton 28 px.
+   - .boton--acento: naranja, texto crema.
+   - .boton--pequeno ("Cómo llegar"): azul texto, ≈ 47 px, Anton 20 px.
+   Solo existen estas tres variantes en el HTML; no se escribe CSS para las
+   que nadie usa (secundario y sobre fondo oscuro).
+   Hover: un 8 % más oscuro y giro de −4° (sin giro con movimiento reducido).
+   Foco: el global de base.css (3 px de --color-foco, separado 4 px).
+   ========================================================================== */
+
+.boton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  min-height: var(--alto-boton);
+  padding: var(--espacio-3xs) var(--padding-boton);
+  border: 0;
+  border-radius: var(--radius-pildora);
+  background-color: var(--color-azul);
+  color: var(--color-crema);
+  font-family: var(--font-titular);
+  font-weight: 400;
+  font-size: var(--fs-boton);
+  line-height: var(--lh-titular);
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* Transición compartida por los botones y la píldora del menú */
+.boton,
+.menu__enlace--pildora {
+  transition:
+    background-color var(--dur-rapida) var(--curva-salida),
+    transform var(--dur-rapida) var(--curva-rebote);
+}
+
+.boton:hover {
+  background-color: var(--color-azul-hover);
+}
+
+/* Acento: naranja (crema sobre naranja 3,05:1, texto grande) */
+.boton--acento {
+  background-color: var(--color-naranja);
+}
+
+.boton--acento:hover {
+  background-color: var(--color-naranja-hover);
+}
+
+/* Pequeño: texto de 20 px → fondo azul texto (crema 6,92:1) */
+.boton--pequeno {
+  min-height: var(--alto-boton-pequeno);
+  padding-inline: var(--padding-boton-pequeno);
+  background-color: var(--color-azul-texto);
+  font-size: var(--fs-boton-pequeno);
+}
+
+.boton--pequeno:hover {
+  background-color: var(--color-azul-texto-hover);
+}
+
+/* Giro de −4° solo si el usuario no pide movimiento reducido */
+@media (prefers-reduced-motion: no-preference) {
+  .boton:hover,
+  .menu__enlace--pildora:hover {
+    transform: rotate(var(--giro-hover));
+  }
+}
+
+
+/* ==========================================================================
+   3. FRANJA ANIMADA (.franja) — CSS puro
+   Fondo azul, 80 px de alto, Anton 34 px crema (texto grande, 4,01:1) en una
+   sola línea. La pista contiene el texto dos veces (el segundo con
+   aria-hidden) y se desplaza de 0 a −50 % en bucle, a velocidad constante.
+   - Solo se anima con prefers-reduced-motion: no-preference.
+   - Se pausa al pasar el ratón (y con foco dentro, para el botón de la Fase 6).
+   - overflow: clip evita el scroll horizontal.
+   ========================================================================== */
+
+.franja {
+  --color-foco: var(--color-crema);
+  display: flex;
+  align-items: center;
+  min-height: var(--alto-franja);
+  overflow: hidden;   /* Respaldo para navegadores sin overflow: clip */
+  overflow: clip;
+  background-color: var(--color-azul);
+  color: var(--color-crema);
+}
+
+.franja__pista {
+  display: flex;
+  flex: none;
+  width: max-content;
+}
+
+.franja__texto {
+  flex: none;
+  padding-inline-end: 0.3em;   /* Hueco de una palabra entre las dos copias */
+  font-family: var(--font-titular);
+  font-weight: 400;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-titular);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@keyframes franja-desplazamiento {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .franja__pista {
+    animation: franja-desplazamiento var(--dur-franja) linear infinite;
+  }
+
+  .franja:hover .franja__pista,
+  .franja:focus-within .franja__pista {
+    animation-play-state: paused;
+  }
+}
+
+
+/* ==========================================================================
+   4. PIE (.pie)
+   Fondo marrón, texto crema (9,13:1), títulos rosa (6,10:1) y foco crema.
+   "VIBRA AÇAÍ CLUB" (.pie__marca) en naranja: es un logotipo con aria-hidden
+   (excepción de WCAG 1.4.3; naranja/marrón 2,996:1).
+   Móvil (base): todo apilado. Escritorio (64em): medidas de Figma a 1280 px.
+   ========================================================================== */
+
+.pie {
+  --color-foco: var(--color-crema);
+  padding-block: var(--espacio-xl) var(--espacio-m);
+  background-color: var(--color-marron);
+  color: var(--color-crema);
+}
+
+.pie__contenedor {
+  display: grid;
+  gap: var(--espacio-l);
+}
+
+.pie__logo {
+  width: auto;
+  height: var(--alto-logo-pie);
+}
+
+.pie__columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--espacio-m);
+}
+
+.pie__titulo {
+  margin-block-end: var(--espacio-2xs);
+  color: var(--color-rosa);
+  font-size: var(--fs-pie-titulo);
+}
+
+.pie__enlace {
+  font-weight: 400;
+  font-size: var(--fs-pie-enlace);
+  line-height: 1.875rem;   /* 30 px: un enlace por línea, como en Figma */
+  text-decoration: none;
+}
+
+.pie__enlace:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+}
+
+.pie__marca {
+  color: var(--color-naranja);
+  font-family: var(--font-titular);
+  font-weight: 400;
+  font-size: var(--fs-pie-marca);
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.pie__creditos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espacio-3xs) var(--espacio-m);
+  padding-block-start: var(--espacio-s);
+  border-top: var(--borde-linea-pie) solid var(--color-pie-linea);
+  font-weight: 400;
+  font-size: var(--fs-mini);
+}
+
+/* --- Escritorio: posiciones de Figma (pie de ≈ 400 px a 1280 px) --- */
+@media (min-width: 64em) {
+  .pie {
+    padding-block: 2.25rem 1.625rem;          /* Logo a 36 px del borde; créditos a ≈ 26 px del final */
+  }
+
+  /* Columna 2 de 679 px: las columnas de enlaces empiezan a 441 px del
+     contenedor (x = 521 en Figma) y van separadas 240 px */
+  .pie__contenedor {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42.4375rem);
+    gap: 0;
+  }
+
+  .pie__logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .pie__columnas {
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: 15rem 15rem minmax(0, 1fr);
+    gap: 0;
+    margin-block-start: 1.9375rem;            /* Títulos a 67 px del borde del pie */
+  }
+
+  .pie__marca {
+    grid-column: 1 / -1;
+    margin-block-start: 2.5rem;               /* Arriba a ≈ 231 px del borde del pie */
+  }
+
+  .pie__creditos {
+    grid-column: 1 / -1;
+    margin-block-start: 2.75rem;              /* Línea a ≈ 339 px del borde del pie */
+    padding-block-start: 0.9375rem;           /* Texto a ≈ 365 px */
+  }
+}
