@@ -1387,6 +1387,11 @@
     background-color: var(--color-rosa);
   }
 
+  /* Con el panel abierto la página de detrás no se desplaza (menu.js) */
+  .menu-abierto {
+    overflow: hidden;
+  }
+
   .cabecera__nav:has(.cabecera__menu-boton[aria-expanded="true"]) .menu__enlace {
     font-size: var(--fs-menu-movil);
   }
