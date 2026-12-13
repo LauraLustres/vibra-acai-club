@@ -30,7 +30,7 @@
   position: sticky;
   top: 0;
   z-index: var(--z-cabecera);
-  border-top: var(--borde-barra) solid var(--color-marron);
+  border-top: var(--borde-barra) solid var(--color-rosa);   /* Antes marrón: Laura pidió en la Fase 6 que no se note (mismo rosa del header) */
   background-color: var(--color-rosa);
 }
 
@@ -319,9 +319,64 @@
     animation: franja-desplazamiento var(--dur-franja) linear infinite;
   }
 
-  .franja:hover .franja__pista,
-  .franja:focus-within .franja__pista {
+  /* Pausa al pasar el ratón por el texto y con el botón de franja.js
+     (Fase 6: ya no con :focus-within, para que el botón no se contradiga) */
+  .franja__pista:hover,
+  .franja--pausada .franja__pista {
     animation-play-state: paused;
+  }
+}
+
+/* Botón de pausa/reanudar (Fase 6): a la derecha, sobre la pista */
+.franja {
+  position: relative;
+}
+
+.franja__pausa:not([hidden]) {
+  position: absolute;
+  inset-inline-end: var(--espacio-s);
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+
+
+/* ==========================================================================
+   BOTÓN DE PAUSA/REPRODUCIR (Fase 6) — vídeo del hero y franja
+   Círculo azul de 48 px con icono crema dibujado en CSS: dos barras
+   (reproduciendo) o triángulo (data-estado="pausado").
+   ========================================================================== */
+
+:is(.hero__pausa, .franja__pausa):not([hidden]) {
+  --color-foco: var(--color-crema);
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: var(--borde-campo) solid var(--color-crema);
+  border-radius: var(--radius-pildora);
+  background-color: var(--color-azul-texto);
+  cursor: pointer;
+}
+
+:is(.hero__pausa, .franja__pausa):hover {
+  background-color: var(--color-azul-texto-hover);
+}
+
+:is(.hero__pausa-icono, .franja__pausa-icono) {
+  width: 1rem;
+  height: 1rem;
+  background-color: var(--color-crema);
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0);
+}
+
+[data-estado="pausado"] > :is(.hero__pausa-icono, .franja__pausa-icono) {
+  clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+}
+
+@media (forced-colors: active) {
+  :is(.hero__pausa-icono, .franja__pausa-icono) {
+    background-color: ButtonText;
   }
 }
 
@@ -659,6 +714,33 @@
 /* Aviso de estado: vacío no ocupa sitio (forms.js lo rellena en la Fase 6) */
 .formulario__estado:empty {
   margin: 0;
+}
+
+/* Errores y estado de forms.js (Fase 6). Mismo color que el texto del
+   formulario (azul texto, AA sobre crema y rosa); el error no depende solo
+   del color: lleva texto y el campo un borde más grueso. */
+.formulario__campo--check {
+  flex-wrap: wrap;
+}
+
+.formulario__error {
+  flex-basis: 100%;
+  margin-block-start: var(--espacio-2xs);
+  font-weight: 700;
+}
+
+.formulario__error::before {
+  content: "⚠ ";
+  content: "⚠ " / "";   /* Decorativo: no se lee */
+}
+
+.formulario__input[aria-invalid="true"],
+.formulario__check[aria-invalid="true"] {
+  box-shadow: 0 0 0 2px var(--color-azul-texto);
+}
+
+.formulario__estado:not(:empty) {
+  font-weight: 700;
 }
 
 /* El botón de envío va algo más separado (≈ 31 px en Figma) */
@@ -1387,7 +1469,32 @@
     background-color: var(--color-rosa);
   }
 
+  /* Con el panel abierto la página de detrás no se desplaza (menu.js) */
+  .menu-abierto {
+    overflow: hidden;
+  }
+
   .cabecera__nav:has(.cabecera__menu-boton[aria-expanded="true"]) .menu__enlace {
     font-size: var(--fs-menu-movil);
   }
+}
+
+
+/* ==========================================================================
+   20. PALABRAS ENMASCARADAS (Fase 6) — reveal.js y hero.js
+   Solo existen si JS parte el titular. Cada palabra recorta su interior,
+   que sube desde abajo. El pequeño relleno evita cortar tildes y rabos.
+   ========================================================================== */
+
+.palabra {
+  display: inline-block;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  overflow: hidden;   /* Respaldo para navegadores sin overflow: clip */
+  overflow: clip;
+  vertical-align: top;
+}
+
+.palabra__interior {
+  display: inline-block;
 }

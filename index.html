@@ -8,7 +8,21 @@
   <link rel="icon" href="assets/logo/logo-vibra.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/red-hat-display-500.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- Fase 6: script en línea mínimo que pone la clase "js" y data-carga="activa" en <html> (pantalla de carga) -->
+  <!-- Script en línea mínimo (Fase 6): clase "js" y, si toca, pantalla de carga una vez por sesión. Temporizador de seguridad: la retira a los 2,5 s pase lo que pase -->
+  <script>
+    (() => {
+      const raiz = document.documentElement;
+      raiz.classList.add('js');
+      try {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !window.sessionStorage.getItem('vibraCargaVista')) {
+          raiz.setAttribute('data-carga', 'activa');
+          window.setTimeout(() => raiz.removeAttribute('data-carga'), 2500);
+        }
+      } catch (error) {
+        raiz.removeAttribute('data-carga');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -236,6 +250,10 @@
         <p class="franja__texto" aria-hidden="true">Cuando tú quieras · Vibra · Cuando tú quieras · Vibra ·</p>
         <p class="franja__texto" aria-hidden="true">Cuando tú quieras · Vibra · Cuando tú quieras · Vibra ·</p>
       </div>
+      <!-- Botón de pausa (WCAG 2.2.2): oculto hasta que franja.js lo active; con movimiento reducido no aparece porque la franja ya está parada -->
+      <button class="franja__pausa" type="button" aria-label="Pausar la franja animada" hidden>
+        <span class="franja__pausa-icono" aria-hidden="true"></span>
+      </button>
     </div>
 
     <section class="seccion seccion--rosa newsletter" aria-labelledby="newsletter-titulo">
