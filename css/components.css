@@ -9,8 +9,9 @@
    Parte B, con Carta: .icono-circulo--crema, casillas compartidas (bloque 8),
    .bowls y .bowls--carta, .paso, .opcion-tamano, .opcion-check y
    .fila-precio (bloques 12 a 16).
-   PENDIENTE (Club y Dónde): .formulario__input--area, .newsletter--tarjeta
-   y .faq.
+   Parte B, con Club: .newsletter--tarjeta (bloque 9), .paso__numero--naranja
+   (bloque 13) y .faq (bloque 17).
+   PENDIENTE (Dónde): .formulario__input--area.
    ========================================================================== */
 
 
@@ -664,7 +665,7 @@
    naranja de 76 px (excepción consciente, 2,04:1) y la introducción en azul
    texto; a la derecha el formulario.
    Escritorio: columnas de Figma (x 80–672 y 728–1200), titular en una línea.
-   La variante .newsletter--tarjeta (Club, opción A) se hará con Club.
+   Club: variante .newsletter--tarjeta (al final de este bloque).
    ========================================================================== */
 
 .newsletter__contenedor {
@@ -699,6 +700,56 @@
   /* Campo a ≈ 177 px del borde de la sección (titular a 80 px) */
   .newsletter__formulario {
     margin-block-start: var(--espacio-3xl);
+  }
+}
+
+/* --- Variante .newsletter--tarjeta (Club, desviación 2, opción A) ---
+   Fondo naranja (lo pone .seccion--naranja). Titular crema arriba, a la
+   izquierda (texto grande, 3,05:1). Debajo, a 32 px, la tarjeta crema
+   (💡 propuesta de la sesión principal) a todo el ancho, con la intro
+   (≈ 330 px) a la izquierda y el formulario (≈ 460 px, campo en x ≈ 700) a
+   la derecha. Dentro de la tarjeta el texto y el foco vuelven a azul texto
+   (6,92:1 sobre crema). */
+.newsletter--tarjeta .newsletter__titulo {
+  color: var(--color-crema);
+}
+
+.newsletter__tarjeta {
+  --color-foco: var(--color-azul-texto);
+  display: grid;
+  gap: var(--espacio-l);
+  padding: var(--espacio-m);
+  border-radius: var(--radius-card);
+  background-color: var(--color-crema);
+  color: var(--color-azul-texto);
+}
+
+.newsletter--tarjeta .newsletter__intro {
+  margin-block-start: 0;
+}
+
+@media (min-width: 64em) {
+  .newsletter--tarjeta {
+    padding-block: var(--espacio-seccion-corto) var(--espacio-seccion-medio);
+  }
+
+  .newsletter--tarjeta .newsletter__contenedor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-l);
+  }
+
+  .newsletter__tarjeta {
+    grid-template-columns: minmax(0, var(--ancho-intro-tarjeta)) minmax(0, var(--ancho-formulario-tarjeta));
+    justify-content: space-between;
+    padding: var(--relleno-tarjeta);
+  }
+
+  .newsletter--tarjeta .newsletter__intro {
+    max-width: none;
+  }
+
+  .newsletter--tarjeta .newsletter__formulario {
+    margin-block-start: 0;
   }
 }
 
@@ -861,7 +912,8 @@
      grande), a 24 px de la insignia (Figma ≈ 26).
    - .paso__ayuda: no está en Figma (aprobado); texto pequeño y discreto.
    - Opciones: tamaños en 2 columnas, toppings en 3 y extras en 2.
-   (La variante naranja de Club se añadirá con Club.)
+   - .paso__numero--naranja (Club, sobre azul): insignia naranja con el
+     número crema (3,05:1, texto grande: no baja de 24 px).
    ========================================================================== */
 
 .paso {
@@ -894,6 +946,10 @@
   font-weight: 500;
   font-size: var(--fs-paso-numero);
   line-height: 1;
+}
+
+.paso__numero--naranja {
+  background-color: var(--color-naranja);
 }
 
 .paso__titulo {
@@ -1137,4 +1193,94 @@
   justify-content: space-between;
   padding-inline-start: calc(var(--tamano-check) + var(--espacio-xs));
   font-style: italic;
+}
+
+
+/* ==========================================================================
+   17. PREGUNTAS FRECUENTES (.faq) — Club
+   <details>/<summary> nativos: funcionan sin JS (el acordeón con JS es de
+   la Fase 6) y sin animación de apertura.
+   - Pregunta (summary): Anton 34 px naranja en mayúsculas (sobre crema,
+     3,05:1, texto grande). Sin marcador nativo; a la derecha un "+" (cerrado)
+     o "−" (abierto) de 14 px en azul texto, dibujado con dos degradados.
+   - Respuesta: Red Hat 16 px en azul texto, ≈ 14 px bajo la pregunta.
+   - Separador: línea discontinua de 2 px en azul texto bajo cada pregunta
+     (Figma: azul; azul texto por 1.4.11, como los bordes de la desviación 42).
+   - Hover: subrayado de la pregunta. Foco: el global de base.css en summary.
+   ========================================================================== */
+
+.faq__titulo {
+  color: var(--color-naranja);
+}
+
+.faq__lista {
+  margin-block-start: var(--espacio-m);
+}
+
+.faq__item {
+  border-bottom: var(--borde-punteado) dashed var(--color-azul-texto);
+}
+
+.faq__pregunta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-m);
+  padding-block: var(--espacio-m);
+  color: var(--color-naranja);
+  font-family: var(--font-titular);
+  font-weight: 400;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-titular);
+  text-transform: uppercase;
+  list-style: none;   /* Sin triángulo nativo */
+  cursor: pointer;
+}
+
+.faq__pregunta::-webkit-details-marker {
+  display: none;
+}
+
+.faq__pregunta:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+/* "+": barra horizontal y vertical; abierto, solo la horizontal ("−") */
+.faq__pregunta::after {
+  content: "";
+  flex: none;
+  width: var(--tamano-icono-faq);
+  height: var(--tamano-icono-faq);
+  background:
+    linear-gradient(var(--color-azul-texto), var(--color-azul-texto)) center / 100% 2px no-repeat,
+    linear-gradient(var(--color-azul-texto), var(--color-azul-texto)) center / 2px 100% no-repeat;
+}
+
+.faq__item[open] > .faq__pregunta {
+  padding-block-end: var(--espacio-xs);
+}
+
+.faq__item[open] > .faq__pregunta::after {
+  background-size: 100% 2px, 2px 0;
+}
+
+@media (forced-colors: active) {
+  .faq__pregunta::after {
+    content: "+";
+    width: auto;
+    height: auto;
+    background: none;
+    font-family: var(--font-texto);
+  }
+
+  .faq__item[open] > .faq__pregunta::after {
+    content: "−";
+  }
+}
+
+.faq__respuesta {
+  padding-block-end: var(--espacio-m);
+  color: var(--color-azul-texto);
 }

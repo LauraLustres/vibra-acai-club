@@ -7,7 +7,9 @@
      .buena-vibra. (.bowls pasó a components.css: lo comparten Inicio y Carta.)
    - Carta: .crea (titular, introducción, ilustración del paso 1 y resumen
      con el total), .alergenos y .cta-club.
-   - PENDIENTE: Club Vibra, Dónde estamos y Legal.
+   - Club Vibra: .hero-club y .tarjeta-socio, .ventajas y .ventaja,
+     .como-funciona y .paso-club, y el relleno de .faq.
+   - PENDIENTE: Dónde estamos y Legal.
    Mobile-first: la base solo evita desbordes (el diseño de móvil y tablet se
    propone en la Fase 5); las medidas de Figma a 1280 px van en
    @media (min-width: 64em).
@@ -664,5 +666,250 @@
   /* Tinta a ≈ 114 px del borde (con el relleno general) y 420 px de alto */
   .cta-club {
     min-height: var(--alto-cta-club);
+  }
+}
+
+
+/* ##########################################################################
+   CLUB VIBRA (club-vibra.html)
+   Fondos: rosa (hero) → crema (ventajas) → azul (cómo funciona) → naranja
+   (newsletter con tarjeta crema, opción A) → crema (preguntas) → marrón.
+   La newsletter (.newsletter--tarjeta), la insignia naranja y .faq están en
+   components.css.
+   ########################################################################## */
+
+
+/* ==========================================================================
+   HERO DE CLUB (.hero-club y .tarjeta-socio)
+   Rosa, ≈ 728 px. A la izquierda (≈ 630 px): "Únete al / Club Vibra" naranja
+   de 150 px (excepción consciente E1, 2,04:1) con interlínea 1 (Figma: 143 px
+   entre líneas), la introducción de 20 px en azul texto (4,62:1, ≈ 400 px) y
+   el botón azul. A la derecha, la tarjeta de socio decorativa (aria-hidden),
+   girada −5° (estático), centrada en vertical con el texto.
+   overflow: clip para que la tarjeta girada no cree scroll horizontal.
+   ========================================================================== */
+
+.hero-club {
+  overflow: hidden;   /* Respaldo para navegadores sin overflow: clip */
+  overflow: clip;
+}
+
+.hero-club__contenedor {
+  display: grid;
+  gap: var(--espacio-xl);
+}
+
+.hero-club__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-hero-pagina);
+  line-height: var(--lh-ajustado);
+}
+
+.hero-club__intro {
+  max-width: 25rem;   /* 400 px: 2 líneas */
+  margin-block: var(--espacio-m) var(--espacio-l);
+  font-size: var(--fs-intro-hero);
+}
+
+/* --- Tarjeta de socio (💡 propuesta de la sesión principal) ---
+   Azul, 440 × 270 px, radio de card. "Vibra!" en Anton naranja: es decorativo
+   y lleva aria-hidden, pero se ve; naranja/azul da 1,32:1 (anotado como
+   diferencia). "Club member" y el número en blanco (texto pequeño sobre
+   azul, 4,93:1; en Figma eran crema, 4,01:1). */
+.tarjeta-socio {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  width: min(100%, var(--ancho-tarjeta-socio));
+  aspect-ratio: 440 / 270;
+  justify-self: center;
+  padding: var(--espacio-xl) var(--espacio-l) var(--espacio-l);
+  border-radius: var(--radius-card);
+  background-color: var(--color-azul);
+  color: var(--color-blanco);
+  transform: rotate(var(--giro-tarjeta-movil));
+}
+
+.tarjeta-socio__marca {
+  color: var(--color-naranja);
+  font-family: var(--font-titular);
+  font-size: var(--fs-tarjeta-marca);
+  line-height: var(--lh-titular);
+  text-transform: uppercase;
+}
+
+.tarjeta-socio__tipo {
+  font-weight: 500;
+  font-size: var(--fs-mini);
+  text-transform: uppercase;
+}
+
+.tarjeta-socio__numero {
+  align-self: end;
+  font-weight: 400;
+  font-size: var(--fs-beneficio-titulo);   /* 16 px */
+}
+
+@media (min-width: 64em) {
+  /* Termina a ≈ 144 px bajo el botón (alto total ≈ 728 px) */
+  .hero-club {
+    padding-block-end: var(--espacio-seccion-amplio);
+  }
+
+  .hero-club__contenedor {
+    grid-template-columns: minmax(0, 39.375rem) minmax(0, 1fr);   /* 630 px de texto */
+    align-items: center;
+    gap: 0;
+  }
+
+  /* Tinta de "Únete al" a ≈ 122 px del borde */
+  .hero-club__titulo {
+    margin-block-start: var(--espacio-2xs);
+  }
+
+  /* Caja girada de ≈ 462 × 307 px que termina en x ≈ 1206, como en Figma */
+  .tarjeta-socio {
+    justify-self: end;
+    transform: rotate(var(--giro-tarjeta));
+  }
+}
+
+
+/* ==========================================================================
+   VENTAJAS (.ventajas y .ventaja)
+   Crema, ≈ 700 px. Titular naranja de 80 px centrado (3,05:1, texto
+   grande). 3 columnas de 240 px en una rejilla centrada de 1000 px (centros
+   en x ≈ 260 / 640 / 1020; Figma 255 / 640 / 1024): icono en círculo rosa,
+   título Red Hat 700 de 18 px y texto de 15 px, todo en azul texto y
+   centrado.
+   ========================================================================== */
+
+.ventajas__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-h2-club);
+  text-align: center;
+}
+
+.ventajas__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ancho-columna-club)), 1fr));
+  gap: var(--espacio-xl) var(--espacio-l);
+  max-width: var(--ancho-rejilla-club);
+  margin: var(--espacio-xl) auto 0;
+}
+
+.ventaja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--color-azul-texto);
+}
+
+.ventaja__titulo {
+  margin-block-start: var(--espacio-m);
+  font-family: var(--font-texto);
+  font-weight: 700;
+  font-size: var(--fs-ventaja-titulo);
+  line-height: var(--lh-texto);
+  text-transform: none;
+}
+
+.ventaja__texto {
+  max-width: var(--ancho-columna-club);
+  margin-block-start: var(--espacio-l);
+  font-weight: 400;
+  font-size: var(--fs-detalle);
+  line-height: var(--lh-detalle);
+}
+
+@media (min-width: 64em) {
+  .ventajas {
+    min-height: var(--alto-ventajas);
+  }
+
+  /* Iconos a ≈ 290 px del borde */
+  .ventajas__lista {
+    grid-template-columns: repeat(3, var(--ancho-columna-club));
+    justify-content: space-between;
+    gap: 0;
+    margin-block-start: var(--espacio-3xl);
+  }
+}
+
+
+/* ==========================================================================
+   CÓMO FUNCIONA (.como-funciona y .paso-club)
+   Azul, ≈ 620 px, contenido centrado en vertical. Titular crema de 80 px
+   centrado (texto grande, 4,01:1, color de layout.css). 3 pasos que empiezan
+   en x 140 / 524 / 908 (384 px de paso): insignia naranja
+   (.paso__numero--naranja) y título Anton 38 px en rosa claro (desviación
+   34, 3,61:1, texto grande) en una fila, y el texto blanco (desviación 33,
+   4,93:1) de ≈ 240 px debajo, alineado a la izquierda.
+   ========================================================================== */
+
+.como-funciona__titulo {
+  font-size: var(--fs-h2-club);
+  text-align: center;
+}
+
+.como-funciona__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--espacio-xl) var(--espacio-l);
+  margin-block-start: var(--espacio-xl);
+}
+
+/* Insignia y título en una fila; el texto ocupa las 2 columnas */
+.paso-club {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;   /* La lista estira los 3 li: sin esto, el sobrante baja la insignia del paso más corto */
+  align-items: center;
+  column-gap: var(--espacio-m);   /* Figma ≈ 26 px */
+}
+
+.paso-club__titulo {
+  color: var(--color-rosa-claro);
+  font-size: var(--fs-paso-club-titulo);
+}
+
+.paso-club__texto {
+  grid-column: 1 / -1;
+  max-width: var(--ancho-columna-club);
+  margin-block-start: var(--espacio-titulo);   /* 44 px: ≈ 40 px de la insignia a la tinta, como en Figma */
+  color: var(--color-blanco);
+}
+
+@media (min-width: 64em) {
+  /* Contenido centrado en 620 px: titular (tilde) a ≈ 160 px del borde */
+  .como-funciona {
+    display: grid;
+    align-content: center;
+    min-height: var(--alto-como-funciona);
+  }
+
+  /* Fila de insignias a ≈ 80 px bajo el titular */
+  .como-funciona__lista {
+    grid-template-columns:
+      minmax(0, var(--paso-columna-club))
+      minmax(0, var(--paso-columna-club))
+      minmax(0, 1fr);
+    gap: 0;
+    padding-inline-start: var(--sangria-rejilla-club);
+    margin-block-start: var(--espacio-seccion-medio);
+  }
+}
+
+
+/* ==========================================================================
+   PREGUNTAS FRECUENTES DE CLUB: relleno de sección de Figma.
+   (El componente .faq está en components.css.)
+   Titular naranja de 84 px a la izquierda (sobre crema, 3,05:1).
+   ========================================================================== */
+
+@media (min-width: 64em) {
+  /* Titular a ≈ 82–90 px del borde; 1.ª pregunta a ≈ 224 px (Figma 230) */
+  .pagina-club .faq {
+    padding-block-start: var(--espacio-seccion-medio);
   }
 }

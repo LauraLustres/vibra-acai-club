@@ -136,6 +136,13 @@
   --fs-fila-precio: 1.5rem;                               /*  24 px: extras */
   --fs-alergenos-titulo: clamp(1.75rem, 3.4375vw, 2.75rem); /* 44 px */
 
+  /* Tamaños de Club Vibra, a 1280 px */
+  --fs-h2-club: clamp(2.5rem, 6.25vw, 5rem);              /*  80 px: "Qué ganas…" y "Cómo funciona" */
+  --fs-intro-hero: 1.25rem;                               /*  20 px: introducción del hero de Club */
+  --fs-ventaja-titulo: 1.125rem;                          /*  18 px: Red Hat 700 */
+  --fs-paso-club-titulo: clamp(1.75rem, 2.96875vw, 2.375rem); /* 38 px; nunca < 24 px (rosa claro/azul, 3,61:1) */
+  --fs-tarjeta-marca: clamp(2.5rem, 4.375vw, 3.5rem);     /*  56 px: "Vibra!" de la tarjeta de socio */
+
   --lh-ajustado: 1;          /* Titulares de varias líneas sin tildes (Te ofrecemos) */
   --lh-opcion: 1.2;          /* Nombre y precio de los tamaños */  --lh-titular-amplio: 1.5;    /* "Nuestra buena vibra": 127 px entre líneas con 84 px de letra */
   --lh-detalle: 1.4667;      /* 22 px de interlínea con 15 px */
@@ -165,7 +172,7 @@
   --espacio-titulo-galeria: 3.5rem;   /*  56 px: titular de la galería → fotos */
   --espacio-seccion-medio: 5rem;      /*  80 px: arriba y abajo en Buena vibra y Newsletter */
   --espacio-seccion-corto: 5.5rem;    /*  88 px: arriba en CTA y Galería; título → iconos en Beneficios */
-  --espacio-seccion-amplio: 9rem;     /* 144 px: arriba y abajo en Beneficios */
+  --espacio-seccion-amplio: 9rem;     /* 144 px: arriba y abajo en Beneficios y bajo el hero de Club */
 
   /* ------------------------------------------------------------------------
      7. Rejilla y márgenes laterales
@@ -234,6 +241,21 @@
   --alto-ilustracion-paso: 12.9375rem;    /* 207 px: ilustración del paso 1 (por alto) */
   --alto-alergenos: 22.5rem;              /* 360 px: sección de alérgenos */
   --alto-cta-club: 26.25rem;              /* 420 px: CTA "Únete al Club Vibra" de Carta */
+
+  /* Club Vibra */
+  --ancho-tarjeta-socio: 27.5rem;         /* 440 px (💡 con el giro ocupa 462 × 307, como la caja de Figma) */
+  --giro-tarjeta: -5deg;                  /* Estático: no es una animación */
+  --giro-tarjeta-movil: -3deg;            /* Menos giro en pantallas estrechas */
+  --ancho-columna-club: 15rem;            /* 240 px: textos de ventajas y pasos */
+  --ancho-rejilla-club: 62.5rem;          /* 1000 px: rejilla centrada de ventajas */
+  --paso-columna-club: 24rem;             /* 384 px: paso entre columnas de "Cómo funciona" */
+  --sangria-rejilla-club: 3.75rem;        /*  60 px: "Cómo funciona" empieza en x 140 */
+  --relleno-tarjeta: 2.5rem;              /*  40 px: relleno de la tarjeta crema de la newsletter */
+  --ancho-intro-tarjeta: 20.625rem;       /* 330 px */
+  --ancho-formulario-tarjeta: 28.75rem;   /* 460 px: el campo empieza en x ≈ 700 */
+  --alto-ventajas: 43.75rem;              /* 700 px */
+  --alto-como-funciona: 38.75rem;         /* 620 px */
+  --tamano-icono-faq: 0.875rem;           /*  14 px: "+" y "−" del acordeón */
 
   /* ------------------------------------------------------------------------
      11. Franja animada y pie
