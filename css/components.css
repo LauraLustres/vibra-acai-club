@@ -11,7 +11,8 @@
    .fila-precio (bloques 12 a 16).
    Parte B, con Club: .newsletter--tarjeta (bloque 9), .paso__numero--naranja
    (bloque 13) y .faq (bloque 17).
-   PENDIENTE (Dónde): .formulario__input--area.
+   Parte B, con Dónde: .formulario__input--area (bloque 8) y .card-local
+   (bloque 18).
    ========================================================================== */
 
 
@@ -554,7 +555,7 @@
    - Hover: el borde se engrosa (sombra de 1 px). Foco: el global de base.css.
    - Separaciones con márgenes (no gap) para que el aviso vacío
      (.formulario__estado, role="status") no ocupe sitio.
-   - .formulario__input--area (textarea de Dónde) se ajustará con Dónde.
+   - .formulario__input--area (textarea de Dónde): 132 px y resize vertical.
    ========================================================================== */
 
 .formulario {
@@ -582,6 +583,13 @@
   color: var(--color-azul-texto);
   font-weight: 500;
   transition: box-shadow var(--dur-rapida) var(--curva-salida);
+}
+
+/* Área de texto (mensaje de Dónde): 132 px, solo se estira en vertical */
+.formulario__input--area {
+  min-height: var(--alto-textarea);
+  padding-block: var(--espacio-s);
+  resize: vertical;
 }
 
 .formulario__input::placeholder {
@@ -1283,4 +1291,46 @@
 .faq__respuesta {
   padding-block-end: var(--espacio-m);
   color: var(--color-azul-texto);
+}
+
+
+/* ==========================================================================
+   18. CARD DE LOCAL (.card-local) — Dónde estamos
+   Imagen de 380 × 200 px con radio de card; nombre en Anton 36 px naranja
+   (sobre crema, 3,05:1, texto grande) con el número del pin delante
+   (.pin-numero, bloque 11), a 16 px de la imagen (Figma ≈ 17); dirección y
+   horario (desviación 29) en azul texto; botón pequeño "Cómo llegar" a
+   16 px (Figma ≈ 18).
+   ========================================================================== */
+
+.card-local {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--color-azul-texto);
+}
+
+.card-local__imagen {
+  width: 100%;
+  aspect-ratio: 380 / 200;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+.card-local__nombre {
+  margin-block-start: var(--espacio-s);
+  color: var(--color-naranja);
+  font-size: var(--fs-local);
+}
+
+.card-local__direccion {
+  margin-block-start: var(--espacio-2xs);   /* ≈ 10 px en Figma */
+}
+
+.card-local__horario {
+  margin-block-start: var(--espacio-3xs);
+}
+
+.card-local .boton {
+  margin-block-start: var(--espacio-s);
 }

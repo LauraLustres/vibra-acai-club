@@ -143,6 +143,11 @@
   --fs-paso-club-titulo: clamp(1.75rem, 2.96875vw, 2.375rem); /* 38 px; nunca < 24 px (rosa claro/azul, 3,61:1) */
   --fs-tarjeta-marca: clamp(2.5rem, 4.375vw, 3.5rem);     /*  56 px: "Vibra!" de la tarjeta de socio */
 
+  /* Tamaños de Dónde estamos, a 1280 px */
+  --fs-hero-donde: clamp(3.5rem, 14.84375vw, 11.875rem);  /* 190 px: "Dónde estamos" en una línea */
+  --fs-h2-contacto: clamp(2.5rem, 7.5vw, 6rem);           /*  96 px: "Escríbenos" */
+  --fs-local: clamp(1.75rem, 2.8125vw, 2.25rem);          /*  36 px: nombre del local (nunca < 24 px) */
+
   --lh-ajustado: 1;          /* Titulares de varias líneas sin tildes (Te ofrecemos) */
   --lh-opcion: 1.2;          /* Nombre y precio de los tamaños */  --lh-titular-amplio: 1.5;    /* "Nuestra buena vibra": 127 px entre líneas con 84 px de letra */
   --lh-detalle: 1.4667;      /* 22 px de interlínea con 15 px */
@@ -167,6 +172,7 @@
   /* Espacios con nombre semántico tomados de Figma a 1280 px (parte B) */
   --espacio-fotos: 1.25rem;           /*  20 px: hueco entre las fotos de "Te ofrecemos" */
   --espacio-local: 1.625rem;          /*  26 px: aire bajo cada local antes de la línea punteada */
+  --espacio-seccion-bajo: 4.375rem;   /*  70 px: arriba en Locales y Contacto (Dónde estamos) */
   --espacio-titulo: 2.75rem;          /*  44 px: de un titular de sección a su contenido */
   --espacio-hero: 3.5rem;             /*  56 px: titular → vídeo y rosa bajo el vídeo */
   --espacio-titulo-galeria: 3.5rem;   /*  56 px: titular de la galería → fotos */
@@ -256,6 +262,14 @@
   --alto-ventajas: 43.75rem;              /* 700 px */
   --alto-como-funciona: 38.75rem;         /* 620 px */
   --tamano-icono-faq: 0.875rem;           /*  14 px: "+" y "−" del acordeón */
+
+  /* Dónde estamos */
+  --espacio-hero-donde: 7.5rem;           /* 120 px: relleno superior del hero (sección de ≈ 468 px) */
+  --desborde-hero-donde: 1.25rem;         /*  20 px: el titular sale del contenedor por cada lado, como en Figma */
+  --ancho-mapa: 43.75rem;                 /* 700 px */
+  --ancho-columna-local: 23.75rem;        /* 380 px */
+  --alto-input-contacto: 3.625rem;        /*  58 px */
+  --alto-textarea: 8.25rem;               /* 132 px */
 
   /* ------------------------------------------------------------------------
      11. Franja animada y pie

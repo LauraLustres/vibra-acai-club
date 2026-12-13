@@ -9,7 +9,8 @@
      con el total), .alergenos y .cta-club.
    - Club Vibra: .hero-club y .tarjeta-socio, .ventajas y .ventaja,
      .como-funciona y .paso-club, y el relleno de .faq.
-   - PENDIENTE: Dónde estamos y Legal.
+   - Dónde estamos: .hero-donde, .locales, .contacto y el relleno de .galeria.
+   - PENDIENTE: Legal.
    Mobile-first: la base solo evita desbordes (el diseño de móvil y tablet se
    propone en la Fase 5); las medidas de Figma a 1280 px van en
    @media (min-width: 64em).
@@ -911,5 +912,182 @@
   /* Titular a ≈ 82–90 px del borde; 1.ª pregunta a ≈ 224 px (Figma 230) */
   .pagina-club .faq {
     padding-block-start: var(--espacio-seccion-medio);
+  }
+}
+
+
+/* ##########################################################################
+   DÓNDE ESTAMOS (donde-estamos.html)
+   Fondos: rosa (hero) → crema (locales) → rosa (contacto) → crema
+   (galería) → marrón. .card-local, .formulario y .galeria están en
+   components.css.
+   ########################################################################## */
+
+
+/* ==========================================================================
+   HERO DE DÓNDE (.hero-donde)
+   Rosa, ≈ 468 px (corregido: la sesión principal había medido 650 desde
+   la parte de arriba del header). "Dónde estamos" naranja de 190 px
+   (excepción consciente E1, 2,04:1), centrado y, desde 64em, en una línea
+   que sale ≈ 20 px por cada lado del contenedor, como en Figma. Intro de
+   20 px en azul texto (4,62:1), centrada.
+   overflow: clip evita el scroll horizontal; en el hero no hay nada
+   enfocable, así que no recorta ningún foco.
+   ========================================================================== */
+
+.hero-donde {
+  overflow: hidden;   /* Respaldo para navegadores sin overflow: clip */
+  overflow: clip;
+  text-align: center;
+}
+
+.hero-donde__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-hero-donde);
+}
+
+.hero-donde__intro {
+  margin-block-start: var(--espacio-m);
+  font-size: var(--fs-intro-hero);
+}
+
+@media (min-width: 64em) {
+  /* 120 + 209 (titular) + 24 + 30 (intro) + 80 = ≈ 463 px (Figma 468):
+     mayúsculas a ≈ 142 px del borde e intro a ≈ 360 px */
+  .hero-donde {
+    padding-block: var(--espacio-hero-donde) var(--espacio-seccion-medio);
+  }
+
+  /* Una línea, centrada aunque mida más que el contenedor */
+  .hero-donde__titulo {
+    margin-inline: calc(-1 * var(--desborde-hero-donde));
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+}
+
+
+/* ==========================================================================
+   LOCALES (.locales)
+   Crema. Mapa (SVG real de 680 × 500) a 700 px de ancho y alto automático
+   (≈ 515 px), arriba a la izquierda (💡 propuesta de la sesión principal:
+   en Figma el hueco era un marcador de 700 × 760). A la derecha (380 px),
+   las 2 tarjetas de local (.card-local) apiladas con 32 px de hueco.
+   ========================================================================== */
+
+.locales__contenedor {
+  display: grid;
+  gap: var(--espacio-xl);
+}
+
+.locales__mapa {
+  width: 100%;
+}
+
+.locales__lista {
+  display: grid;
+  gap: var(--espacio-l);
+}
+
+@media (min-width: 64em) {
+  /* Mapa e imagen de la 1.ª tarjeta a 70 px del borde */
+  .locales {
+    padding-block: var(--espacio-seccion-bajo) var(--espacio-2xl);
+  }
+
+  /* Mapa (x 80–779) y tarjetas (x 820–1199) */
+  .locales__contenedor {
+    grid-template-columns: minmax(0, var(--ancho-mapa)) minmax(0, var(--ancho-columna-local));
+    justify-content: space-between;
+    align-items: start;
+    gap: 0;
+  }
+}
+
+
+/* ==========================================================================
+   CONTACTO (.contacto)
+   Rosa. A la izquierda (≈ 526 px): "Escríbenos" naranja de 96 px en una
+   línea (excepción consciente E1), párrafo de ≈ 320 px y el enlace
+   @vibracaiclub en Red Hat 700 del tamaño del párrafo (siempre subrayado:
+   no depende solo del color, 1.4.1).
+   A la derecha (≈ 562 px, x 639–1200), el formulario: campos de 58 px con
+   12 px de hueco, mensaje de 132 px y botón azul a 16 px (Figma ≈ 20).
+   ========================================================================== */
+
+.contacto__contenedor {
+  display: grid;
+  gap: var(--espacio-xl);
+}
+
+.contacto__titulo {
+  color: var(--color-naranja);
+  font-size: var(--fs-h2-contacto);
+}
+
+.contacto__texto p:not(.contacto__instagram) {
+  max-width: 20rem;   /* 320 px: 3 líneas */
+  margin-block-start: var(--espacio-xs);
+}
+
+/* ≈ 40 px de tinta bajo el párrafo (32 px de caja + el aire de línea) */
+.contacto__instagram {
+  margin-block-start: var(--espacio-l);
+  font-weight: 700;
+  font-size: var(--fs-body);
+}
+
+.contacto__formulario > * + * {
+  margin-block-start: var(--espacio-xs);
+}
+
+.contacto__formulario .formulario__input {
+  min-height: var(--alto-input-contacto);
+}
+
+.contacto__formulario .formulario__input--area {
+  min-height: var(--alto-textarea);
+}
+
+.contacto__formulario .boton {
+  margin-block-start: var(--espacio-s);
+}
+
+@media (min-width: 64em) {
+  /* Mayúsculas a ≈ 81 px del borde (Figma 83) y botón a ≈ 390 px */
+  .contacto {
+    padding-block: var(--espacio-seccion-bajo) var(--espacio-seccion-medio);
+  }
+
+  /* Texto en 1fr (≈ 526 px, x 80–606) y formulario de 562 px desde x ≈ 638.
+     min-content en la 1.ª columna: el titular sin partir nunca se monta
+     sobre el formulario; si falta sitio (≈ 1024 px), encoge el formulario. */
+  .contacto__contenedor {
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, 35.125rem);
+    column-gap: var(--espacio-l);
+  }
+
+  .contacto__titulo {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+
+  /* Primer campo a ≈ 102 px del borde (Figma ≈ 100) */
+  .contacto__formulario {
+    margin-block-start: var(--espacio-l);
+  }
+}
+
+
+/* ==========================================================================
+   GALERÍA DE DÓNDE: relleno de sección de Figma.
+   El componente (components.css) ya da el titular de 66 px, las fotos a
+   56 px y el botón a 32 px; Dónde solo cambia los rellenos: titular a
+   ≈ 73 px del borde y ≈ 57 px de crema bajo el botón (Inicio usa 88 y 32).
+   ========================================================================== */
+
+@media (min-width: 64em) {
+  .pagina-donde .galeria {
+    padding-block: var(--espacio-2xl);
   }
 }
