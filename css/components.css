@@ -346,7 +346,7 @@
    (reproduciendo) o triángulo (data-estado="pausado").
    ========================================================================== */
 
-:is(.hero__pausa, .franja__pausa):not([hidden]) {
+.franja__pausa:not([hidden]) {
   --color-foco: var(--color-crema);
   display: inline-grid;
   place-items: center;
@@ -359,23 +359,23 @@
   cursor: pointer;
 }
 
-:is(.hero__pausa, .franja__pausa):hover {
+.franja__pausa:hover {
   background-color: var(--color-azul-texto-hover);
 }
 
-:is(.hero__pausa-icono, .franja__pausa-icono) {
+.franja__pausa-icono {
   width: 1rem;
   height: 1rem;
   background-color: var(--color-crema);
   clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0);
 }
 
-[data-estado="pausado"] > :is(.hero__pausa-icono, .franja__pausa-icono) {
+[data-estado="pausado"] > .franja__pausa-icono {
   clip-path: polygon(15% 0, 100% 50%, 15% 100%);
 }
 
 @media (forced-colors: active) {
-  :is(.hero__pausa-icono, .franja__pausa-icono) {
+  .franja__pausa-icono {
     background-color: ButtonText;
   }
 }

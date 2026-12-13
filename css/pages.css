@@ -29,8 +29,8 @@
    Rosa, continúa el header. Titular naranja de 172 px centrado (excepción
    consciente naranja/rosa, 2,04:1) y, debajo, el vídeo casi a sangre: 16 px
    de margen a cada lado, 640 px de alto, esquinas rectas.
-   Sin JS (y en la Fase 4) se ve el poster. El botón .hero__pausa tiene
-   [hidden]: aquí no se le da display para no mostrarlo.
+   El vídeo lleva autoplay y se reproduce siempre, sin botón de pausa
+   (decisión de Laura en la Fase 6, excepción E2).
    ========================================================================== */
 
 .hero {
@@ -53,14 +53,6 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-}
-
-/* Botón de pausa/reproducir (video.js, Fase 6): esquina inferior derecha.
-   El aspecto está en components.css (botón de pausa compartido). */
-.hero__pausa:not([hidden]) {
-  position: absolute;
-  inset-inline-end: var(--espacio-s);
-  inset-block-end: var(--espacio-s);
 }
 
 @media (min-width: 64em) {

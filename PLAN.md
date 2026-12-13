@@ -1093,7 +1093,15 @@ Por el modo de ahorro que pidió Laura, la sesión principal aplicó directament
 - `desarrollador-js`, con margen: hero.js (entrada del hero) y reveal.js (titulares `h2` palabra a palabra e imágenes con IntersectionObserver). Sin hacer: accordion.js y parallax.js.
 - 🔍 Sesión principal: HTML válido en las 5 páginas y consola sin errores a 375 px, con y sin movimiento reducido.
 - Error de la IA: el primer commit de JS importa franja.js, que llega 3 commits después (solo los commits intermedios quedan incompletos).
-- 💡 Pendiente de Laura: textos de error y éxito de los formularios, estilo de los botones de pausa (desviación 49) y palabra a palabra en todos los `h2`.
+- Laura aprobó los textos de los formularios y pidió que no haya botón de pausa en el vídeo.
+- Corrección (sesión principal, modo ahorro): 🔍 causa común de "el vídeo no arranca, los titulares no se animan y la carga sale en cada página": al abrir la web con doble clic (`file://`) el navegador bloquea los módulos JS. Los módulos pasan a scripts clásicos con `defer` y espacio `window.Vibra`.
+- Vídeo: `autoplay` en el HTML, reproducción continua también con movimiento reducido y sin botón de pausa (decisión de Laura; excepción E2).
+- Pantalla de carga: solo en la primera visita (`localStorage`, la marca se guarda en el script del `<head>`), no en cada pestaña.
+- Titulares: animación al hacer scroll también en los `h1` de las páginas interiores; los que quedan por encima tras un salto se muestran sin animar.
+- parallax.js: frutas y bowl de "Te ofrecemos" suben al pasar la sección (como máximo 60 px). 🔍 Sin tapar el titular en ningún punto del scroll a 1280 px.
+- Pantallas grandes: desde 1280 px, `html { font-size: max(100%, min(1.25vw, 1.5em)) }`; todo el diseño en rem crece en proporción (contenedor de 1680 px a 1920). Desviación 50.
+- 🔍 Comprobado: `file://` funciona (vídeo, titulares, sin carga repetida); consola sin errores y sin scroll horizontal a 320, 375, 768, 1024 y 1280 px; HTML válido.
+- 💡 Pendiente de Laura: estilo del botón de pausa de la franja (desviación 49) y palabra a palabra en todos los titulares.
 
 ## Desviaciones de Figma
 
@@ -1149,7 +1157,8 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 | 46 | Controles visibles en "Crea tu bowl": radio redondo de 24 px con punto naranja y fila en rosa claro al marcarlo para los tamaños; casilla cuadrada para toppings y extras (Figma: tamaños sin control, toppings con círculo, extras sin control) | **Accesibilidad:** el usuario tiene que ver qué puede marcar y qué ha marcado (WCAG 1.4.11 y 3.3.2); un círculo indica elección única, así que las elecciones múltiples llevan casilla | 4 | ✅ Aprobada |
 | 47 | Mapa de Dónde estamos con el SVG real (`mapa-locales.svg`, 680 × 500) a 700 px de ancho y su proporción (≈ 515 px de alto), arriba de la columna; en Figma el hueco era un marcador de 700 × 760 | Mismo criterio que las desviaciones 39 y 45: se usa el recurso real sin deformarlo | 4 | ✅ Aprobada |
 | 48 | Barra superior del header en rosa (Figma: marrón de 4 px) | Decisión de Laura en la Fase 6: que no se note | 6 | ✅ Aprobada |
-| 49 | Botones de pausa redondos (vídeo y franja) en azul texto con icono crema, de 48 px | **Accesibilidad:** WCAG 2.2.2; Figma no los tiene | 6 | 💡 Propuesta |
+| 49 | Botón de pausa redondo de la franja en azul texto con icono crema, de 48 px | **Accesibilidad:** WCAG 2.2.2; Figma no los tiene | 6 | 💡 Propuesta |
+| 50 | Desde 1280 px el diseño crece en proporción al ancho (1rem = 1,25vw, hasta 1,5×) | Petición de Laura: en pantallas grandes quedaba mucho margen; Figma solo tiene 1280 px | 6 | ✅ Aprobada |
 
 ### Recuento por motivo
 
@@ -1159,9 +1168,9 @@ Para la comparación final. Cada desviación cuenta en su motivo principal. Se a
 |---|---|---|
 | **Accesibilidad** (contraste, WCAG, alternativas) | 17 | 1, 2, 4, 24, 30, 32, 33, 34, 35, 37, 38, 40, 41, 42, 43, 46, 49 |
 | **Datos y contenido** (datos reales, correcciones de Figma, textos nuevos) | 13 | 6, 7, 8, 9, 10, 11, 18, 19, 25, 26, 27, 29, 31 |
-| **Decisiones de diseño** (de Laura o de coherencia visual) | 12 | 5, 13, 14, 15, 16, 20, 22, 36, 39, 45, 47, 48 |
+| **Decisiones de diseño** (de Laura o de coherencia visual) | 13 | 5, 13, 14, 15, 16, 20, 22, 36, 39, 45, 47, 48, 50 |
 | **Técnicas** (lo exige la implementación o faltan recursos) | 6 | 12, 17, 21, 23, 28, 44 |
-| **Total** | **48** | Aprobadas, salvo la 49 (💡). No cuenta la 3, descartada: es una excepción consciente (abajo) |
+| **Total** | **49** | Aprobadas, salvo la 49 (💡). No cuenta la 3, descartada: es una excepción consciente (abajo) |
 
 
 ### Excepciones conscientes de accesibilidad
@@ -1171,6 +1180,7 @@ Lugares donde la web **no cumple WCAG AA a sabiendas**, por decisión de Laura. 
 | # | Qué | Ratio | Mínimo AA | Motivo (decisión de Laura) | Alternativa descartada | Fase |
 |---|---|---|---|---|---|---|
 | E1 | Titulares naranjas `#DE593E` sobre rosa `#DFB2CF`: "Vibra Açaí Club" (hero de Inicio), "Nuestros bowls más fresh", "Nuestra buena vibra", "Únete al Club Vibra" (newsletter de Inicio y hero de Club), "Dónde estamos" (hero), "Escríbenos", "Alérgenos e información nutricional" e "Información legal" (añadido al aprobar la Fase 4) | **2,04:1** · **no cumple WCAG AA** (1.4.3) | 3:1 (texto grande) | **Identidad visual:** coherencia con el logo, que usa exactamente `#DE593E` desde la Fase 3; otro naranja daría a la marca dos naranjas distintos. La web real ya usa `#F04C31` sobre rosa (1,97:1) | `#BC3A20` (3,03:1), vista en `docs/revisiones/fase-4/muestra-contraste.html` | 4 |
+| E2 | Vídeo del hero en bucle continuo, sin botón de pausa y también con movimiento reducido | — | WCAG 2.2.2 (pausar contenido en movimiento de más de 5 s) y regla 5 de `CLAUDE.md` | **Decisión de Laura (Fase 6):** el vídeo debe estar siempre en reproducción | Botón de pausa y vídeo parado con movimiento reducido (hecho en la primera versión de la Fase 6) | 6 |
 
 No es excepción, porque WCAG la excluye: "VIBRA AÇAÍ CLUB" del footer, naranja sobre marrón (2,996:1). Es un logotipo y lleva `aria-hidden`.
 
