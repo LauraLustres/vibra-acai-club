@@ -130,7 +130,9 @@ Aun así, he comprobado que a la IA también se la puede "programar" para que tr
 
 - **Maquetación:** había elementos que chocaban entre sí por no respetar los márgenes, y la web no estaba bien adaptada a pantallas grandes.
 - **Formularios:** sin JavaScript, enviaban los datos personales (email, nombre y mensaje) en la dirección de la página. Se corrigió para que no se enviaran.
-- **Vídeo del hero:** se reproducía automáticamente y no había forma de pararlo sin JavaScript. Ahora solo arranca con JavaScript, y si el usuario tiene activado el movimiento reducido se ve una imagen fija.
+- **Vídeo del hero:** primero se reproducía automáticamente sin forma de pararlo sin JavaScript; luego la IA lo cambió para que solo arrancara con JavaScript y se parara con movimiento reducido, pero así no llegaba a reproducirse. Al final decidí que estuviera siempre en reproducción, en bucle y sin botones, y lo dejé anotado como excepción consciente de accesibilidad.
+- **JavaScript:** al abrir la web con doble clic no funcionaba nada (ni el vídeo, ni las animaciones de los titulares), y la pantalla de carga salía en cada página. Se cambió la forma de cargar los scripts y la pantalla de carga pasó a salir solo en la primera visita.
+- **Titular de Inicio:** la animación de las letras recortaba la cedilla de "AÇAÍ". La IA primero creyó que era un problema de distancia con el vídeo y tuve que insistir hasta que encontró la causa real.
 - **SVG:** sus identificadores internos se repetían y podían dar errores, y los colores no coincidían exactamente con la paleta.
 - **Franja animada:** dejaba un hueco vacío al final de cada vuelta. Se solucionó duplicando el texto.
 - **Tamaños:** el botón "@vibracaiclub" era más grande que en Figma y los titulares no medían exactamente 172 y 84 px.
@@ -140,9 +142,11 @@ Aun así, he comprobado que a la IA también se la puede "programar" para que tr
 
 ### 4. ¿Qué resultado visual es más fiel al diseño de la PEC 3?
 
-Esta web ha quedado más parecida al Figma que la que hice a mano. La IA medía los frames y ajustaba tamaños, espaciados y alturas de sección casi al píxel. Además, comparaba cada página con su frame de Figma sección por sección y explicaba qué era fiel y qué no.
+A nivel de diseño, me parece mejor la web de la PEC 4, la que hice a mano, porque está revisada por una persona (yo) con criterio de diseño. Además, esa web no se parece tanto al Figma porque le añadí cambios que decidí de forma personal y que podían aportar valor a la web.
 
-Las diferencias que tiene son conscientes y están documentadas. La mayoría son por accesibilidad: un azul más oscuro para el texto pequeño, texto blanco sobre el azul y un tamaño mínimo de letra. Otras se deben a que se usaron los datos y recursos reales de la marca, como el logo, los precios y los horarios. En el naranja de los titulares preferí ser fiel al diseño y al logo antes que cumplir el contraste.
+En medidas, esta web con IA se ajusta más al Figma: la IA medía los frames y ajustaba tamaños, espaciados y alturas de sección casi al píxel, y comparaba cada página con su frame sección por sección explicando qué era fiel y qué no. Pero que se parezca más al Figma no significa que sea mejor diseño.
+
+Las diferencias que tiene esta web son conscientes y están documentadas. La mayoría son por accesibilidad: un azul más oscuro para el texto pequeño, texto blanco sobre el azul y un tamaño mínimo de letra. Otras se deben a que se usaron los datos y recursos reales de la marca, como el logo, los precios y los horarios. En el naranja de los titulares preferí ser fiel al diseño y al logo antes que cumplir el contraste.
 
 ### 5. ¿Qué has aprendido al comparar ambos procesos?
 
@@ -156,6 +160,10 @@ Lo que me ha funcionado:
 - **Usar una IA para revisar a otra.** Una conversación de Claude me ayudó con los prompts y la otra desarrolló la web, y se corrigieron errores entre ellas.
 
 Sobre todo he aprendido que las decisiones de diseño siguen siendo mías. La IA propone, calcula y escribe código muy rápido, pero soy yo quien tiene que revisar, decidir y responder del resultado final.
+
+### Valoración general
+
+Me gustó más hacer la web a mano, porque el proceso es más divertido y tenía control total. Con la IA el proceso fue más rápido, pero tuve menos control.
 
 ## Requisitos de la PEC
 
