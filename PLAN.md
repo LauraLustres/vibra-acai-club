@@ -11,8 +11,8 @@ Leyenda: 🔍 observado · 💡 propuesto o interpretado por la IA.
 |---|---|---|---|---|
 | 1 | Análisis y planificación | — (sin código) | ✅ Completada | — |
 | 2 | Entorno, Git y documentación | `fase-2-entorno` | ✅ Completada | [LauraLustres/vibra-acai-club#1](https://github.com/LauraLustres/vibra-acai-club/pull/1) |
-| 3 | Recursos y estructura HTML | `fase-3-html` | 🔍 En revisión (PR abierto; se completa al fusionarlo) | [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) |
-| 4 | CSS | `fase-4-css` | ⏳ Pendiente | — |
+| 3 | Recursos y estructura HTML | `fase-3-html` | ✅ Completada | [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) |
+| 4 | CSS | `fase-4-css` | 🔄 En curso | — |
 | 5 | Responsive | `fase-5-responsive` | ⏳ Pendiente | — |
 | 6 | JavaScript e interacciones | `fase-6-javascript` | ⏳ Pendiente | — |
 | 7 | Revisión | `fase-7-revision` | ⏳ Pendiente | — |
@@ -24,9 +24,8 @@ Esta sección permite que una sesión nueva de Claude Code siga el proyecto sin 
 
 ### Dónde estamos
 - **Fases 1 y 2:** completadas y fusionadas.
-- **Fase 3:** terminada y revisada por Laura; el PR [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) espera a que ella lo fusione.
-  - Si `main` ya contiene `index.html`, el PR está fusionado: hay que marcar la Fase 3 como ✅ en la tabla de arriba.
-  - Laura empezará la Fase 4 **en una sesión nueva** abierta en la raíz del repo, para que se carguen los agentes y las skills de `.claude/`.
+- **Fase 3:** completada. Laura fusionó el PR [LauraLustres/vibra-acai-club#2](https://github.com/LauraLustres/vibra-acai-club/pull/2) en `main` (marcada como ✅ al empezar la Fase 4, en la rama `fase-4-css`).
+- **Fase 4:** en curso en la rama `fase-4-css`, en una sesión nueva abierta en la raíz del repo. Ver su entrada más abajo.
 - **Qué hay en el repo:**
   - Recursos procesados (`docs/RECURSOS.md`).
   - Las 5 páginas HTML validadas (W3C y html-validate: 0 errores).
@@ -695,6 +694,67 @@ Una cosa más: cuando fusione este PR, empezaré la Fase 4 en una sesión nueva 
 
 ---
 
+## Fase 4 — Diseño CSS
+
+**Fecha:** 13/12/2026 · **Agentes:** la sesión principal coordina (papel de `director`: Git, `PLAN.md` y capturas), `estilista-css` escribe el CSS y `revisor-qa` revisa antes del PR.
+
+### Prompt de Laura (literal)
+
+```text
+Hola. Continuamos el proyecto Vibra Açaí Club (PEC 6) en una sesión nueva. La sesión anterior terminó la Fase 3 y he fusionado su PR (#2) en main.
+
+PASO 0 — COMPROBACIÓN (antes de nada)
+1. Lee CLAUDE.md y PLAN.md (empieza por "Estado actual y cómo continuar"). Revisa por encima las skills de .claude/skills/ y los agentes de .claude/agents/.
+2. Dime si los agentes del proyecto están disponibles como subagentes en esta sesión.
+3. Resúmeme en pocas líneas:
+   - el estado del proyecto;
+   - las decisiones clave que debes respetar (paleta y azul de texto, newsletter opción A, orden del menú, vídeo sin autoplay, precios, alérgenos);
+   - qué queda pendiente de decidir.
+   Si algo no está claro en la documentación, dímelo: es parte de la evaluación del proceso.
+4. Marca la Fase 3 como completada en PLAN.md (en la rama de la Fase 4).
+
+FASE 4 — DISEÑO CSS
+Crea la rama fase-4-css desde main. Usa el agente estilista-css para escribir el CSS y revisor-qa antes del PR, con sus skills. Anota en PLAN.md qué agente hizo cada parte.
+
+Objetivo: que las 5 páginas se vean como Figma en escritorio (1280 px). Escribe el CSS mobile-first, como dicen las skills, pero sin cerrar el diseño de móvil y tablet: eso es la Fase 5. Aquí solo hace falta que nada se rompa de forma grave en pantallas pequeñas. Nada de JavaScript en esta fase. Sí entran los hovers, el foco visible y la franja animada, que es CSS puro.
+
+PARTE A — BASE Y MUESTRA
+1. Muestra de naranja sobre rosa: prepara una página o captura comparativa con los titulares afectados en #DE593E (original) y en #BC3A20. Guárdala en docs/revisiones/fase-4/. PARA y espera mi elección.
+2. Cuando elija: tokens.css, @font-face con precarga de las fuentes, base.css, layout.css y los componentes comunes (header con estado activo, footer, botones píldora con hover y foco, franja animada).
+3. Capturas del header, del footer y de los botones en docs/revisiones/fase-4/, junto a su recorte de Figma.
+PARA otra vez y espera mi aprobación.
+
+PARTE B — PÁGINAS (cuando apruebe la parte A)
+1. El resto de componentes y el CSS de cada página, en el orden Inicio, Carta, Club Vibra, Dónde estamos y Legal. Haz commits por página.
+2. Por cada página, una captura a 1280 px junto al frame de Figma en docs/revisiones/fase-4/. Indica sección por sección qué es fiel y qué difiere, y por qué.
+3. Registra en "Desviaciones de Figma" todo lo que cambie.
+4. Pasa revisor-qa: contraste, foco y ausencia de scroll horizontal a 1280 y 375 px.
+5. Abre el PR "Fase 4: diseño CSS" y no lo fusiones.
+
+Antes de escribir CSS, enséñame tu plan para la Fase 4: archivos, orden y dudas sobre Figma. Haz solo el Paso 0 y el plan, y espera mi aprobación.
+```
+
+### Qué hizo la IA
+
+**Paso 0 (sesión principal):**
+- 🔍 Leyó `CLAUDE.md`, `PLAN.md`, las 6 skills y los 5 agentes.
+- 🔍 Los 5 agentes del proyecto (`director`, `maquetador-html`, `estilista-css`, `desarrollador-js` y `revisor-qa`) **sí están disponibles como subagentes** en esta sesión, abierta en la raíz del repo.
+- 🔍 `estilista-css` no tiene Bash: no puede servir la web ni hacer capturas. Las capturas las hace la sesión principal con el Chromium del entorno.
+- Marcó la Fase 3 como ✅ y la Fase 4 como 🔄, y quitó de "Pendiente" la fusión del PR de la Fase 3.
+- Midió en los frames de Figma el tamaño de los textos (menú, botones) y calculó contrastes para preparar las dudas del plan.
+- Presentó el plan de la Fase 4 y las dudas sobre Figma. **Pendiente de la aprobación de Laura.**
+
+### Qué revisó o corrigió Laura
+_(Se completa al avanzar la fase.)_
+
+### Decisiones
+_(Se completa al avanzar la fase.)_
+
+### Errores de la IA detectados
+_(Se completa al avanzar la fase.)_
+
+---
+
 ## Desviaciones de Figma
 
 Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
@@ -737,7 +797,6 @@ Registro acumulado de todo lo que la web hará distinto a Figma y por qué.
 
 | Tema | Fase |
 |---|---|
-| Fusionar el PR de la Fase 3 (Laura) y marcar la fase como ✅ | 3 |
 | **Muestra del naranja original `#DE593E` frente a un naranja oscuro (candidato `#BC3A20`, 3,03:1) para titulares sobre rosa; elige Laura** antes de dar estilo a esos titulares | 4 |
 | Precarga de las fuentes (`<link rel="preload">`) junto con los `@font-face` | 4 |
 | Franja animada: forma de pausarla o anularla con movimiento reducido (WCAG 2.2.2) | 4 y 6 |
